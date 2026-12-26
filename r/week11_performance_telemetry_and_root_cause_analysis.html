@@ -11,7 +11,7 @@
 
 
 
-<title>Week09 Execution Logs And Event Templates — R student edition</title>
+<title>Week11 Performance Telemetry And Root Cause Analysis — R student edition</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -436,8 +436,8 @@ display: none;
 
 
 
-<h1 class="title toc-ignore">Week09 Execution Logs And Event Templates —
-R student edition</h1>
+<h1 class="title toc-ignore">Week11 Performance Telemetry And Root Cause
+Analysis — R student edition</h1>
 
 </div>
 
@@ -445,8 +445,8 @@ R student edition</h1>
 <ul>
 <li><a href="#r-implementation-notes" id="toc-r-implementation-notes">R
 implementation notes</a></li>
-<li><a href="#week-9-execution-logs-and-event-templates-student-edition" id="toc-week-9-execution-logs-and-event-templates-student-edition">Week
-9: Execution logs and event templates — Student edition</a>
+<li><a href="#week-11-performance-telemetry-and-root-cause-analysis-student-edition" id="toc-week-11-performance-telemetry-and-root-cause-analysis-student-edition">Week
+10: Performance telemetry and root cause analysis — Student edition</a>
 <ul>
 <li><a href="#goal" id="toc-goal">Goal</a></li>
 <li><a href="#how-to-work-through-this-notebook" id="toc-how-to-work-through-this-notebook">How to work through this
@@ -478,17 +478,22 @@ run is not a completed analysis. Data, splits, discussion questions and
 grading requirements match the Python edition.</p>
 <div id="r-implementation-notes" class="section level2">
 <h2>R implementation notes</h2>
-<p>Use ordered <code>gsub()</code> rules and a literal replacement token
-<code>&lt;*&gt;</code>. Audit escaping and over-masking. Count predicted
-groups with <code>table()</code> or <code>aggregate()</code>; retain the
-original id and system. No gold templates are available for scoring.</p>
+<p>Use <code>as.POSIXct(x, origin = &quot;1970-01-01&quot;, tz = &quot;UTC&quot;)</code> for
+epoch seconds and divide millisecond timestamps by 1000 first. Format
+with <code>tz = &quot;Asia/Shanghai&quot;</code> for UTC+8. R <code>mad()</code>
+defaults to a 1.4826 multiplier; use <code>constant = 1</code> if you
+define raw median absolute deviation, and document the floor. Join spans
+on BOTH trace_id and parent/span ID. Keep original duration units; do
+not add nested spans.</p>
 </div>
-<div id="week-9-execution-logs-and-event-templates-student-edition" class="section level1">
-<h1>Week 9: Execution logs and event templates — Student edition</h1>
+<div id="week-11-performance-telemetry-and-root-cause-analysis-student-edition" class="section level1">
+<h1>Week 11: Performance telemetry and root cause analysis — Student
+edition</h1>
 <div id="goal" class="section level2">
 <h2>Goal</h2>
-<p>Turn messages into event templates using a conventional parser and an
-LLM, then examine grouping errors and downstream event counts.</p>
+<p>Investigate three incidents with aligned metrics, logs, and traces.
+Compare a transparent change-ranking baseline with a bounded tool-using
+LLM workflow.</p>
 </div>
 <div id="how-to-work-through-this-notebook" class="section level2">
 <h2>How to work through this notebook</h2>
@@ -531,8 +536,11 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
 <p>Inspect the schema and establish the unit of analysis. Use
 <code>DATA_GUIDE.md</code> and source manifests for provenance. Keep
 identifiers for joins, not as predictive features.</p>
-<pre class="r"><code>messages &lt;- rbind(read_csv(&quot;data/week09/HDFS_messages.csv&quot;), read_csv(&quot;data/week09/BGL_messages.csv&quot;))
-llm_ids &lt;- jsonlite::fromJSON(file.path(ROOT, &quot;data/week09/llm_ids.json&quot;))</code></pre>
+<pre class="r"><code>incidents &lt;- read_csv(&quot;data/week11/incidents.csv&quot;)
+metrics &lt;- read_csv(&quot;data/week11/metric_container.csv.gz&quot;)
+app_metrics &lt;- read_csv(&quot;data/week11/metric_app.csv.gz&quot;)
+logs &lt;- read_csv(&quot;data/week11/log_service.csv.gz&quot;)
+traces &lt;- read_csv(&quot;data/week11/trace_span.csv.gz&quot;)</code></pre>
 <div id="todo-data-audit" class="section level3">
 <h3>TODO — Data audit</h3>
 <p>Check row counts, key uniqueness, missing values, units and any split
@@ -546,12 +554,13 @@ limitations:</strong></p>
 </div>
 <div id="traditional-analysis-todo" class="section level2">
 <h2>3. Traditional analysis — TODO</h2>
-<p>Implement a transparent regex parser that masks candidate variable
-fields with &lt;*&gt;. Inspect constants versus variables and record
-rule order. Produce a predicted template and event grouping for each
-message, counts by system and template, and a rare-event plot. This
-baseline is not a reproduction of Logram. No gold EventIds or templates
-are distributed.</p>
+<p>Align metric/log epoch seconds with trace epoch milliseconds; display
+UTC+8 and retain duration source units. Implement
+baseline-versus-incident median changes scaled by baseline MAD,
+documenting a finite floor. Rank components and plot a timeline. Join
+parent spans within trace_id, quantify missing parents, and inspect p95
+durations. Do not sum nested spans or assume the baseline is
+healthy.</p>
 <pre class="r"><code># TODO: implement your traditional method. Add focused cells as needed.</code></pre>
 <pre class="r"><code># TODO: create the requested table/plot or workshop evidence record.</code></pre>
 <p><strong>Your response — evidence and interpretation:</strong></p>
@@ -559,18 +568,19 @@ are distributed.</p>
 </div>
 <div id="llm-agent-analysis-todo" class="section level2">
 <h2>4. LLM / agent analysis — TODO</h2>
-<p>Infer templates for the supplied fixed IDs using raw Content only.
-Define a JSON response with id/template and validate exact ID coverage.
-Use the same messages for the regex comparison. Measure prompt size,
-runtime and failures; do not include inferred reference labels in
-prompts.</p>
+<p>Implement bounded read-only tools for metrics, memory, logs and
+traces. An agent may request at most five actions and must finish with
+ranked components, evidence references, mechanism, uncertainty or
+abstention. Validate action names and cap returned rows. Compare a
+metrics-only and multimodal run under the same budget; keep root-cause
+labels outside every tool.</p>
 <pre class="r"><code># TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
 prompt &lt;- NULL
 model_response &lt;- NULL
 # Opt in only after completing and checking the prompt and data boundary.
 if (RUN_LIVE) {
   stopifnot(is.character(prompt), length(prompt) == 1L, nzchar(prompt))
-  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week09_execution_logs_and_event_templates&quot;)
+  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week11_performance_telemetry_and_root_cause_analysis&quot;)
 }
 # TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
 # Never evaluate model-produced code or formula strings with eval(parse(...)).</code></pre>
@@ -580,11 +590,11 @@ if (RUN_LIVE) {
 </div>
 <div id="submission-and-assignmentproject-connection" class="section level2">
 <h2>5. Submission and assignment/project connection</h2>
-<p>Submit matched template predictions and manual merge/split error
-hypotheses. Instructor scoring can later compute exact-template recovery
-and grouping agreement; do not invent unavailable scores. Connect
-Jiang’s abstraction, Logram’s parsing and LogParser-LLM’s inference to
-downstream event-count changes.</p>
+<p>Freeze one diagnosis per incident before instructor scoring. Submit
+rankings, timeline, trace/dependency evidence, complete tool logs and
+alternative explanations. Three windows and sampled traces cannot
+establish general accuracy or causation. Connect load-test/counter
+analyses to OpenRCA’s evidence-gathering task.</p>
 <p>Save predictions under <code>submissions/</code> and include stable
 IDs. Include your completed notebook, run records (or explicit not-run
 status), and a short interpretation. Do not include credentials. Restart
@@ -615,25 +625,29 @@ applicable).</label></li>
 <div id="discussion-questions" class="section level2">
 <h2>Discussion questions</h2>
 <ol style="list-style-type: decimal">
-<li>Can a parser have high grouping accuracy but an incorrect
-template?</li>
-<li>When is a number an event-defining constant rather than a
-variable?</li>
-<li>How can template merging hide an unusual event?</li>
-<li>What changes when the evaluation contains previously unseen
-templates?</li>
-<li>Why is it invalid to reconstruct workload timing from an arbitrary
-2,000-message sample?</li>
+<li>Why can the most anomalous metric belong to a downstream symptom or
+a recovering component?</li>
+<li>How does a 30-minute median hide a failure that begins near the end
+of the window?</li>
+<li>Which component names exist only in traces, and what mapping
+evidence is missing?</li>
+<li>How do baseline contamination and zero-variance counters distort
+ranking?</li>
+<li>What evidence would justify a network-latency diagnosis rather than
+memory pressure?</li>
+<li>Why are archived full-data model scores not comparable with this
+sampled-data exercise?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
 </div>
 <div id="reading-connections" class="section level2">
 <h2>Reading connections</h2>
 <ul>
-<li>Jiang et al., An Automated Approach for Abstracting Execution Logs
-to Execution Events (existing course reading)</li>
-<li><a href="https://arxiv.org/abs/2001.03038">Logram</a></li>
-<li><a href="https://arxiv.org/abs/2408.13727">LogParser-LLM</a></li>
+<li><a href="https://cs.uwaterloo.ca/~m2nagapp/courses/CS846/1171/papers/jiang_icsm08.pdf">Load-testing
+problems</a></li>
+<li><a href="https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Leveraging-Performance-Counters-and-Execution-Logs-to-Diagnose-Memory-Related-Performance-Issues.pdf">Counters
+and memory issues</a></li>
+<li><a href="https://github.com/microsoft/OpenRCA">OpenRCA</a></li>
 </ul>
 </div>
 <div id="reproducibility-record" class="section level2">

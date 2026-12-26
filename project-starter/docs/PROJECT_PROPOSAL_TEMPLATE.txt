@@ -2,7 +2,7 @@
 
 **Student template · 12 November 2026**
 
-Replace every `[TODO: ...]` with your own content. Delete instructional prompts when preparing the final document, but retain the section structure or provide a clear mapping. This template helps prepare the Week 8 proposal; follow current LEARN requirements for submission date, length, format and presentation. The rubric mapping refers to the final project's 100 points, not a separate proposal grading scheme. Describe plans as plans; do not invent preliminary results.
+Replace every `[TODO: ...]` with your own content. Delete instructional prompts when preparing the final document, but retain the section structure or provide a clear mapping. This template helps prepare the Week 9 proposal; follow current LEARN requirements for submission date, length, format and presentation. The rubric mapping refers to the final project's 100 points, not a separate proposal grading scheme. Describe plans as plans; do not invent preliminary results.
 
 ## Project information
 

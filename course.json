@@ -274,10 +274,61 @@
     },
     {
       "week": 8,
+      "title": "Commit histories and just-in-time prediction",
+      "subtitle": "Temporal evaluation, code context, and inspection effort",
+      "tag": "Commit histories",
+      "notebook": "week08_commit_histories_and_just_in_time_prediction",
+      "connection": "Assignment 3 Q4: training-only model selection and matched predictive evaluation.",
+      "lessons": [
+        {
+          "title": "Predict with information available then",
+          "text": "Incoming-change prediction uses information available at a decision time. Chronological splitting helps, but author timestamps do not prove when defects were discovered. Audit feature timing, labeling delays and project boundaries before making a deployment claim."
+        },
+        {
+          "title": "Evaluate the review budget",
+          "text": "Average precision describes ranking; a fixed threshold produces hard decisions. Inspection effort adds another question: how many labeled risky changes can be found within a limited review budget? Changed lines are a proxy, not human time. Count whole commits and declare how ties are handled."
+        },
+        {
+          "title": "Control the information advantage",
+          "text": "A diff-informed LLM sees information that a numeric metric model does not. Compare numeric-only, diff-only and combined conditions when attributing gains. The sample uses functional defect labels; it cannot directly reproduce PerfJIT’s performance-regression target. Freeze prompts and thresholds before testing."
+        }
+      ],
+      "papers": [
+        {
+          "title": "A Large-Scale Empirical Study of Just-in-Time Quality Assurance",
+          "url": "https://das.encs.concordia.ca/pdf/Kamei_TSE2013.pdf",
+          "venue": "Kamei et al. • IEEE TSE 2013",
+          "idea": "Traditional lens: use change-level attributes to prioritize quality assurance.",
+          "question": "Which evaluation measure matches a limited reviewer budget?",
+          "connection": "Connect size, diffusion, and developer-history features to review effort."
+        },
+        {
+          "title": "PerfJIT: Test-level Just-in-time Prediction for Performance Regression Introducing Commits",
+          "url": "https://users.encs.concordia.ca/~shang/pubs/Jinfu2020TSE.pdf",
+          "venue": "ICSE 2021 journal-first presentation",
+          "idea": "Traditional lens: predict performance-regression risk at test level.",
+          "question": "How does changing the outcome change the dataset and evaluation?",
+          "connection": "Our functional-defect labels cannot evaluate the performance-regression task."
+        },
+        {
+          "title": "Towards integrating large model with small model for Just-in-Time Defect Prediction and Localization",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0950584926002338",
+          "venue": "Information and Software Technology • 2026",
+          "idea": "Hybrid lens: combine learned change signals with large-model reasoning.",
+          "question": "How can a model’s localization evidence improve review prioritization?",
+          "connection": "Separate gains from extra code context from gains attributable to the modeling method."
+        }
+      ],
+      "traditional": "<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><p>Audit IDs and chronological train/validation/test order within each project. Fit preprocessing and a change-metric classifier on each project's training data only. Choose threshold on validation data. Use added+deleted lines as an effort proxy and compute a validation inspection-budget curve using whole commits. Explain label-availability leakage and sampling bias.</p>\n",
+      "llm": "<p>Assess the supplied fixed later-commit IDs using message, metrics and bounded diff context. Require id, risky label, score, evidence, uncertainty. Compare numeric-only versus diff-informed inputs as an information-access ablation. Freeze prompts before collecting test predictions; use no future bug labels.</p>\n",
+      "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>What future information can leak into a commit classifier even after a chronological split?</li>\n<li>Why are author timestamps and defect-discovery timestamps different?</li>\n<li>What bias is introduced by selecting small commits and balancing classes?</li>\n<li>When is a plausible diff explanation inconsistent with a mined bug label?</li>\n<li>How would you compare two methods under the same inspection and inference-cost budgets?</li>\n<li>Why do these labels not support a claim about performance regressions?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
+    },
+    {
+      "week": 9,
       "title": "Demonstrations and project proposals",
       "subtitle": "Evidence, individual understanding and feasible scope",
       "tag": "Workshop",
-      "notebook": "week08_demo_and_proposal_workshop",
+      "notebook": "week09_demo_and_proposal_workshop",
       "connection": "Assignment 2 demonstration and project proposal review.",
       "lessons": [
         {
@@ -299,11 +350,11 @@
       "discussion": "<p>Which assumption matters most this week? What evidence would change your conclusion?</p>"
     },
     {
-      "week": 9,
+      "week": 10,
       "title": "Execution logs and event templates",
       "subtitle": "Parsing quality, parameter boundaries, and downstream errors",
       "tag": "Execution logs",
-      "notebook": "week09_execution_logs_and_event_templates",
+      "notebook": "week10_execution_logs_and_event_templates",
       "connection": "Project option: log parsing and its downstream analytical consequences.",
       "lessons": [
         {
@@ -350,11 +401,11 @@
       "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Can a parser have high grouping accuracy but an incorrect template?</li>\n<li>When is a number an event-defining constant rather than a variable?</li>\n<li>How can template merging hide an unusual event?</li>\n<li>What changes when the evaluation contains previously unseen templates?</li>\n<li>Why is it invalid to reconstruct workload timing from an arbitrary 2,000-message sample?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
     },
     {
-      "week": 10,
+      "week": 11,
       "title": "Performance telemetry and root cause analysis",
       "subtitle": "Multimodal evidence, bounded investigation, and abstention",
       "tag": "Metrics and traces",
-      "notebook": "week10_performance_telemetry_and_root_cause_analysis",
+      "notebook": "week11_performance_telemetry_and_root_cause_analysis",
       "connection": "Project option: evidence-based diagnosis across metrics, logs and traces.",
       "lessons": [
         {
@@ -399,57 +450,6 @@
       "traditional": "<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><p>Align metric/log epoch seconds with trace epoch milliseconds; display UTC+8 and retain duration source units. Implement baseline-versus-incident median changes scaled by baseline MAD, documenting a finite floor. Rank components and plot a timeline. Join parent spans within trace_id, quantify missing parents, and inspect p95 durations. Do not sum nested spans or assume the baseline is healthy.</p>\n",
       "llm": "<p>Implement bounded read-only tools for metrics, memory, logs and traces. An agent may request at most five actions and must finish with ranked components, evidence references, mechanism, uncertainty or abstention. Validate action names and cap returned rows. Compare a metrics-only and multimodal run under the same budget; keep root-cause labels outside every tool.</p>\n",
       "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Why can the most anomalous metric belong to a downstream symptom or a recovering component?</li>\n<li>How does a 30-minute median hide a failure that begins near the end of the window?</li>\n<li>Which component names exist only in traces, and what mapping evidence is missing?</li>\n<li>How do baseline contamination and zero-variance counters distort ranking?</li>\n<li>What evidence would justify a network-latency diagnosis rather than memory pressure?</li>\n<li>Why are archived full-data model scores not comparable with this sampled-data exercise?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
-    },
-    {
-      "week": 11,
-      "title": "Commit histories and just-in-time prediction",
-      "subtitle": "Temporal evaluation, code context, and inspection effort",
-      "tag": "Commit histories",
-      "notebook": "week11_commit_histories_and_just_in_time_prediction",
-      "connection": "Assignment 3 Q4: training-only model selection and matched predictive evaluation.",
-      "lessons": [
-        {
-          "title": "Predict with information available then",
-          "text": "Incoming-change prediction uses information available at a decision time. Chronological splitting helps, but author timestamps do not prove when defects were discovered. Audit feature timing, labeling delays and project boundaries before making a deployment claim."
-        },
-        {
-          "title": "Evaluate the review budget",
-          "text": "Average precision describes ranking; a fixed threshold produces hard decisions. Inspection effort adds another question: how many labeled risky changes can be found within a limited review budget? Changed lines are a proxy, not human time. Count whole commits and declare how ties are handled."
-        },
-        {
-          "title": "Control the information advantage",
-          "text": "A diff-informed LLM sees information that a numeric metric model does not. Compare numeric-only, diff-only and combined conditions when attributing gains. The sample uses functional defect labels; it cannot directly reproduce PerfJIT’s performance-regression target. Freeze prompts and thresholds before testing."
-        }
-      ],
-      "papers": [
-        {
-          "title": "A Large-Scale Empirical Study of Just-in-Time Quality Assurance",
-          "url": "https://das.encs.concordia.ca/pdf/Kamei_TSE2013.pdf",
-          "venue": "Kamei et al. • IEEE TSE 2013",
-          "idea": "Traditional lens: use change-level attributes to prioritize quality assurance.",
-          "question": "Which evaluation measure matches a limited reviewer budget?",
-          "connection": "Connect size, diffusion, and developer-history features to review effort."
-        },
-        {
-          "title": "PerfJIT: Test-level Just-in-time Prediction for Performance Regression Introducing Commits",
-          "url": "https://users.encs.concordia.ca/~shang/pubs/Jinfu2020TSE.pdf",
-          "venue": "ICSE 2021 journal-first presentation",
-          "idea": "Traditional lens: predict performance-regression risk at test level.",
-          "question": "How does changing the outcome change the dataset and evaluation?",
-          "connection": "Our functional-defect labels cannot evaluate the performance-regression task."
-        },
-        {
-          "title": "Towards integrating large model with small model for Just-in-Time Defect Prediction and Localization",
-          "url": "https://www.sciencedirect.com/science/article/pii/S0950584926002338",
-          "venue": "Information and Software Technology • 2026",
-          "idea": "Hybrid lens: combine learned change signals with large-model reasoning.",
-          "question": "How can a model’s localization evidence improve review prioritization?",
-          "connection": "Separate gains from extra code context from gains attributable to the modeling method."
-        }
-      ],
-      "traditional": "<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><p>Audit IDs and chronological train/validation/test order within each project. Fit preprocessing and a change-metric classifier on each project's training data only. Choose threshold on validation data. Use added+deleted lines as an effort proxy and compute a validation inspection-budget curve using whole commits. Explain label-availability leakage and sampling bias.</p>\n",
-      "llm": "<p>Assess the supplied fixed later-commit IDs using message, metrics and bounded diff context. Require id, risky label, score, evidence, uncertainty. Compare numeric-only versus diff-informed inputs as an information-access ablation. Freeze prompts before collecting test predictions; use no future bug labels.</p>\n",
-      "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>What future information can leak into a commit classifier even after a chronological split?</li>\n<li>Why are author timestamps and defect-discovery timestamps different?</li>\n<li>What bias is introduced by selecting small commits and balancing classes?</li>\n<li>When is a plausible diff explanation inconsistent with a mined bug label?</li>\n<li>How would you compare two methods under the same inspection and inference-cost budgets?</li>\n<li>Why do these labels not support a claim about performance regressions?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
     },
     {
       "week": 12,

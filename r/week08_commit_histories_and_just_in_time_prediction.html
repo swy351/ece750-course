@@ -11,7 +11,7 @@
 
 
 
-<title>Week08 Demo And Proposal Workshop — R student edition</title>
+<title>Week08 Commit Histories And Just In Time Prediction — R student edition</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -436,8 +436,8 @@ display: none;
 
 
 
-<h1 class="title toc-ignore">Week08 Demo And Proposal Workshop — R
-student edition</h1>
+<h1 class="title toc-ignore">Week08 Commit Histories And Just In Time
+Prediction — R student edition</h1>
 
 </div>
 
@@ -445,8 +445,8 @@ student edition</h1>
 <ul>
 <li><a href="#r-implementation-notes" id="toc-r-implementation-notes">R
 implementation notes</a></li>
-<li><a href="#week-8-demonstrations-and-project-proposals-student-edition" id="toc-week-8-demonstrations-and-project-proposals-student-edition">Week
-8: Demonstrations and project proposals — Student edition</a>
+<li><a href="#week-8-commit-histories-and-just-in-time-prediction-student-edition" id="toc-week-8-commit-histories-and-just-in-time-prediction-student-edition">Week
+11: Commit histories and just in time prediction — Student edition</a>
 <ul>
 <li><a href="#goal" id="toc-goal">Goal</a></li>
 <li><a href="#how-to-work-through-this-notebook" id="toc-how-to-work-through-this-notebook">How to work through this
@@ -464,6 +464,7 @@ TODO</a></li>
 assignment/project connection</a></li>
 <li><a href="#completion-checks" id="toc-completion-checks">Completion
 checks</a></li>
+<li><a href="#discussion-questions" id="toc-discussion-questions">Discussion questions</a></li>
 <li><a href="#reading-connections" id="toc-reading-connections">Reading
 connections</a></li>
 <li><a href="#reproducibility-record" id="toc-reproducibility-record">Reproducibility record</a></li>
@@ -477,15 +478,21 @@ run is not a completed analysis. Data, splits, discussion questions and
 grading requirements match the Python edition.</p>
 <div id="r-implementation-notes" class="section level2">
 <h2>R implementation notes</h2>
-<p>Use the empty demo/proposal data.frames and export with
-<code>write.csv(..., row.names = FALSE)</code>. Keep predictions
-recorded before execution separate from observed results.</p>
+<p>Use the supplied per-project split column rather than a new random
+split. Base <code>glm()</code> or optional <code>glmnet</code> can fit a
+change-metric classifier. Learn imputation/scaling on training only.
+Build an inspection curve with whole-commit cumulative effort and
+justify how ties and zero-effort commits are handled. The LLM subset may
+not represent the full test population.</p>
 </div>
-<div id="week-8-demonstrations-and-project-proposals-student-edition" class="section level1">
-<h1>Week 8: Demonstrations and project proposals — Student edition</h1>
+<div id="week-8-commit-histories-and-just-in-time-prediction-student-edition" class="section level1">
+<h1>Week 8: Commit histories and just in time prediction — Student
+edition</h1>
 <div id="goal" class="section level2">
 <h2>Goal</h2>
-<p>Evidence, individual understanding and feasible scope</p>
+<p>Predict and prioritize risky incoming changes with historical metrics
+and LLM diff inspection. Learn temporal splitting, inspection budgets,
+and the limits of mined defect labels.</p>
 </div>
 <div id="how-to-work-through-this-notebook" class="section level2">
 <h2>How to work through this notebook</h2>
@@ -528,8 +535,9 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
 <p>Inspect the schema and establish the unit of analysis. Use
 <code>DATA_GUIDE.md</code> and source manifests for provenance. Keep
 identifiers for joins, not as predictive features.</p>
-<pre class="r"><code>demo &lt;- data.frame(case_id = character(), prediction_before_run = character(), observed_result = character(), explanation = character(), stringsAsFactors = FALSE)
-proposal &lt;- data.frame(question = character(), unit = character(), data_source = character(), baseline = character(), llm_comparison = character(), split = character(), metric = character(), risk = character(), stringsAsFactors = FALSE)</code></pre>
+<pre class="r"><code>commits &lt;- read_jsonl(&quot;data/week08/commits.jsonl&quot;)
+development_labels &lt;- read_csv(&quot;data/week08/development_labels.csv&quot;)
+llm_ids &lt;- jsonlite::fromJSON(file.path(ROOT, &quot;data/week08/llm_ids.json&quot;))</code></pre>
 <div id="todo-data-audit" class="section level3">
 <h3>TODO — Data audit</h3>
 <p>Check row counts, key uniqueness, missing values, units and any split
@@ -543,11 +551,12 @@ limitations:</strong></p>
 </div>
 <div id="traditional-analysis-todo" class="section level2">
 <h2>3. Traditional analysis — TODO</h2>
-<p>Record your prediction for an unseen case before running the
-Assignment 2 detector. Explain mismatches and individual contributions.
-Complete the project proposal table and peer-review feasibility, label
-availability, split design, and evaluation budget. Identify the smallest
-viable baseline.</p>
+<p>Audit IDs and chronological train/validation/test order within each
+project. Fit preprocessing and a change-metric classifier on each
+project’s training data only. Choose threshold on validation data. Use
+added+deleted lines as an effort proxy and compute a validation
+inspection-budget curve using whole commits. Explain label-availability
+leakage and sampling bias.</p>
 <pre class="r"><code># TODO: implement your traditional method. Add focused cells as needed.</code></pre>
 <pre class="r"><code># TODO: create the requested table/plot or workshop evidence record.</code></pre>
 <p><strong>Your response — evidence and interpretation:</strong></p>
@@ -555,17 +564,18 @@ viable baseline.</p>
 </div>
 <div id="llm-agent-analysis-todo" class="section level2">
 <h2>4. LLM / agent analysis — TODO</h2>
-<p>Ask a model to critique the proposal or detector test coverage using
-only your supplied evidence. Record prompt, critique, and a verified
-accept/reject decision for each point. Keep this advisory role separate
-from the project’s measured LLM treatment.</p>
+<p>Assess the supplied fixed later-commit IDs using message, metrics and
+bounded diff context. Require id, risky label, score, evidence,
+uncertainty. Compare numeric-only versus diff-informed inputs as an
+information-access ablation. Freeze prompts before collecting test
+predictions; use no future bug labels.</p>
 <pre class="r"><code># TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
 prompt &lt;- NULL
 model_response &lt;- NULL
 # Opt in only after completing and checking the prompt and data boundary.
 if (RUN_LIVE) {
   stopifnot(is.character(prompt), length(prompt) == 1L, nzchar(prompt))
-  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week08_demo_and_proposal_workshop&quot;)
+  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week08_commit_histories_and_just_in_time_prediction&quot;)
 }
 # TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
 # Never evaluate model-produced code or formula strings with eval(parse(...)).</code></pre>
@@ -575,10 +585,11 @@ if (RUN_LIVE) {
 </div>
 <div id="submission-and-assignmentproject-connection" class="section level2">
 <h2>5. Submission and assignment/project connection</h2>
-<p>Submit the demonstration record and revised proposal as required by
-the course. Freeze question, data, baseline, comparison protocol and
-split before implementation; record any later deviation with a
-reason.</p>
+<p>Submit validation results, effort curve, and matched test predictions
+for later instructor scoring. Do not report test AP/accuracy without
+released labels. Kamei motivates metric-based JIT; PerfJIT has a
+different performance target; JIT-LSM motivates the LLM comparison. This
+prepares Assignment 3 Q4.</p>
 <p>Save predictions under <code>submissions/</code> and include stable
 IDs. Include your completed notebook, run records (or explicit not-run
 status), and a short interpretation. Do not include credentials. Restart
@@ -606,10 +617,33 @@ submitted (optional activities may be marked not
 applicable).</label></li>
 </ul>
 </div>
+<div id="discussion-questions" class="section level2">
+<h2>Discussion questions</h2>
+<ol style="list-style-type: decimal">
+<li>What future information can leak into a commit classifier even after
+a chronological split?</li>
+<li>Why are author timestamps and defect-discovery timestamps
+different?</li>
+<li>What bias is introduced by selecting small commits and balancing
+classes?</li>
+<li>When is a plausible diff explanation inconsistent with a mined bug
+label?</li>
+<li>How would you compare two methods under the same inspection and
+inference-cost budgets?</li>
+<li>Why do these labels not support a claim about performance
+regressions?</li>
+</ol>
+<p><strong>Your response:</strong> TODO</p>
+</div>
 <div id="reading-connections" class="section level2">
 <h2>Reading connections</h2>
-<p>Revisit the prior readings relevant to your assignment/project. No
-new required paper.</p>
+<ul>
+<li><a href="https://das.encs.concordia.ca/pdf/Kamei_TSE2013.pdf">Kamei
+et al., JIT quality assurance</a></li>
+<li>PerfJIT (existing course reading; performance labels differ from
+this lab)</li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S0950584926002338">JIT-LSM</a></li>
+</ul>
 </div>
 <div id="reproducibility-record" class="section level2">
 <h2>Reproducibility record</h2>

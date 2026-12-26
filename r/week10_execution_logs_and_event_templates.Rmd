@@ -1,5 +1,5 @@
 ---
-title: "Week09 Execution Logs And Event Templates \u2014 R student edition"
+title: "Week10 Execution Logs And Event Templates \u2014 R student edition"
 output:
   html_document:
     toc: true
@@ -11,7 +11,7 @@ Open this file in RStudio after extracting the full R ZIP. Run chunks in order, 
 ## R implementation notes
 Use ordered `gsub()` rules and a literal replacement token `<*>`. Audit escaping and over-masking. Count predicted groups with `table()` or `aggregate()`; retain the original id and system. No gold templates are available for scoring.
 
-# Week 9: Execution logs and event templates — Student edition
+# Week 10: Execution logs and event templates — Student edition
 
 ## Goal
 Turn messages into event templates using a conventional parser and an LLM, then examine grouping errors and downstream event counts.
@@ -42,8 +42,8 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 Inspect the schema and establish the unit of analysis. Use `DATA_GUIDE.md` and source manifests for provenance. Keep identifiers for joins, not as predictive features.
 
 ```{r chunk-2}
-messages <- rbind(read_csv("data/week09/HDFS_messages.csv"), read_csv("data/week09/BGL_messages.csv"))
-llm_ids <- jsonlite::fromJSON(file.path(ROOT, "data/week09/llm_ids.json"))
+messages <- rbind(read_csv("data/week10/HDFS_messages.csv"), read_csv("data/week10/BGL_messages.csv"))
+llm_ids <- jsonlite::fromJSON(file.path(ROOT, "data/week10/llm_ids.json"))
 ```
 
 ### TODO — Data audit
@@ -82,7 +82,7 @@ model_response <- NULL
 # Opt in only after completing and checking the prompt and data boundary.
 if (RUN_LIVE) {
   stopifnot(is.character(prompt), length(prompt) == 1L, nzchar(prompt))
-  model_response <- llm_json(prompt, run_live = TRUE, run_name = "week09_execution_logs_and_event_templates")
+  model_response <- llm_json(prompt, run_live = TRUE, run_name = "week10_execution_logs_and_event_templates")
 }
 # TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
 # Never evaluate model-produced code or formula strings with eval(parse(...)).

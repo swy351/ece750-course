@@ -1,5 +1,5 @@
 ---
-title: "Week08 Demo And Proposal Workshop \u2014 R student edition"
+title: "Week09 Demo And Proposal Workshop \u2014 R student edition"
 output:
   html_document:
     toc: true
@@ -11,7 +11,7 @@ Open this file in RStudio after extracting the full R ZIP. Run chunks in order, 
 ## R implementation notes
 Use the empty demo/proposal data.frames and export with `write.csv(..., row.names = FALSE)`. Keep predictions recorded before execution separate from observed results.
 
-# Week 8: Demonstrations and project proposals — Student edition
+# Week 9: Demonstrations and project proposals — Student edition
 
 ## Goal
 Evidence, individual understanding and feasible scope
@@ -82,7 +82,7 @@ model_response <- NULL
 # Opt in only after completing and checking the prompt and data boundary.
 if (RUN_LIVE) {
   stopifnot(is.character(prompt), length(prompt) == 1L, nzchar(prompt))
-  model_response <- llm_json(prompt, run_live = TRUE, run_name = "week08_demo_and_proposal_workshop")
+  model_response <- llm_json(prompt, run_live = TRUE, run_name = "week09_demo_and_proposal_workshop")
 }
 # TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
 # Never evaluate model-produced code or formula strings with eval(parse(...)).
