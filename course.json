@@ -216,10 +216,17 @@
     },
     {
       "week": 6,
+      "title": "Reading Week",
+      "papers": [],
+      "lessons": [],
+      "slides": []
+    },
+    {
+      "week": 7,
       "title": "Software metrics and explanatory modeling",
       "subtitle": "Association, uncertainty, and auditing an analysis agent",
       "tag": "Software metrics",
-      "notebook": "week06_software_metrics_and_explanatory_modeling",
+      "notebook": "week07_software_metrics_and_explanatory_modeling",
       "connection": "Assignment 3 Q2–Q3: explanatory modeling and verified effect interpretation.",
       "lessons": [
         {
@@ -264,32 +271,6 @@
       "traditional": "<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><p>Define class-level binary bug presence from bug &gt; 0 and inspect missingness, zero values, skew and correlations. Pre-specify 1–3 pre-outcome metrics and justify transforms. Fit a binomial GLM; report sample exclusions, coefficients, odds ratios and confidence intervals. Plot distributions and an effect interval. Distinguish association from prediction and causation.</p>\n",
       "llm": "<p>Give a model the schema and training/descriptive summaries you computed, excluding your final chosen model and interpretation. Ask for a model plan, assumptions, and checks. Validate allowed features and transformations, then implement the accepted plan yourself. Compare coefficient interpretation and uncertainty; do not execute arbitrary model-written code.</p>\n",
       "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Why can a variable correlate with defects but weaken after controlling for size?</li>\n<li>What does a one-unit increase in log1p(LOC) mean on the original scale?</li>\n<li>How would you distinguish “logging causes bugs” from “complex code needs more logging”?</li>\n<li>Does an executable, numerically correct agent analysis necessarily answer a sensible research question?</li>\n<li>Which threats are not addressed by robust confidence intervals?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
-    },
-    {
-      "week": 7,
-      "title": "Consolidation and project preparation",
-      "subtitle": "Reading week: no new required material",
-      "tag": "Workshop",
-      "notebook": "week07_optional_consolidation",
-      "connection": "Assignment 2 consolidation and Week 8 project proposal preparation.",
-      "lessons": [
-        {
-          "title": "Consolidate rather than add scope",
-          "text": "This is a reading and consolidation week, with no new required paper or lab. Check whether your detector can be built and tested from its README. Resolve the most important uncertain assumption before adding new features."
-        },
-        {
-          "title": "Test project feasibility",
-          "text": "Confirm access to the intended data, the unit of analysis, the labels and the evaluation split. Identify a minimal baseline and an alternative if access or labeling fails. A small feasible question is more valuable than a broad question with no defensible evaluation."
-        },
-        {
-          "title": "Prepare evidence for discussion",
-          "text": "Bring a working detector, a limitation you can demonstrate, and a one-page proposal. Optional model feedback can help identify questions, but each useful suggestion needs a test or source. This worksheet records readiness, not new empirical results."
-        }
-      ],
-      "papers": [],
-      "traditional": "<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><p>Optional reading-week consolidation: inventory Assignment 2 tests, unresolved findings, dataset access, and project feasibility. Fill the readiness table with links to your own evidence. Identify one assumption and design the smallest test that could refute it. No new required analysis or graded lab.</p>\n",
-      "llm": "<p>Optional: ask an LLM to critique a de-identified summary of your test plan. Verify each suggestion against the assigned paper or a runnable test. Record accepted/rejected suggestions and why. Do not treat the critique as experimental evidence.</p>\n",
-      "discussion": "<p>Which assumption matters most this week? What evidence would change your conclusion?</p>"
     },
     {
       "week": 8,

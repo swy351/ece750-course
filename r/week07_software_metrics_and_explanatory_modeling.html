@@ -11,7 +11,7 @@
 
 
 
-<title>Week06 Software Metrics And Explanatory Modeling — R student edition</title>
+<title>Week07 Software Metrics And Explanatory Modeling — R student edition</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -436,7 +436,7 @@ display: none;
 
 
 
-<h1 class="title toc-ignore">Week06 Software Metrics And Explanatory
+<h1 class="title toc-ignore">Week07 Software Metrics And Explanatory
 Modeling — R student edition</h1>
 
 </div>
@@ -488,7 +488,7 @@ errors. Check separation, convergence, exclusions and rank
 deficiency.</p>
 </div>
 <div id="week-6-software-metrics-and-explanatory-modeling-student-edition" class="section level1">
-<h1>Week 6: Software metrics and explanatory modeling — Student
+<h1>Week 7: Software metrics and explanatory modeling — Student
 edition</h1>
 <div id="goal" class="section level2">
 <h2>Goal</h2>
@@ -537,7 +537,7 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
 <p>Inspect the schema and establish the unit of analysis. Use
 <code>DATA_GUIDE.md</code> and source manifests for provenance. Keep
 identifiers for joins, not as predictive features.</p>
-<pre class="r"><code>metrics &lt;- read_csv(&quot;data/week06/ant_metrics.csv&quot;)</code></pre>
+<pre class="r"><code>metrics &lt;- read_csv(&quot;data/week07/ant_metrics.csv&quot;)</code></pre>
 <div id="todo-data-audit" class="section level3">
 <h3>TODO — Data audit</h3>
 <p>Check row counts, key uniqueness, missing values, units and any split
@@ -576,7 +576,7 @@ model_response &lt;- NULL
 # Opt in only after completing and checking the prompt and data boundary.
 if (RUN_LIVE) {
   stopifnot(is.character(prompt), length(prompt) == 1L, nzchar(prompt))
-  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week06_software_metrics_and_explanatory_modeling&quot;)
+  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week07_software_metrics_and_explanatory_modeling&quot;)
 }
 # TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
 # Never evaluate model-produced code or formula strings with eval(parse(...)).</code></pre>

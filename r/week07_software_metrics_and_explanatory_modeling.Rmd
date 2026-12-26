@@ -1,5 +1,5 @@
 ---
-title: "Week06 Software Metrics And Explanatory Modeling \u2014 R student edition"
+title: "Week07 Software Metrics And Explanatory Modeling \u2014 R student edition"
 output:
   html_document:
     toc: true
@@ -11,7 +11,7 @@ Open this file in RStudio after extracting the full R ZIP. Run chunks in order, 
 ## R implementation notes
 Base R provides `glm(..., family = binomial())`, `coef()`, `vcov()`, `predict(..., type = "response")`, `log1p()`, `hist()` and `boxplot()`. State whether coefficient intervals are Wald or profile-likelihood intervals. For odds ratios exponentiate the coefficient and interval endpoints, not standard errors. Check separation, convergence, exclusions and rank deficiency.
 
-# Week 6: Software metrics and explanatory modeling — Student edition
+# Week 7: Software metrics and explanatory modeling — Student edition
 
 ## Goal
 Explain associations between software characteristics and defect labels, then audit an LLM-selected analysis plan. The agent selects a constrained plan; trusted R code computes every statistic.
@@ -42,7 +42,7 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 Inspect the schema and establish the unit of analysis. Use `DATA_GUIDE.md` and source manifests for provenance. Keep identifiers for joins, not as predictive features.
 
 ```{r chunk-2}
-metrics <- read_csv("data/week06/ant_metrics.csv")
+metrics <- read_csv("data/week07/ant_metrics.csv")
 ```
 
 ### TODO — Data audit
@@ -81,7 +81,7 @@ model_response <- NULL
 # Opt in only after completing and checking the prompt and data boundary.
 if (RUN_LIVE) {
   stopifnot(is.character(prompt), length(prompt) == 1L, nzchar(prompt))
-  model_response <- llm_json(prompt, run_live = TRUE, run_name = "week06_software_metrics_and_explanatory_modeling")
+  model_response <- llm_json(prompt, run_live = TRUE, run_name = "week07_software_metrics_and_explanatory_modeling")
 }
 # TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
 # Never evaluate model-produced code or formula strings with eval(parse(...)).

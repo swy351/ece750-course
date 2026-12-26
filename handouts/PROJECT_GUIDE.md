@@ -26,7 +26,7 @@ These are preparation stages, not additional deadlines or separate grade weights
 | Stage | Evidence to prepare |
 |---|---|
 | Weeks 1–3 | Focused research question; unit and target; motivating paper(s); candidate data and access constraints |
-| Weeks 5–6 | Small data-quality audit; sample baseline run; feasible LLM/agent task; initial risks and resource estimate |
+| Weeks 5 and 7 | Small data-quality audit; sample baseline run; feasible LLM/agent task; initial risks and resource estimate |
 | Week 8 proposal | Question and contribution; paper connection; data/label provenance; baseline and model conditions; split, metrics, uncertainty method, tool boundaries and budget |
 | Weeks 9–11 | Implemented methods, preserved run records, development error analysis and documented protocol changes |
 | Week 12 clinic | Preliminary evidence, leakage checks, uncertainty, limitations and an artifact reproduction check |
