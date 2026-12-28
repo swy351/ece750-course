@@ -9,12 +9,12 @@ output:
 Open this file in RStudio after extracting the full R ZIP. Run chunks in order, complete the TODOs, then Knit to HTML. A successful scaffold run is not a completed analysis. Data, splits, discussion questions and grading requirements match the Python edition.
 
 ## R implementation notes
-R is the experiment and analysis layer. Run a Java AST detector in the course JDT environment and import its CSV with `read.csv(..., check.names = FALSE)`. Do not replace Java parsing with regex. Keep parser/binding failures distinct from negative findings. The original Python javalang prototype is optional; no Python runtime is required for the R analysis.
+Use R to organize the source evidence and compare methods. For Assignment 2 practice only, follow the Java workflow. Run a Java AST detector in the course JDT environment and import its CSV with `read.csv(..., check.names = FALSE)`. Do not replace Java parsing with regex. Keep parser/binding failures distinct from negative findings. The original Python javalang prototype is optional; no Python runtime is required for the R analysis.
 
 # Week 3: Source code and exception handling — Student edition
 
 ## Goal
-Compare structural AST rules with policy-aware LLM inspection. Learn why code-pattern detection and identifying harmful behavior are different tasks.
+Reproduce one part of a published analysis on real source code. Compare your evidence with an LLM or a read-only agent. The separate Java policy exercise prepares you for Assignment 2.
 
 ## How to work through this notebook
 Complete each TODO and replace each **Your response** placeholder. Run setup and data cells first. Blank analysis cells intentionally do nothing until you implement them; a clean scaffold run is not a completed lab. Keep your traditional analysis independent of the model's suggestions, then compare on matched inputs. Record uncertainties rather than inventing results.
@@ -38,16 +38,108 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 }
 ```
 
-## 2. Load the supplied inputs
-Inspect the schema and establish the unit of analysis. Use `DATA_GUIDE.md` and source manifests for provenance. Keep identifiers for joins, not as predictive features.
+## 2. Choose one paper and pin the source
+
+Work in groups for 30 minutes. Spend 5 minutes selecting a track and checking the revision, 12 minutes tracing the code, 8 minutes comparing methods and 5 minutes reporting a disagreement. [Browse all source versions](https://swy351.github.io/ece750-course/week03-sources.html).
+
+- **ORM** · [PetClinic](https://github.com/spring-projects/spring-petclinic/tree/08d84ed2b38c42d9410ecca5add77bd339a43fb5) and [Broadleaf](https://github.com/BroadleafCommerce/BroadleafCommerce/tree/c48963532496315a686bb210872e56fdceecd5c7) are candidate snapshots. PetClinic has the reported 51 Java files. The paper specifies Broadleaf 3.0 without a patch level. Start with PetClinic.
+- **Flow** · [Guava v19.0](https://github.com/google/guava/tree/daa84b68f31898f67a51207e193ee2ddabb088bf) and [Ant 1.9.7](https://github.com/apache/ant/tree/cecbf5c6bc454d4b28aca0a312b676a82264583f) are verified paper releases. Start with Guava. [Table II source index](https://swy351.github.io/ece750-course/week03-sources.html#paper-2) covers all 16 subjects.
+- **PEH** · Start with [curl at cfe79021](https://github.com/curl/curl/tree/cfe7902111ae5478738c7ace8086db74963b87c6). The [authors’ Dataset.csv](https://github.com/EH-Fixer/EH-Fixer/blob/e68bb57b07fe1375dd149db744b1c4d88cd1f017/Dataset/Dataset.csv) groups 89 historical cases by project. Each group can contain several revisions. Keep the manifest, Git history and patches outside model context until your findings are frozen.
+
+Set the track below. The setup retrieves only the selected files from GitHub and checks their hashes. For offline use, cache them beforehand or copy the matching files from a checkout under source-cache/TRACK/ with repository paths intact. Read source as text. No project build is needed for this exercise.
 
 ```{r chunk-2}
+track <- "Flow" # Choose ORM, Flow or PEH
+manifest <- jsonlite::fromJSON('[
+  {
+    "track": "ORM",
+    "repo": "spring-projects/spring-petclinic",
+    "commit": "08d84ed2b38c42d9410ecca5add77bd339a43fb5",
+    "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaOwnerRepositoryImpl.java",
+    "url": "https://raw.githubusercontent.com/spring-projects/spring-petclinic/08d84ed2b38c42d9410ecca5add77bd339a43fb5/src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaOwnerRepositoryImpl.java",
+    "sha256": "a04e341e23dd0962b90668ffa272ed2d438f2290fab5cd141ecdd84108f0ef42"
+  },
+  {
+    "track": "ORM",
+    "repo": "spring-projects/spring-petclinic",
+    "commit": "08d84ed2b38c42d9410ecca5add77bd339a43fb5",
+    "path": "src/main/java/org/springframework/samples/petclinic/model/Owner.java",
+    "url": "https://raw.githubusercontent.com/spring-projects/spring-petclinic/08d84ed2b38c42d9410ecca5add77bd339a43fb5/src/main/java/org/springframework/samples/petclinic/model/Owner.java",
+    "sha256": "0a42dbe420d8b3cce1ca21a60386b03537846cdde4047c9749ed3287e556f421"
+  },
+  {
+    "track": "ORM",
+    "repo": "spring-projects/spring-petclinic",
+    "commit": "08d84ed2b38c42d9410ecca5add77bd339a43fb5",
+    "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+    "url": "https://raw.githubusercontent.com/spring-projects/spring-petclinic/08d84ed2b38c42d9410ecca5add77bd339a43fb5/src/main/java/org/springframework/samples/petclinic/model/Pet.java",
+    "sha256": "025edec4cfc46b5709b413a967b5dbec4e4b0bfc71d068f124217390750b4187"
+  },
+  {
+    "track": "Flow",
+    "repo": "google/guava",
+    "commit": "daa84b68f31898f67a51207e193ee2ddabb088bf",
+    "path": "guava/src/com/google/common/io/Closer.java",
+    "url": "https://raw.githubusercontent.com/google/guava/daa84b68f31898f67a51207e193ee2ddabb088bf/guava/src/com/google/common/io/Closer.java",
+    "sha256": "c7ce90d5df03aa0a528f7364a98aab164b362da1560ed2c837d690373faf32d8"
+  },
+  {
+    "track": "Flow",
+    "repo": "google/guava",
+    "commit": "daa84b68f31898f67a51207e193ee2ddabb088bf",
+    "path": "guava/src/com/google/common/io/ByteSource.java",
+    "url": "https://raw.githubusercontent.com/google/guava/daa84b68f31898f67a51207e193ee2ddabb088bf/guava/src/com/google/common/io/ByteSource.java",
+    "sha256": "5cba23d370816062de3f463a6678bd48b6d05b71181fab998f5df9d5691568c1"
+  },
+  {
+    "track": "Flow",
+    "repo": "google/guava",
+    "commit": "daa84b68f31898f67a51207e193ee2ddabb088bf",
+    "path": "guava/src/com/google/common/io/ByteStreams.java",
+    "url": "https://raw.githubusercontent.com/google/guava/daa84b68f31898f67a51207e193ee2ddabb088bf/guava/src/com/google/common/io/ByteStreams.java",
+    "sha256": "d5e1b631f5995f7b5000ed60ee8d073cac8a90655aa2a642316e8e8a7d31fe97"
+  },
+  {
+    "track": "PEH",
+    "repo": "curl/curl",
+    "commit": "cfe7902111ae5478738c7ace8086db74963b87c6",
+    "path": "lib/setopt.c",
+    "url": "https://raw.githubusercontent.com/curl/curl/cfe7902111ae5478738c7ace8086db74963b87c6/lib/setopt.c",
+    "sha256": "afb3b7c2de83767f9469698946d37d36187d90425559aa05ab410e3bef7ce54d"
+  },
+  {
+    "track": "PEH",
+    "repo": "curl/curl",
+    "commit": "cfe7902111ae5478738c7ace8086db74963b87c6",
+    "path": "lib/easy.c",
+    "url": "https://raw.githubusercontent.com/curl/curl/cfe7902111ae5478738c7ace8086db74963b87c6/lib/easy.c",
+    "sha256": "0e95366ecdde0d1b740ab15d3fb1a730fa6097572fd261bcba70f93ad8d49a16"
+  }
+]')
+selected <- manifest[manifest$track == track, ]
+stopifnot(nrow(selected) > 0)
+source_files <- list()
+for (i in seq_len(nrow(selected))) {
+  item <- selected[i, ]
+  path <- file.path(ROOT, "source-cache", track, item$path)
+  if (!file.exists(path)) {
+    dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
+    tmp <- tempfile()
+    download.file(item$url, tmp, mode = "wb", quiet = TRUE, method = "libcurl")
+    stopifnot(digest::digest(file = tmp, algo = "sha256") == item$sha256)
+    stopifnot(file.copy(tmp, path))
+  }
+  stopifnot(digest::digest(file = path, algo = "sha256") == item$sha256)
+  source_files[[item$path]] <- readLines(path, warn = FALSE, encoding = "UTF-8")
+}
+print(selected[, c("commit", "path")])
+# Assignment 2 practice inputs
 cases <- read_jsonl("data/week03/code_cases.jsonl")
 real_code <- read_jsonl("data/week03/real_code_exploration.jsonl")
 ```
 
 ### TODO — Data audit
-Check row counts, key uniqueness, missing values, units and any split boundaries. State what may be used for fitting, tuning and final evaluation. Do not print whole telemetry tables.
+Record repository, complete commit hash, file scope, language and the unit you count. Inspect the file paths and confirm the hashes passed. Explain how the limited file set affects your conclusions.
 
 ```{r chunk-3}
 # TODO: implement data checks and a bounded schema/sample summary.
@@ -58,7 +150,14 @@ Check row counts, key uniqueness, missing values, units and any split boundaries
 TODO
 
 ## 3. Traditional analysis — TODO
-Run a Java AST detector in the course Eclipse/JDT environment and analyze its exported findings in R. Implement checks for empty catch bodies, broad caught types, and possible lost interruption. Return findings and locations separately from harmfulness judgments. Use development cases to construct boundary tests; preserve the supplied split for final evaluation. Document which assigned ICPC patterns require JDT bindings. Explore real-code records without treating them as labeled examples.
+
+Choose the track you loaded. Record file, line range, method, observed operation, caller evidence, outcome and uncertainty for each observation. Follow unresolved calls in the linked source tree and record any extra files.
+
+- **ORM** · Trace one owner lookup in JpaOwnerRepositoryImpl through the Owner and Pet mappings. Record which associations are requested and which a chosen use case consumes. Propose a query-count or timing experiment at two database sizes. Source inspection alone cannot establish a speedup.
+- **Flow** · Start with ByteSource.read() and trace its exceptional path through Closer. Count try blocks and catch clauses in your selected method, then trace one declared exception across a call boundary. Distinguish propagation, suppression and handling. Use JDT or manual tracing and document unresolved library calls. Compare scope with Table II before comparing counts.
+- **PEH** · Trace a failing option from curl_easy_setopt in easy.c into setopt.c and back to the caller. Record a return value, the check or forwarding step and one point where context could be lost. After freezing your analysis, inspect [the authors’ curl rows](https://github.com/EH-Fixer/EH-Fixer/blob/e68bb57b07fe1375dd149db744b1c4d88cd1f017/Dataset/Dataset.csv#L42-L54) and the [recorded change](https://github.com/curl/curl/commit/cfe7902111ae5478738c7ace8086db74963b87c6). Verify path and line against that revision. Classify the change from its diff. A listed SHA alone does not identify a pre-fix version.
+
+**Assignment 2 practice** · Use the separate code_cases.jsonl and real_code_exploration.jsonl inputs below. Implement a Java AST rule, test boundaries on development cases and distinguish pattern matches from harm under the supplied policy. Keep the original held-out IDs separate from the paper exercise.
 
 ```{r chunk-4}
 # TODO: implement your traditional method. Add focused cells as needed.
@@ -73,7 +172,10 @@ Run a Java AST detector in the course Eclipse/JDT environment and analyze its ex
 TODO
 
 ## 4. LLM / agent analysis — TODO
-Use the same fixed case IDs and provide code plus policy, never reference labels. Request structural finding, requires_action or uncertain, evidence, and missing context. Build and validate a JSON schema. Explain the gap between EH-Fixer's repair task and this detection/context lab; do not claim repair success without compilation/tests.
+
+Freeze your manual observations first. Give the model the same method and question. Ask for a claim, file and line evidence, missing context and uncertainty. Permit a second run to inspect at most three additional files from the same revision. Log each retrieval. Give the fixed prompt those same excerpts once more to isolate the effect of retrieval. Verify each claim against the source and explain one disagreement or unsupported inference. Keep later commits, reference patches and labels out of all three runs.
+
+For Assignment 2 practice, use the same Java case IDs and policies for both methods. Request a structural finding and a separate requires_action judgment or abstention. Preserve the supplied split.
 
 ```{r chunk-6}
 # TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
@@ -97,7 +199,7 @@ if (RUN_LIVE) {
 TODO
 
 ## 5. Submission and assignment/project connection
-Export one row per case with traditional flags and model judgments. Freeze rules/prompts before submitting held-out predictions for instructor scoring. Report structural correctness separately from harm assessment. This is direct preparation for Assignment 2: detector, tests, disagreements, and limitations.
+Submit the revision, file list, evidence table, prompt and tool log, one verified disagreement or agreement, and one limitation of the replication. Mark unrun models explicitly. Explain what extra measurements or tests would support the paper’s full claim. Keep the Assignment 2 practice predictions in a separate file. Only the original Java policy case IDs go to the existing Week 3 scorer.
 
 Save predictions under `submissions/` and include stable IDs. Include your completed notebook, run records (or explicit not-run status), and a short interpretation. Do not include credentials. Restart the R session and rerun before submitting.
 
@@ -117,11 +219,11 @@ dir.create(SUBMISSIONS, showWarnings = FALSE)
 - [ ] No TODOs remain in the work being submitted (optional activities may be marked not applicable).
 
 ## Discussion questions
-1. When is an empty catch legitimate? Which policy information would a static analyzer need to decide?
-2. How would two annotators resolve disagreement about “requires action”?
-3. The LLM receives policy text while the baseline ignores it. What is needed for an information-controlled comparison?
-4. Why does perfect agreement on these authored cases say little about real software?
-5. What changes when exception propagation crosses methods or libraries?
+1. Which observation can another group reproduce from the same revision?
+2. What would change if you used the latest release or a different file scope?
+3. Which claim requires a workload, dependency information or historical evidence?
+4. Did retrieval add evidence beyond what the fixed prompt saw? How did you check?
+5. When can a valid structural match be harmless under the caller’s policy?
 
 **Your response:** TODO
 

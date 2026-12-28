@@ -7802,7 +7802,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Week-3:-Source-code-and-exception-handling-%E2%80%94-Student-edition">Week 3: Source code and exception handling — Student edition<a class="anchor-link" href="#Week-3:-Source-code-and-exception-handling-%E2%80%94-Student-edition">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Compare structural AST rules with policy-aware LLM inspection. Learn why code-pattern detection and identifying harmful behavior are different tasks.</p>
+<h1 id="Week-3:-Source-code-and-exception-handling-%E2%80%94-Student-edition">Week 3: Source code and exception handling — Student edition<a class="anchor-link" href="#Week-3:-Source-code-and-exception-handling-%E2%80%94-Student-edition">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Reproduce one part of a published analysis on real source code. Compare your evidence with an LLM or a read-only agent. The separate Java policy exercise prepares you for Assignment 2.</p>
 </div>
 </div>
 </div>
@@ -7863,7 +7863,13 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Load-the-supplied-inputs">2. Load the supplied inputs<a class="anchor-link" href="#2.-Load-the-supplied-inputs">¶</a></h2><p>Inspect the schema and establish the unit of analysis. Use <code>DATA_GUIDE.md</code> and source manifests for provenance. Keep identifiers for joins, not as predictive features.</p>
+<h2 id="2.-Choose-one-paper-and-pin-the-source">2. Choose one paper and pin the source<a class="anchor-link" href="#2.-Choose-one-paper-and-pin-the-source">¶</a></h2><p>Work in groups for 30 minutes. Spend 5 minutes selecting a track and checking the revision, 12 minutes tracing the code, 8 minutes comparing methods and 5 minutes reporting a disagreement. <a href="https://swy351.github.io/ece750-course/week03-sources.html">Browse all source versions</a>.</p>
+<ul>
+<li><strong>ORM</strong> · <a href="https://github.com/spring-projects/spring-petclinic/tree/08d84ed2b38c42d9410ecca5add77bd339a43fb5">PetClinic</a> and <a href="https://github.com/BroadleafCommerce/BroadleafCommerce/tree/c48963532496315a686bb210872e56fdceecd5c7">Broadleaf</a> are candidate snapshots. PetClinic has the reported 51 Java files. The paper specifies Broadleaf 3.0 without a patch level. Start with PetClinic.</li>
+<li><strong>Flow</strong> · <a href="https://github.com/google/guava/tree/daa84b68f31898f67a51207e193ee2ddabb088bf">Guava v19.0</a> and <a href="https://github.com/apache/ant/tree/cecbf5c6bc454d4b28aca0a312b676a82264583f">Ant 1.9.7</a> are verified paper releases. Start with Guava. <a href="https://swy351.github.io/ece750-course/week03-sources.html#paper-2">Table II source index</a> covers all 16 subjects.</li>
+<li><strong>PEH</strong> · Start with <a href="https://github.com/curl/curl/tree/cfe7902111ae5478738c7ace8086db74963b87c6">curl at cfe79021</a>. The <a href="https://github.com/EH-Fixer/EH-Fixer/blob/e68bb57b07fe1375dd149db744b1c4d88cd1f017/Dataset/Dataset.csv">authors’ Dataset.csv</a> groups 89 historical cases by project. Each group can contain several revisions. Keep the manifest, Git history and patches outside model context until your findings are frozen.</li>
+</ul>
+<p>Set the track below. The setup retrieves only the selected files from GitHub and checks their hashes. For offline use, cache them beforehand or copy the matching files from a checkout under source-cache/TRACK/ with repository paths intact. Read source as text. No project build is needed for this exercise.</p>
 </div>
 </div>
 </div>
@@ -7875,7 +7881,92 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">cases</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week03/code_cases.jsonl'</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="n">track</span> <span class="o">=</span> <span class="s1">'Flow'</span>  <span class="c1"># Choose ORM, Flow or PEH</span>
+<span class="n">manifest</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="sa">r</span><span class="s1">'''[</span>
+<span class="s1">  {</span>
+<span class="s1">    "track": "ORM",</span>
+<span class="s1">    "repo": "spring-projects/spring-petclinic",</span>
+<span class="s1">    "commit": "08d84ed2b38c42d9410ecca5add77bd339a43fb5",</span>
+<span class="s1">    "path": "src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaOwnerRepositoryImpl.java",</span>
+<span class="s1">    "url": "https://raw.githubusercontent.com/spring-projects/spring-petclinic/08d84ed2b38c42d9410ecca5add77bd339a43fb5/src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaOwnerRepositoryImpl.java",</span>
+<span class="s1">    "sha256": "a04e341e23dd0962b90668ffa272ed2d438f2290fab5cd141ecdd84108f0ef42"</span>
+<span class="s1">  },</span>
+<span class="s1">  {</span>
+<span class="s1">    "track": "ORM",</span>
+<span class="s1">    "repo": "spring-projects/spring-petclinic",</span>
+<span class="s1">    "commit": "08d84ed2b38c42d9410ecca5add77bd339a43fb5",</span>
+<span class="s1">    "path": "src/main/java/org/springframework/samples/petclinic/model/Owner.java",</span>
+<span class="s1">    "url": "https://raw.githubusercontent.com/spring-projects/spring-petclinic/08d84ed2b38c42d9410ecca5add77bd339a43fb5/src/main/java/org/springframework/samples/petclinic/model/Owner.java",</span>
+<span class="s1">    "sha256": "0a42dbe420d8b3cce1ca21a60386b03537846cdde4047c9749ed3287e556f421"</span>
+<span class="s1">  },</span>
+<span class="s1">  {</span>
+<span class="s1">    "track": "ORM",</span>
+<span class="s1">    "repo": "spring-projects/spring-petclinic",</span>
+<span class="s1">    "commit": "08d84ed2b38c42d9410ecca5add77bd339a43fb5",</span>
+<span class="s1">    "path": "src/main/java/org/springframework/samples/petclinic/model/Pet.java",</span>
+<span class="s1">    "url": "https://raw.githubusercontent.com/spring-projects/spring-petclinic/08d84ed2b38c42d9410ecca5add77bd339a43fb5/src/main/java/org/springframework/samples/petclinic/model/Pet.java",</span>
+<span class="s1">    "sha256": "025edec4cfc46b5709b413a967b5dbec4e4b0bfc71d068f124217390750b4187"</span>
+<span class="s1">  },</span>
+<span class="s1">  {</span>
+<span class="s1">    "track": "Flow",</span>
+<span class="s1">    "repo": "google/guava",</span>
+<span class="s1">    "commit": "daa84b68f31898f67a51207e193ee2ddabb088bf",</span>
+<span class="s1">    "path": "guava/src/com/google/common/io/Closer.java",</span>
+<span class="s1">    "url": "https://raw.githubusercontent.com/google/guava/daa84b68f31898f67a51207e193ee2ddabb088bf/guava/src/com/google/common/io/Closer.java",</span>
+<span class="s1">    "sha256": "c7ce90d5df03aa0a528f7364a98aab164b362da1560ed2c837d690373faf32d8"</span>
+<span class="s1">  },</span>
+<span class="s1">  {</span>
+<span class="s1">    "track": "Flow",</span>
+<span class="s1">    "repo": "google/guava",</span>
+<span class="s1">    "commit": "daa84b68f31898f67a51207e193ee2ddabb088bf",</span>
+<span class="s1">    "path": "guava/src/com/google/common/io/ByteSource.java",</span>
+<span class="s1">    "url": "https://raw.githubusercontent.com/google/guava/daa84b68f31898f67a51207e193ee2ddabb088bf/guava/src/com/google/common/io/ByteSource.java",</span>
+<span class="s1">    "sha256": "5cba23d370816062de3f463a6678bd48b6d05b71181fab998f5df9d5691568c1"</span>
+<span class="s1">  },</span>
+<span class="s1">  {</span>
+<span class="s1">    "track": "Flow",</span>
+<span class="s1">    "repo": "google/guava",</span>
+<span class="s1">    "commit": "daa84b68f31898f67a51207e193ee2ddabb088bf",</span>
+<span class="s1">    "path": "guava/src/com/google/common/io/ByteStreams.java",</span>
+<span class="s1">    "url": "https://raw.githubusercontent.com/google/guava/daa84b68f31898f67a51207e193ee2ddabb088bf/guava/src/com/google/common/io/ByteStreams.java",</span>
+<span class="s1">    "sha256": "d5e1b631f5995f7b5000ed60ee8d073cac8a90655aa2a642316e8e8a7d31fe97"</span>
+<span class="s1">  },</span>
+<span class="s1">  {</span>
+<span class="s1">    "track": "PEH",</span>
+<span class="s1">    "repo": "curl/curl",</span>
+<span class="s1">    "commit": "cfe7902111ae5478738c7ace8086db74963b87c6",</span>
+<span class="s1">    "path": "lib/setopt.c",</span>
+<span class="s1">    "url": "https://raw.githubusercontent.com/curl/curl/cfe7902111ae5478738c7ace8086db74963b87c6/lib/setopt.c",</span>
+<span class="s1">    "sha256": "afb3b7c2de83767f9469698946d37d36187d90425559aa05ab410e3bef7ce54d"</span>
+<span class="s1">  },</span>
+<span class="s1">  {</span>
+<span class="s1">    "track": "PEH",</span>
+<span class="s1">    "repo": "curl/curl",</span>
+<span class="s1">    "commit": "cfe7902111ae5478738c7ace8086db74963b87c6",</span>
+<span class="s1">    "path": "lib/easy.c",</span>
+<span class="s1">    "url": "https://raw.githubusercontent.com/curl/curl/cfe7902111ae5478738c7ace8086db74963b87c6/lib/easy.c",</span>
+<span class="s1">    "sha256": "0e95366ecdde0d1b740ab15d3fb1a730fa6097572fd261bcba70f93ad8d49a16"</span>
+<span class="s1">  }</span>
+<span class="s1">]'''</span><span class="p">)</span>
+<span class="n">selected</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">manifest</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s1">'track'</span><span class="p">]</span> <span class="o">==</span> <span class="n">track</span><span class="p">]</span>
+<span class="k">assert</span> <span class="n">selected</span><span class="p">,</span> <span class="s1">'Choose ORM, Flow or PEH'</span>
+<span class="n">source_files</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">selected</span><span class="p">:</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'source-cache'</span> <span class="o">/</span> <span class="n">track</span> <span class="o">/</span> <span class="n">row</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">([</span><span class="s1">'curl'</span><span class="p">,</span> <span class="s1">'-fsSL'</span><span class="p">,</span> <span class="s1">'--max-time'</span><span class="p">,</span> <span class="s1">'45'</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s1">'url'</span><span class="p">]])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span> <span class="o">!=</span> <span class="n">row</span><span class="p">[</span><span class="s1">'sha256'</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Revision mismatch: '</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">source_files</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">selected</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'commit'</span><span class="p">],</span> <span class="nb">list</span><span class="p">(</span><span class="n">source_files</span><span class="p">))</span>
+<span class="c1"># Assignment 2 practice inputs</span>
+<span class="n">cases</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week03/code_cases.jsonl'</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">real_code</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week03/real_code_exploration.jsonl'</span><span class="p">,</span> <span class="n">lines</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -7889,7 +7980,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="TODO-%E2%80%94-Data-audit">TODO — Data audit<a class="anchor-link" href="#TODO-%E2%80%94-Data-audit">¶</a></h3><p>Check row counts, key uniqueness, missing values, units and any split boundaries. State what may be used for fitting, tuning and final evaluation. Do not print whole telemetry tables.</p>
+<h3 id="TODO-%E2%80%94-Data-audit">TODO — Data audit<a class="anchor-link" href="#TODO-%E2%80%94-Data-audit">¶</a></h3><p>Record repository, complete commit hash, file scope, language and the unit you count. Inspect the file paths and confirm the hashes passed. Explain how the limited file set affects your conclusions.</p>
 </div>
 </div>
 </div>
@@ -7926,7 +8017,13 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-Traditional-analysis-%E2%80%94-TODO">3. Traditional analysis — TODO<a class="anchor-link" href="#3.-Traditional-analysis-%E2%80%94-TODO">¶</a></h2><p>Parse Java using javalang. Implement checks for empty catch bodies, broad caught types, and possible lost interruption. Return findings and locations separately from harmfulness judgments. Use development cases to construct boundary tests; preserve the supplied split for final evaluation. Document which assigned ICPC patterns require JDT bindings. Explore real-code records without treating them as labeled examples.</p>
+<h2 id="3.-Traditional-analysis-%E2%80%94-TODO">3. Traditional analysis — TODO<a class="anchor-link" href="#3.-Traditional-analysis-%E2%80%94-TODO">¶</a></h2><p>Choose the track you loaded. Record file, line range, method, observed operation, caller evidence, outcome and uncertainty for each observation. Follow unresolved calls in the linked source tree and record any extra files.</p>
+<ul>
+<li><strong>ORM</strong> · Trace one owner lookup in JpaOwnerRepositoryImpl through the Owner and Pet mappings. Record which associations are requested and which a chosen use case consumes. Propose a query-count or timing experiment at two database sizes. Source inspection alone cannot establish a speedup.</li>
+<li><strong>Flow</strong> · Start with ByteSource.read() and trace its exceptional path through Closer. Count try blocks and catch clauses in your selected method, then trace one declared exception across a call boundary. Distinguish propagation, suppression and handling. Use JDT or manual tracing and document unresolved library calls. Compare scope with Table II before comparing counts.</li>
+<li><strong>PEH</strong> · Trace a failing option from curl_easy_setopt in easy.c into setopt.c and back to the caller. Record a return value, the check or forwarding step and one point where context could be lost. After freezing your analysis, inspect <a href="https://github.com/EH-Fixer/EH-Fixer/blob/e68bb57b07fe1375dd149db744b1c4d88cd1f017/Dataset/Dataset.csv#L42-L54">the authors’ curl rows</a> and the <a href="https://github.com/curl/curl/commit/cfe7902111ae5478738c7ace8086db74963b87c6">recorded change</a>. Verify path and line against that revision. Classify the change from its diff. A listed SHA alone does not identify a pre-fix version.</li>
+</ul>
+<p><strong>Assignment 2 practice</strong> · Use the separate code_cases.jsonl and real_code_exploration.jsonl inputs below. Implement a Java AST rule, test boundaries on development cases and distinguish pattern matches from harm under the supplied policy. Keep the original held-out IDs separate from the paper exercise.</p>
 </div>
 </div>
 </div>
@@ -7977,7 +8074,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><p>Use the same fixed case IDs and provide code plus policy, never reference labels. Request structural finding, requires_action or uncertain, evidence, and missing context. Build and validate a JSON schema. Explain the gap between EH-Fixer's repair task and this detection/context lab; do not claim repair success without compilation/tests.</p>
+<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><p>Freeze your manual observations first. Give the model the same method and question. Ask for a claim, file and line evidence, missing context and uncertainty. Permit a second run to inspect at most three additional files from the same revision. Log each retrieval. Give the fixed prompt those same excerpts once more to isolate the effect of retrieval. Verify each claim against the source and explain one disagreement or unsupported inference. Keep later commits, reference patches and labels out of all three runs.</p>
+<p>For Assignment 2 practice, use the same Java case IDs and policies for both methods. Request a structural finding and a separate requires_action judgment or abstention. Preserve the supplied split.</p>
 </div>
 </div>
 </div>
@@ -8035,8 +8133,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Export one row per case with traditional flags and model judgments. Freeze rules/prompts before submitting held-out predictions for instructor scoring. Report structural correctness separately from harm assessment. This is direct preparation for Assignment 2: detector, tests, disagreements, and limitations.</p>
-<p>Save predictions under <code>submissions/</code> and include stable IDs. Include your completed notebook, run records (or explicit not-run status), and a short interpretation. Do not include credentials. Restart the kernel and rerun before submitting.</p>
+<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit the revision, file list, evidence table, prompt and tool log, one verified disagreement or agreement, and one limitation of the replication. Mark unrun models explicitly. Explain what extra measurements or tests would support the paper’s full claim. Keep the Assignment 2 practice predictions in a separate file. Only the original Java policy case IDs go to the existing Week 3 scorer.</p>
 </div>
 </div>
 </div>
@@ -8082,11 +8179,11 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Discussion-questions">Discussion questions<a class="anchor-link" href="#Discussion-questions">¶</a></h2><ol>
-<li>When is an empty catch legitimate? Which policy information would a static analyzer need to decide?</li>
-<li>How would two annotators resolve disagreement about “requires action”?</li>
-<li>The LLM receives policy text while the baseline ignores it. What is needed for an information-controlled comparison?</li>
-<li>Why does perfect agreement on these authored cases say little about real software?</li>
-<li>What changes when exception propagation crosses methods or libraries?</li>
+<li>Which observation can another group reproduce from the same revision?</li>
+<li>What would change if you used the latest release or a different file scope?</li>
+<li>Which claim requires a workload, dependency information or historical evidence?</li>
+<li>Did retrieval add evidence beyond what the fixed prompt saw? How did you check?</li>
+<li>When can a valid structural match be harmless under the caller’s policy?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
 </div>

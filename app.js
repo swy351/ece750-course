@@ -15,21 +15,57 @@ function home(){main.innerHTML=`<section class="hero"><div class="kicker">Univer
 function week(w){const n=w.week;if(n===6){main.innerHTML=`<div class="kicker">Week 06</div><h1>Reading Week</h1>`;return}main.innerHTML=`<a class="back" href="#home">← All weeks</a><div class="kicker" style="margin-top:28px">Week ${String(n).padStart(2,'0')} · ${esc(w.tag)}</div><h1>${esc(w.title)}</h1>${focusLabel(w)}<p class="lead">${esc(w.subtitle)}</p><div class="link-row"><a href="#week/${n}/lessons">Lesson notes</a><a href="#week/${n}/papers">Papers & discussion</a><a href="#week/${n}/lab">Lab instructions</a><a href="#week/${n}/connection">Assessment connection</a></div><section id="lessons"><h2>Build the reasoning</h2>${w.lessons.map((l,i)=>`<article class="lesson"><span class="num">${n}.${i+1}</span><h3>${esc(l.title)}</h3><p>${esc(l.text)}</p></article>`).join('')}</section>${[1,5,8].includes(n)?thresholdLab():[7,12].includes(n)?leakageLab():n===11?windowLab():''}<section id="papers"><h2>Papers to present and discuss</h2><p class="small">Present the question, data and method; trace one claim to its evidence; then explain the lab connection.</p>${w.papers.length?w.papers.map(p=>`<article class="reading"><span class="venue">${esc(p.venue)}</span><h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)} ↗</a></h3><p>${esc(p.idea)}</p><p><strong>Discuss:</strong> ${esc(p.question)}</p><p><strong>Lab connection:</strong> ${esc(p.connection)}</p></article>`).join(''):'<p>No new required paper. Revisit the earlier readings relevant to your detector, proposal or modeling analysis.</p>'}${n===7?'<p class="small">Data Interpreter is a provisional methodological reading from outside the software engineering venues.</p>':''}</section><section id="lab"><h2>${n===9?'Demonstration & proposal workshop':'Run the lab'}</h2><div class="actions"><a class="button primary" href="labs/${w.notebook}.html">Read Python notebook</a><a class="button" href="notebooks/${w.notebook}.ipynb" download>Download Python notebook</a><a class="button" href="downloads/student-labs.zip" download>Python data package</a></div><div class="actions"><a class="button" href="r/${w.notebook}.html">Read R version</a><a class="button" href="r/${w.notebook}.Rmd" download>Download R Markdown</a><a class="button" href="downloads/student-r-labs.zip" download>Full R package + data</a></div><p class="small">Extract the full package before running. Individual notebooks require its local data and helper. LLM execution is opt-in; TODOs are for you to complete.</p><div class="two"><div class="panel labtext">${w.traditional}</div><div class="panel labtext"><h2>LLM / agent analysis</h2>${w.llm}</div></div><div class="discussion">${w.discussion}</div></section><section id="connection"><h2>Carry this into your assessment</h2><p>${esc(w.connection)}</p><p><a href="#assignments">Assignment requirements and rubrics →</a></p></section><section><h2>Your learning notes</h2><label for="notes" class="small">What did the evidence change about your understanding?</label><textarea id="notes" placeholder="Record an assumption, a disagreement, or a question to investigate."></textarea><p class="save-status" id="saved" aria-live="polite">Notes stay in this browser. They are not submitted or synced.</p></section><div class="week-bottom"><button id="complete">${completed.includes(n)?'Mark as not reviewed':'Mark week as reviewed'}</button><div>${n>1?`<a href="#week/${n-1}">← Week ${n-1}</a> &nbsp; `:''}${n<12?`<a href="#week/${n+1}">Week ${n+1} →</a>`:'<a href="#assignments">Review the assignments →</a>'}</div></div>`;$('#notes').value=read('ece750-notes-'+n,'');$('#notes').oninput=()=>{$('#saved').textContent=write('ece750-notes-'+n,$('#notes').value)?'Saved in this browser only. Not submitted or synced.':'Browser storage unavailable. Copy your notes before leaving.'};$('#complete').onclick=()=>{completed=completed.includes(n)?completed.filter(x=>x!==n):[...completed,n];write('ece750-progress',completed);progress();$('#complete').textContent=completed.includes(n)?'Mark as not reviewed':'Mark week as reviewed'};wirePractice()}
 function schedule(){
   const paperData = {
-  "https://petertsehsun.github.io/papers/peter_icse2014.pdf": [
-    "week03-data.zip",
-    "Java cases",
-    "Practice defining rules on exception handlers."
-  ],
-  "https://guipadua.github.io/resources/scam2017-revisiting-eh_cr.pdf": [
-    "week03-data.zip",
-    "Java cases",
-    "Trace exceptions in the Apache excerpts."
-  ],
-  "https://leopard-lab.github.io/paper/FSE2025-HaoranLiu.pdf": [
-    "week03-data.zip",
-    "Java cases",
-    "Apply the context analysis to Java."
-  ],
+  "https://petertsehsun.github.io/papers/peter_icse2014.pdf": {
+    "links": [
+      [
+        "https://github.com/spring-projects/spring-petclinic/tree/08d84ed2b38c42d9410ecca5add77bd339a43fb5",
+        "PetClinic · Dec 2013"
+      ],
+      [
+        "https://github.com/BroadleafCommerce/BroadleafCommerce/tree/c48963532496315a686bb210872e56fdceecd5c7",
+        "Broadleaf 3.0.0 GA"
+      ],
+      [
+        "week03-sources.html#paper-1",
+        "Version notes"
+      ]
+    ],
+    "note": "Candidate snapshots. The paper gives no exact commits."
+  },
+  "https://guipadua.github.io/resources/scam2017-revisiting-eh_cr.pdf": {
+    "links": [
+      [
+        "https://github.com/google/guava/tree/daa84b68f31898f67a51207e193ee2ddabb088bf",
+        "Guava v19.0"
+      ],
+      [
+        "https://github.com/apache/ant/tree/cecbf5c6bc454d4b28aca0a312b676a82264583f",
+        "Ant 1.9.7"
+      ],
+      [
+        "week03-sources.html#paper-2",
+        "All 16 study subjects"
+      ]
+    ],
+    "note": "Release tags verified against Table II."
+  },
+  "https://leopard-lab.github.io/paper/FSE2025-HaoranLiu.pdf": {
+    "links": [
+      [
+        "https://github.com/curl/curl/tree/cfe7902111ae5478738c7ace8086db74963b87c6",
+        "curl · cfe79021"
+      ],
+      [
+        "https://github.com/EH-Fixer/EH-Fixer/blob/e68bb57b07fe1375dd149db744b1c4d88cd1f017/Dataset/Dataset.csv",
+        "Authors’ data · 89 cases"
+      ],
+      [
+        "week03-sources.html#paper-3",
+        "Browse case revisions"
+      ]
+    ],
+    "note": "Historical revisions vary by source location."
+  },
   "https://users.encs.concordia.ca/~eshihab/pubs/Wehaibi_SANER2016.pdf": [
     "week05-satd.zip",
     "SATD comments",
@@ -108,7 +144,9 @@ function schedule(){
 };
   function dataLink(p){
     if(!paperData[p.url]) return '';
-    const [file, label, note] = paperData[p.url];
+    const entry = paperData[p.url];
+    if(entry.links) return `<div class="paper-data">${entry.links.map(([url,label])=>`<div><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a></div>`).join('')}<span class="small">${esc(entry.note)}</span></div>`;
+    const [file, label, note] = entry;
     return `<div class="paper-data"><a href="downloads/${file}" download>${esc(label)} ↓ ZIP</a>${note?`<span class="small">${esc(note)}</span>`:''}</div>`;
   }
   const papersAt = week => course.weeks.find(w => w.week === week).papers;
@@ -124,7 +162,7 @@ function schedule(){
       `<li><div><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a><br><span class="small">${esc(p.venue)}${p.url.includes('sciencedirect.com')?' · Library access may be required':''}</span></div>${dataLink(p)}</li>`
     ).join('') + '</ul>';
   }
-  main.innerHTML=`<div class="kicker">The twelve-week sequence</div><h1>Course schedule and papers</h1><p class="lead">Open a paper by its title. The ZIP beside it contains the Python and R lab data. Papers that share a sample link to the same file.</p><div class="table-wrap"><table class="schedule"><thead><tr><th scope="col">Week</th><th scope="col">Topic</th><th scope="col">Papers and lab data</th></tr></thead><tbody>${course.weeks.map(w=>w.week===6?`<tr><th scope="row">6</th><td colspan="2">Reading Week</td></tr>`:`<tr><th scope="row">${w.week}</th><td><a href="#week/${w.week}">${esc(w.title)}</a><br><span class="small">${esc(w.tag)}</span>${focusLabel(w)}</td><td>${readings(w)}</td></tr>`).join('')}</tbody></table></div>`;
+  main.innerHTML=`<div class="kicker">The twelve-week sequence</div><h1>Course schedule and papers</h1><p class="lead">Open a paper by its title. Use the links beside each paper for source code or lab data. Week 3 lists specific project revisions and the authors’ EH-Fixer dataset.</p><div class="table-wrap"><table class="schedule"><thead><tr><th scope="col">Week</th><th scope="col">Topic</th><th scope="col">Papers and lab data</th></tr></thead><tbody>${course.weeks.map(w=>w.week===6?`<tr><th scope="row">6</th><td colspan="2">Reading Week</td></tr>`:`<tr><th scope="row">${w.week}</th><td><a href="#week/${w.week}">${esc(w.title)}</a><br><span class="small">${esc(w.tag)}</span>${focusLabel(w)}</td><td>${readings(w)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function assignments(){main.innerHTML=`<div class="kicker">Apply the course</div><h1>Assignments & project</h1><p class="lead">Build a reproducible reference analysis in Python or R. Use LLMs and agents as methods to investigate and audit.</p><p>Submit a completed Python <code>.ipynb</code> or R <code>.Rmd</code>, executed HTML, helper code, environment details and task-appropriate machine-readable results (including frozen predictions where required). Both languages use the same rubric. Assignment 2 also requires the Java/JDT detector and tests. See each handout for the full submission checklist.</p><div class="two"><section class="panel"><span class="eyebrow">Assignment 2 · Groups of two · 13%</span><h2>Replicate and evaluate a detector</h2><p>Implement assigned exception-handling patterns, test boundary cases, and distinguish structural findings from contextual harm.</p><ul><li>Faithful detector: 30%</li><li>Tests and evaluation: 25%</li><li>LLM / agent comparison: 20%</li><li>Findings and limitations: 10%</li><li>Demonstration: 15%</li></ul><a class="button primary" href="handouts/Assignment_2_Student_Handout.html">Read Assignment 2 →</a><p class="small">Prepare in Weeks 2–4; demonstrate in Week 9.</p></section><section class="panel"><span class="eyebrow">Assignment 3 · Individual · 10%</span><h2>Build, audit and verify an analysis</h2><p>Compare groups, model conditional associations, interpret effects, and evaluate frozen predictions on your assigned dataset.</p><ul><li>Q1 group comparison: 2% of course</li><li>Q2 modeling: 2%</li><li>Q3 effects: 3%</li><li>Q4 prediction: 3%</li></ul><a class="button primary" href="handouts/Assignment_3_Student_Handout.html">Read Assignment 3 →</a><p class="small">Prepare in Weeks 5, 7, 8 and 12.</p></section></div><div class="actions"><a class="button" href="downloads/assignment-handouts.zip" download>Download handouts + blank schemas</a><a class="button" href="labs/assignment03_mylyn_analysis_and_agent_audit.html">Mylyn practice notebook (Python)</a><a class="button" href="r/assignment03_mylyn_analysis_and_agent_audit.html">Mylyn practice notebook (R)</a></div><h2>Develop the project in stages</h2><p>Use Python or R for a focused software-analytics study. Submit a report, executed notebook and HTML, reproducible code/environment, data and evaluation manifests, machine-readable results, model traces and a claim audit. The project guide defines a 100-point rubric; course weighting and deadlines remain on LEARN.</p><div class="actions"><a class="button primary" href="handouts/PROJECT_GUIDE.html">Read the project guide →</a><a class="button" href="handouts/PROJECT_GUIDE.md" download>Download project guide</a><a class="button" href="handouts/PROJECT_PROPOSAL_TEMPLATE.html">Proposal template</a><a class="button" href="handouts/PROJECT_FINAL_REPORT_TEMPLATE.html">Final report template</a><a class="button" href="downloads/project-templates.zip" download>Download project templates</a><a class="button primary" href="project-starter/index.html">Project starter kit (Python / R)</a><a class="button" href="downloads/project-starter-kit.zip" download>Download complete project kit</a></div><div class="table-wrap"><table><tr><th>Stage</th><th>Evidence to prepare</th></tr><tr><td>Weeks 1–2</td><td>A question, unit of analysis, relevant paper and data source.</td></tr><tr><td>Weeks 3–5 and 7</td><td>A feasible sample, baseline, labeling plan and evaluation design.</td></tr><tr><td>Week 9</td><td>A proposal with matched comparison, split, metric, budget and risks.</td></tr><tr><td>Weeks 10–11</td><td>Implementation, reproducible runs and investigation of failures.</td></tr><tr><td>Week 12</td><td>Evaluation and audit clinic; evidence-backed conclusions and limits.</td></tr></table></div><p class="small">These are learning milestones, not additional deadlines or grade weights. Assignment 1 and project submission policies remain as posted on LEARN.</p><h2>Using models responsibly in the experiment</h2><p>Disclose assistance, preserve original and corrected runs, validate outputs, and keep withheld answers outside model tools. Coding assistance and an experimentally evaluated agent are different roles. A justified negative result earns methodological credit; the model does not need to win.</p><p>When a model cannot be run, follow the handout’s protocol-only instructions and mark results not run. Do not invent responses or scores.</p>`}
 function resources(){main.innerHTML=`<div class="kicker">Start with a reproducible setup</div><h1>Notebooks & resources</h1><p class="lead">Download the full student package once, then work through the weekly notebooks.</p><div class="actions">${downloads()}</div><h2>Python setup</h2><ol><li>Extract the ZIP and open <code>student/START_HERE.html</code>.</li><li>Create a virtual environment and install <code>student/requirements.txt</code>.</li><li>Select that Python environment in your notebook editor.</li><li>Run from <code>student/</code> or <code>student/notebooks/</code>.</li><li>Complete the TODOs, retain your outputs, and follow the handout’s submission checklist.</li></ol><pre class="panel">python -m venv .venv
@@ -141,5 +179,5 @@ function wirePractice(){if($('#threshold')){const update=()=>{const scores=[.9,.
 if($('#check-leakage'))$('#check-leakage').onclick=()=>{const chosen=$('input[name=leakage]:checked')?.value;$('#leakage-feedback').innerHTML=`<p class="feedback">${!chosen?'Select a protocol first.':chosen==='b'?'Correct. The validation folds include preprocessing, and the final holdout stays outside selection.':chosen==='a'?'Scaling all rows lets holdout information influence preprocessing. Fit it separately within each training fold.':'Test-label threshold selection turns the holdout into tuning data. Use training-only validation and freeze the decision rule.'}</p>`};
 if($('#window')){const update=()=>{const n=+$('#window').value,v=[10,10,10,10,10,100].slice(-n),s=[...v].sort((a,b)=>a-b),median=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;$('#window-value').textContent=n+' bucket'+(n===1?'':'s');document.querySelectorAll('.bar-chart div').forEach((b,i)=>b.classList.toggle('active',i>=6-n));$('#window-results').innerHTML=`<div class="metric-row"><div><strong>${(v.reduce((a,b)=>a+b,0)/n).toFixed(1)} ms</strong><span>window mean</span></div><div><strong>${median} ms</strong><span>window median</span></div><div><strong>100 ms</strong><span>peak bucket</span></div></div>`};$('#window').oninput=update;update()}}
 function render(){const [route,arg,section]=(location.hash||'#home').slice(1).split('/');progress();if(route==='week'){const w=course.weeks.find(w=>w.week===Number(arg));if(w)week(w);else main.innerHTML='<h1>Week not found</h1><p><a href="#home">Browse the twelve weeks</a></p>'}else if(route==='schedule')schedule();else if(route==='assignments')assignments();else if(route==='resources')resources();else if(route==='about')about();else home();$('#browse').open=false;document.title=($('#main h1')?.textContent||'Software Analytics')+' · ECE 750';if(section&&['lessons','papers','lab','connection'].includes(section)){document.getElementById(section)?.scrollIntoView()}else window.scrollTo(0,0)}
-fetch('course.json?v=winter27-intro').then(r=>{if(!r.ok)throw Error('Course load failed');return r.json()}).then(d=>{course=d;render();addEventListener('hashchange',render)}).catch(()=>{main.innerHTML='<h1>The course could not load</h1><p>Reload the hosted site, or serve the downloaded website through a local HTTP server.</p>'});
+fetch('course.json?v=winter27-source3').then(r=>{if(!r.ok)throw Error('Course load failed');return r.json()}).then(d=>{course=d;render();addEventListener('hashchange',render)}).catch(()=>{main.innerHTML='<h1>The course could not load</h1><p>Reload the hosted site, or serve the downloaded website through a local HTTP server.</p>'});
 $('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};
