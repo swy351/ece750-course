@@ -446,13 +446,13 @@ R student edition</h1>
 <li><a href="#r-implementation-notes" id="toc-r-implementation-notes">R
 implementation notes</a></li>
 <li><a href="#week-10-execution-logs-and-event-templates-student-edition" id="toc-week-10-execution-logs-and-event-templates-student-edition">Week
-9: Execution logs and event templates — Student edition</a>
+10: Execution logs and event templates — Student edition</a>
 <ul>
 <li><a href="#goal" id="toc-goal">Goal</a></li>
 <li><a href="#how-to-work-through-this-notebook" id="toc-how-to-work-through-this-notebook">How to work through this
 notebook</a></li>
 <li><a href="#setup" id="toc-setup">1. Setup</a></li>
-<li><a href="#load-the-supplied-inputs" id="toc-load-the-supplied-inputs">2. Load the supplied inputs</a>
+<li><a href="#connect-the-three-studies" id="toc-connect-the-three-studies">2. Connect the three studies</a>
 <ul>
 <li><a href="#todo-data-audit" id="toc-todo-data-audit">TODO — Data
 audit</a></li>
@@ -526,13 +526,25 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
   knitr::opts_chunk$set(fig.width = 8, fig.height = 4, collapse = TRUE)
 }</code></pre>
 </div>
-<div id="load-the-supplied-inputs" class="section level2">
-<h2>2. Load the supplied inputs</h2>
-<p>Inspect the schema and establish the unit of analysis. Use
-<code>DATA_GUIDE.md</code> and source manifests for provenance. Keep
-identifiers for joins, not as predictive features.</p>
+<div id="connect-the-three-studies" class="section level2">
+<h2>2. Connect the three studies</h2>
+<p>Read the <a href="https://swy351.github.io/ece750-course/week10-sources.html">dataset
+notes</a>. Use only the course inputs until grading. Upstream archives
+contain reference labels.</p>
+<ul>
+<li><strong>Jiang et al.</strong> Compare Table X with the BGL sample.
+The exact historical subset is unverified.</li>
+<li><strong>Logram.</strong> The complete BGL and HDFS 2k message sets
+match the authors’ files. Parse each system separately and preserve the
+course IDs.</li>
+<li><strong>LogParser-LLM.</strong> Use the 20 fixed IDs for matched
+inference. Keep the 200 Apache messages from LogPub separate for
+transfer. Freeze all choices before opening the Apache messages.</li>
+</ul>
 <pre class="r"><code>messages &lt;- rbind(read_csv(&quot;data/week10/HDFS_messages.csv&quot;), read_csv(&quot;data/week10/BGL_messages.csv&quot;))
-llm_ids &lt;- jsonlite::fromJSON(file.path(ROOT, &quot;data/week10/llm_ids.json&quot;))</code></pre>
+llm_ids &lt;- jsonlite::fromJSON(file.path(ROOT, &quot;data/week10/llm_ids.json&quot;))
+stopifnot(!anyDuplicated(messages$id), nrow(messages)==4000, all(table(messages$system)==2000),
+          length(llm_ids)==20, !anyDuplicated(llm_ids), all(llm_ids %in% messages$id))</code></pre>
 <div id="todo-data-audit" class="section level3">
 <h3>TODO — Data audit</h3>
 <p>Check row counts, key uniqueness, missing values, units and any split
@@ -546,12 +558,25 @@ limitations:</strong></p>
 </div>
 <div id="traditional-analysis-todo" class="section level2">
 <h2>3. Traditional analysis — TODO</h2>
-<p>Implement a transparent regex parser that masks candidate variable
-fields with &lt;*&gt;. Inspect constants versus variables and record
-rule order. Produce a predicted template and event grouping for each
-message, counts by system and template, and a rare-event plot. This
-baseline is not a reproduction of Logram. No gold EventIds or templates
-are distributed.</p>
+<ol style="list-style-type: decimal">
+<li><strong>Event abstraction (10 min).</strong> Inspect BGL-0012,
+BGL-0104 and BGL-0209 with adjacent messages. Mark constant phrases and
+candidate parameters. Compare with Jiang’s Table X. Write ordered regex
+rules that replace variable spans with <code>&lt;*&gt;</code>. Explain
+one number you would preserve.</li>
+<li><strong>N-gram parser (20 min).</strong> Split Content on
+whitespace. Build adjacent bigram and trigram counts separately per
+system without crossing message boundaries. Flag a token when all
+windows containing it occur at most twice. Keep tokens without windows.
+Collapse adjacent wildcards. Compare cutoffs 1 and 2. This classroom
+rule simplifies Logram. Document how repeated identifiers or rare
+constants affect it.</li>
+<li><strong>Compare (10 min).</strong> Run both parsers on all 4,000
+messages. Group by system and predicted template. Plot the frequency
+distribution, report singleton groups and inspect one suspected merge
+and split. Keep the original text and ID for each prediction. Freeze the
+rule and cutoff before transfer.</li>
+</ol>
 <pre class="r"><code># TODO: implement your traditional method. Add focused cells as needed.</code></pre>
 <pre class="r"><code># TODO: create the requested table/plot or workshop evidence record.</code></pre>
 <p><strong>Your response — evidence and interpretation:</strong></p>
@@ -559,11 +584,25 @@ are distributed.</p>
 </div>
 <div id="llm-agent-analysis-todo" class="section level2">
 <h2>4. LLM / agent analysis — TODO</h2>
-<p>Infer templates for the supplied fixed IDs using raw Content only.
-Define a JSON response with id/template and validate exact ID coverage.
-Use the same messages for the regex comparison. Measure prompt size,
-runtime and failures; do not include inferred reference labels in
-prompts.</p>
+<p><strong>Matched inference.</strong> Use the 20 supplied IDs in order.
+Give the model only Content plus an opaque key. Request JSON containing
+the key and template. Require one result per key. Check that literal
+spans occur in order and the wildcard pattern covers the full input.
+Record invalid outputs, calls, input tokens or characters and latency.
+Compare with both traditional methods on identical IDs.</p>
+<p><strong>Transfer and reuse.</strong> Freeze the prompt and start an
+empty cache for Apache. Read the 200 rows in LineId order. Compare
+exact-message reuse with reuse of a previously validated template that
+matches the whole message. Escape literals and treat only
+<code>&lt;*&gt;</code> as a wildcard. Accept a template hit only if
+unique. Otherwise request a parse, with a maximum of 10 calls per
+policy. Record unresolved rows after the cap, cache hits and potential
+false merges. Never mix systems. This small experiment simplifies
+LogParser-LLM.</p>
+<p>Without a model, count distinct Apache messages, replay the cache
+with your frozen regex parser and mark it as a simulation. Submit
+prompts and label live inference <strong>not run</strong>. Never treat
+agreement as accuracy.</p>
 <pre class="r"><code># TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
 prompt &lt;- NULL
 model_response &lt;- NULL
@@ -574,17 +613,22 @@ if (RUN_LIVE) {
 }
 # TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
 # Never evaluate model-produced code or formula strings with eval(parse(...)).</code></pre>
-<pre class="r"><code># TODO: compare matched inputs and document failures, uncertainty, cost and latency.</code></pre>
+<pre class="r"><code># Freeze rules and prompt first.
+apache &lt;- read_csv(&quot;data/week10/Apache_messages.csv&quot;)
+stopifnot(identical(names(apache), c(&quot;id&quot;,&quot;LineId&quot;,&quot;system&quot;,&quot;Content&quot;)), identical(apache$LineId, 1:200))
+# TODO: compare matched inputs and document failures, uncertainty, cost and latency.</code></pre>
 <p><strong>Your response — model audit and comparison:</strong></p>
 <p>TODO</p>
 </div>
 <div id="submission-and-assignmentproject-connection" class="section level2">
 <h2>5. Submission and assignment/project connection</h2>
-<p>Submit matched template predictions and manual merge/split error
-hypotheses. Instructor scoring can later compute exact-template recovery
-and grouping agreement; do not invent unavailable scores. Connect
-Jiang’s abstraction, Logram’s parsing and LogParser-LLM’s inference to
-downstream event-count changes.</p>
+<p>Submit both traditional prediction tables for BGL and HDFS, a matched
+20-ID comparison with run status, a frequency plot, a merge/split audit
+and a separate Apache cost table. Include id, system, method and
+template in predictions. Instructor scoring uses withheld references for
+exact recovery and grouping. Do not claim those scores yourself. For the
+project, explain how a parsing error could change the event counts used
+by a downstream alert.</p>
 <p>Save predictions under <code>submissions/</code> and include stable
 IDs. Include your completed notebook, run records (or explicit not-run
 status), and a short interpretation. Do not include credentials. Restart
@@ -615,23 +659,23 @@ applicable).</label></li>
 <div id="discussion-questions" class="section level2">
 <h2>Discussion questions</h2>
 <ol style="list-style-type: decimal">
-<li>Can a parser have high grouping accuracy but an incorrect
-template?</li>
-<li>When is a number an event-defining constant rather than a
-variable?</li>
-<li>How can template merging hide an unusual event?</li>
-<li>What changes when the evaluation contains previously unseen
+<li>Which evidence from source code or documentation could resolve an
+ambiguous wildcard?</li>
+<li>Why can a rare constant look like a parameter to an n-gram
+parser?</li>
+<li>How could two parsers agree on groups but disagree on exact
 templates?</li>
-<li>Why is it invalid to reconstruct workload timing from an arbitrary
-2,000-message sample?</li>
+<li>When can a cache reduce model calls and hide an unusual event?</li>
+<li>Why would the first 200 Apache rows be a weak basis for a full
+LogPub claim?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
 </div>
 <div id="reading-connections" class="section level2">
 <h2>Reading connections</h2>
 <ul>
-<li>Jiang et al., An Automated Approach for Abstracting Execution Logs
-to Execution Events (existing course reading)</li>
+<li><a href="https://sail.cs.queensu.ca/data/pdfs/JSME_AnAutomatedApproachForAbstractingExecutionLogsToExecutionEvents.pdf#page=12">Jiang
+et al., Tables IX and X</a></li>
 <li><a href="https://arxiv.org/abs/2001.03038">Logram</a></li>
 <li><a href="https://arxiv.org/abs/2408.13727">LogParser-LLM</a></li>
 </ul>

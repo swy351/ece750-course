@@ -207,21 +207,53 @@ function schedule(){
     ],
     "note": "Use the course split only. Upstream folders reveal test outcomes."
   },
-  "https://sail.cs.queensu.ca/data/pdfs/JSME_AnAutomatedApproachForAbstractingExecutionLogsToExecutionEvents.pdf": [
-    "week10-data.zip",
-    "BGL and HDFS logs",
-    ""
-  ],
-  "https://arxiv.org/abs/2001.03038": [
-    "week10-data.zip",
-    "BGL and HDFS logs",
-    ""
-  ],
-  "https://arxiv.org/abs/2408.13727": [
-    "week10-data.zip",
-    "BGL and HDFS logs",
-    ""
-  ],
+  "https://sail.cs.queensu.ca/data/pdfs/JSME_AnAutomatedApproachForAbstractingExecutionLogsToExecutionEvents.pdf": {
+    "links": [
+      [
+        "https://zenodo.org/records/8196385/files/BGL.zip?download=1",
+        "Blue Gene/L · Loghub archive"
+      ],
+      [
+        "week10-sources.html#jiang",
+        "Four case studies and availability"
+      ]
+    ],
+    "note": "Related public BGL data. Exact study extract unverified."
+  },
+  "https://arxiv.org/abs/2001.03038": {
+    "links": [
+      [
+        "https://github.com/BlueLionLogram/Logram/tree/5f00d13bd4edd9e7ab1f2b253d8e17037be90cc0/GroundTruth",
+        "Authors’ 16 datasets · after grading"
+      ],
+      [
+        "https://github.com/logpai/loghub/tree/dd61d0952749ee7963bde24220d1be5ede023033",
+        "Loghub collection"
+      ],
+      [
+        "week10-sources.html#logram",
+        "BGL and HDFS comparison"
+      ]
+    ],
+    "note": "Use the course files for assessment. Original archives include labels."
+  },
+  "https://arxiv.org/abs/2408.13727": {
+    "links": [
+      [
+        "https://github.com/logpai/loghub/tree/dd61d0952749ee7963bde24220d1be5ede023033",
+        "Loghub-2k"
+      ],
+      [
+        "https://zenodo.org/records/8275861",
+        "LogPub · 14 systems"
+      ],
+      [
+        "downloads/week10-data.zip",
+        "All Week 10 lab inputs"
+      ]
+    ],
+    "note": "Use the label-free ZIP for the lab, including the Apache transfer exercise."
+  },
   "https://cs.uwaterloo.ca/~m2nagapp/courses/CS846/1171/papers/jiang_icsm08.pdf": [
     "week11-data.zip",
     "OpenRCA sample",
@@ -275,5 +307,5 @@ function wirePractice(){if($('#threshold')){const update=()=>{const scores=[.9,.
 if($('#check-leakage'))$('#check-leakage').onclick=()=>{const chosen=$('input[name=leakage]:checked')?.value;$('#leakage-feedback').innerHTML=`<p class="feedback">${!chosen?'Select a protocol first.':chosen==='b'?'Correct. The validation folds include preprocessing, and the final holdout stays outside selection.':chosen==='a'?'Scaling all rows lets holdout information influence preprocessing. Fit it separately within each training fold.':'Test-label threshold selection turns the holdout into tuning data. Use training-only validation and freeze the decision rule.'}</p>`};
 if($('#window')){const update=()=>{const n=+$('#window').value,v=[10,10,10,10,10,100].slice(-n),s=[...v].sort((a,b)=>a-b),median=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;$('#window-value').textContent=n+' bucket'+(n===1?'':'s');document.querySelectorAll('.bar-chart div').forEach((b,i)=>b.classList.toggle('active',i>=6-n));$('#window-results').innerHTML=`<div class="metric-row"><div><strong>${(v.reduce((a,b)=>a+b,0)/n).toFixed(1)} ms</strong><span>window mean</span></div><div><strong>${median} ms</strong><span>window median</span></div><div><strong>100 ms</strong><span>peak bucket</span></div></div>`};$('#window').oninput=update;update()}}
 function render(){const [route,arg,section]=(location.hash||'#home').slice(1).split('/');progress();if(route==='week'){const w=course.weeks.find(w=>w.week===Number(arg));if(w)week(w);else main.innerHTML='<h1>Week not found</h1><p><a href="#home">Browse the twelve weeks</a></p>'}else if(route==='schedule')schedule();else if(route==='assignments')assignments();else if(route==='resources')resources();else if(route==='about')about();else home();$('#browse').open=false;document.title=($('#main h1')?.textContent||'Software Analytics')+' · ECE 750';if(section&&['lessons','papers','lab','connection'].includes(section)){document.getElementById(section)?.scrollIntoView()}else window.scrollTo(0,0)}
-fetch('course.json?v=winter27-source8').then(r=>{if(!r.ok)throw Error('Course load failed');return r.json()}).then(d=>{course=d;render();addEventListener('hashchange',render)}).catch(()=>{main.innerHTML='<h1>The course could not load</h1><p>Reload the hosted site, or serve the downloaded website through a local HTTP server.</p>'});
+fetch('course.json?v=winter27-source10').then(r=>{if(!r.ok)throw Error('Course load failed');return r.json()}).then(d=>{course=d;render();addEventListener('hashchange',render)}).catch(()=>{main.innerHTML='<h1>The course could not load</h1><p>Reload the hosted site, or serve the downloaded website through a local HTTP server.</p>'});
 $('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};

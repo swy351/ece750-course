@@ -38,12 +38,18 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 }
 ```
 
-## 2. Load the supplied inputs
-Inspect the schema and establish the unit of analysis. Use `DATA_GUIDE.md` and source manifests for provenance. Keep identifiers for joins, not as predictive features.
+## 2. Connect the three studies
+Read the [dataset notes](https://swy351.github.io/ece750-course/week10-sources.html). Use only the course inputs until grading. Upstream archives contain reference labels.
+
+- **Jiang et al.** Compare Table X with the BGL sample. The exact historical subset is unverified.
+- **Logram.** The complete BGL and HDFS 2k message sets match the authors’ files. Parse each system separately and preserve the course IDs.
+- **LogParser-LLM.** Use the 20 fixed IDs for matched inference. Keep the 200 Apache messages from LogPub separate for transfer. Freeze all choices before opening the Apache messages.
 
 ```{r chunk-2}
 messages <- rbind(read_csv("data/week10/HDFS_messages.csv"), read_csv("data/week10/BGL_messages.csv"))
 llm_ids <- jsonlite::fromJSON(file.path(ROOT, "data/week10/llm_ids.json"))
+stopifnot(!anyDuplicated(messages$id), nrow(messages)==4000, all(table(messages$system)==2000),
+          length(llm_ids)==20, !anyDuplicated(llm_ids), all(llm_ids %in% messages$id))
 ```
 
 ### TODO — Data audit
@@ -58,7 +64,9 @@ Check row counts, key uniqueness, missing values, units and any split boundaries
 TODO
 
 ## 3. Traditional analysis — TODO
-Implement a transparent regex parser that masks candidate variable fields with <*>. Inspect constants versus variables and record rule order. Produce a predicted template and event grouping for each message, counts by system and template, and a rare-event plot. This baseline is not a reproduction of Logram. No gold EventIds or templates are distributed.
+1. **Event abstraction (10 min).** Inspect BGL-0012, BGL-0104 and BGL-0209 with adjacent messages. Mark constant phrases and candidate parameters. Compare with Jiang’s Table X. Write ordered regex rules that replace variable spans with `<*>`. Explain one number you would preserve.
+2. **N-gram parser (20 min).** Split Content on whitespace. Build adjacent bigram and trigram counts separately per system without crossing message boundaries. Flag a token when all windows containing it occur at most twice. Keep tokens without windows. Collapse adjacent wildcards. Compare cutoffs 1 and 2. This classroom rule simplifies Logram. Document how repeated identifiers or rare constants affect it.
+3. **Compare (10 min).** Run both parsers on all 4,000 messages. Group by system and predicted template. Plot the frequency distribution, report singleton groups and inspect one suspected merge and split. Keep the original text and ID for each prediction. Freeze the rule and cutoff before transfer.
 
 ```{r chunk-4}
 # TODO: implement your traditional method. Add focused cells as needed.
@@ -73,7 +81,11 @@ Implement a transparent regex parser that masks candidate variable fields with <
 TODO
 
 ## 4. LLM / agent analysis — TODO
-Infer templates for the supplied fixed IDs using raw Content only. Define a JSON response with id/template and validate exact ID coverage. Use the same messages for the regex comparison. Measure prompt size, runtime and failures; do not include inferred reference labels in prompts.
+**Matched inference.** Use the 20 supplied IDs in order. Give the model only Content plus an opaque key. Request JSON containing the key and template. Require one result per key. Check that literal spans occur in order and the wildcard pattern covers the full input. Record invalid outputs, calls, input tokens or characters and latency. Compare with both traditional methods on identical IDs.
+
+**Transfer and reuse.** Freeze the prompt and start an empty cache for Apache. Read the 200 rows in LineId order. Compare exact-message reuse with reuse of a previously validated template that matches the whole message. Escape literals and treat only `<*>` as a wildcard. Accept a template hit only if unique. Otherwise request a parse, with a maximum of 10 calls per policy. Record unresolved rows after the cap, cache hits and potential false merges. Never mix systems. This small experiment simplifies LogParser-LLM.
+
+Without a model, count distinct Apache messages, replay the cache with your frozen regex parser and mark it as a simulation. Submit prompts and label live inference **not run**. Never treat agreement as accuracy.
 
 ```{r chunk-6}
 # TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
@@ -89,6 +101,9 @@ if (RUN_LIVE) {
 ```
 
 ```{r chunk-7}
+# Freeze rules and prompt first.
+apache <- read_csv("data/week10/Apache_messages.csv")
+stopifnot(identical(names(apache), c("id","LineId","system","Content")), identical(apache$LineId, 1:200))
 # TODO: compare matched inputs and document failures, uncertainty, cost and latency.
 ```
 
@@ -97,7 +112,7 @@ if (RUN_LIVE) {
 TODO
 
 ## 5. Submission and assignment/project connection
-Submit matched template predictions and manual merge/split error hypotheses. Instructor scoring can later compute exact-template recovery and grouping agreement; do not invent unavailable scores. Connect Jiang's abstraction, Logram's parsing and LogParser-LLM's inference to downstream event-count changes.
+Submit both traditional prediction tables for BGL and HDFS, a matched 20-ID comparison with run status, a frequency plot, a merge/split audit and a separate Apache cost table. Include id, system, method and template in predictions. Instructor scoring uses withheld references for exact recovery and grouping. Do not claim those scores yourself. For the project, explain how a parsing error could change the event counts used by a downstream alert.
 
 Save predictions under `submissions/` and include stable IDs. Include your completed notebook, run records (or explicit not-run status), and a short interpretation. Do not include credentials. Restart the R session and rerun before submitting.
 
@@ -117,16 +132,16 @@ dir.create(SUBMISSIONS, showWarnings = FALSE)
 - [ ] No TODOs remain in the work being submitted (optional activities may be marked not applicable).
 
 ## Discussion questions
-1. Can a parser have high grouping accuracy but an incorrect template?
-2. When is a number an event-defining constant rather than a variable?
-3. How can template merging hide an unusual event?
-4. What changes when the evaluation contains previously unseen templates?
-5. Why is it invalid to reconstruct workload timing from an arbitrary 2,000-message sample?
+1. Which evidence from source code or documentation could resolve an ambiguous wildcard?
+2. Why can a rare constant look like a parameter to an n-gram parser?
+3. How could two parsers agree on groups but disagree on exact templates?
+4. When can a cache reduce model calls and hide an unusual event?
+5. Why would the first 200 Apache rows be a weak basis for a full LogPub claim?
 
 **Your response:** TODO
 
 ## Reading connections
-- Jiang et al., An Automated Approach for Abstracting Execution Logs to Execution Events (existing course reading)
+- [Jiang et al., Tables IX and X](https://sail.cs.queensu.ca/data/pdfs/JSME_AnAutomatedApproachForAbstractingExecutionLogsToExecutionEvents.pdf#page=12)
 - [Logram](https://arxiv.org/abs/2001.03038)
 - [LogParser-LLM](https://arxiv.org/abs/2408.13727)
 
