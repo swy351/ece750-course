@@ -186,12 +186,28 @@
           "connection": "Audit the original patterns on sampled comments and identify missing file and change evidence."
         },
         {
+          "title": "Identifying Self-Admitted Technical Debts with Jitterbug: A Two-Step Approach",
+          "url": "https://arxiv.org/abs/2002.11049",
+          "venue": "Yu et al. • IEEE TSE",
+          "idea": "Jitterbug uses patterns to identify clear cases and machine learning to prioritize the rest for human review.",
+          "question": "With a fixed review budget, which comments should a human inspect first?",
+          "connection": "Compare the lab’s uncertainty routing with Jitterbug’s selection of comments for human review."
+        },
+        {
           "title": "Large language model ChatGPT versus small deep learning models for self-admitted technical debt detection: Why not together?",
           "url": "https://xiaoyu-cs.github.io/pdf/largelanguage.pdf",
           "venue": "Li et al. • Software: Practice and Experience",
           "idea": "Hybrid lens: compare large and small models for SATD detection.",
           "question": "When should an inexpensive classifier defer to a larger model?",
           "connection": "Route uncertain comments to a model and measure the change in validation F1 at a fixed budget."
+        },
+        {
+          "title": "“TODO: Fix the Mess Gemini Created”: Towards Understanding GenAI-Induced Self-Admitted Technical Debt",
+          "url": "https://arxiv.org/abs/2601.07786",
+          "venue": "Mujahid and Imran • TechDebt 2026",
+          "idea": "Developers sometimes describe AI involvement and technical debt in the same comment.",
+          "question": "What evidence distinguishes a mention of AI from an explicit attribution of debt to AI?",
+          "connection": "Use the authors’ annotation guide to discuss how a second label for AI involvement would change the SATD task."
         }
       ],
       "traditional": "<h2 id=\"2.-Trace-the-patterns-and-comments\">2. Trace the patterns and comments<a class=\"anchor-link\" href=\"#2.-Trace-the-patterns-and-comments\">&#182;</a></h2><p>Read the <a href=\"https://swy351.github.io/ece750-course/week05-sources.html\">source notes</a>. Use only the bundled inputs during assessment. The upstream corpus contains withheld answers. Keep IDs and source rows out of features and prompts except for an opaque response ID.</p>\n<ul>\n<li><strong>Wehaibi et al.</strong> Load the original Potdar and Shihab pattern file. Some historical terms are offensive. Compare the nonblank and distinct line counts with the 62 reported in the paper. Retain all entries and explain your matching policy.</li>\n<li><strong>Li et al.</strong> Use the five-project sample from the ten-project Maldonado corpus. Check the project split and quantify how sampling affects prevalence using Table 1. Never look up individual labels.</li>\n</ul>\n<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><ol>\n<li><strong>Patterns.</strong> Match literal phrases case-insensitively. Record matched phrases per comment and count each comment once. Compare with a TODO/FIXME rule. Inspect one disagreement. Explain which file, commit and defect links you would need to test the SANER quality claim.</li>\n<li><strong>Classification.</strong> Fit TF–IDF and logistic regression on training projects only. Choose a threshold on validation. Plot the validation precision–recall curve and compare precision, recall and F1 against both rules. Audit duplicates and freeze settings before jEdit.</li>\n</ol>\n",
