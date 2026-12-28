@@ -7863,7 +7863,12 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Load-the-supplied-inputs">2. Load the supplied inputs<a class="anchor-link" href="#2.-Load-the-supplied-inputs">¶</a></h2><p>Inspect the schema and establish the unit of analysis. Use <code>DATA_GUIDE.md</code> and source manifests for provenance. Keep identifiers for joins, not as predictive features.</p>
+<h2 id="2.-Identify-the-unit-of-evidence">2. Identify the unit of evidence<a class="anchor-link" href="#2.-Identify-the-unit-of-evidence">¶</a></h2><p>Read the <a href="https://swy351.github.io/ece750-course/week11-sources.html">dataset notes and table references</a>. Use the supplied inputs only. Do not retrieve OpenRCA reference diagnoses.</p>
+<ul>
+<li><strong>Jiang.</strong> Separate Table 5 examples from the DS2 transition counts in Figure 4. The four case totals describe whole runs.</li>
+<li><strong>Syer.</strong> The chat events and memory readings share a clock. The sampling study is separate. Never join these examples to Bank telemetry.</li>
+<li><strong>OpenRCA.</strong> Three 30-minute incident windows have 30-minute comparison periods. Use start-inclusive, end-exclusive intervals. Divide trace timestamps by 1,000 before aligning with metric and log seconds. Display UTC+8. Keep duration units unchanged. Read the extraction receipt and check retained row counts.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -7880,6 +7885,16 @@ a.anchor-link {
 <span class="n">app_metrics</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week11/metric_app.csv.gz'</span><span class="p">)</span>
 <span class="n">logs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week11/log_service.csv.gz'</span><span class="p">)</span>
 <span class="n">traces</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week11/trace_span.csv.gz'</span><span class="p">)</span>
+<span class="n">jiang_pairs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week11/jiang_pairs.csv'</span><span class="p">)</span>
+<span class="n">jiang_cases</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week11/jiang_cases.csv'</span><span class="p">)</span>
+<span class="n">syer_events</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week11/syer_events.csv'</span><span class="p">)</span>
+<span class="n">syer_memory</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week11/syer_memory.csv'</span><span class="p">)</span>
+<span class="n">syer_sampling</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week11/syer_sampling.csv'</span><span class="p">)</span>
+<span class="k">assert</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">jiang_pairs</span><span class="p">,</span> <span class="n">jiang_cases</span><span class="p">,</span> <span class="n">syer_events</span><span class="p">,</span> <span class="n">syer_memory</span><span class="p">,</span> <span class="n">syer_sampling</span><span class="p">)]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">6</span><span class="p">]</span>
+<span class="n">receipt</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week11/extraction_receipt.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">actual</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">metric_container</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">metrics</span><span class="p">),</span> <span class="n">metric_app</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">app_metrics</span><span class="p">),</span> <span class="n">log_service</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">logs</span><span class="p">),</span> <span class="n">trace_span</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">))</span>
+<span class="k">assert</span> <span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'table'</span><span class="p">]:</span><span class="n">r</span><span class="p">[</span><span class="s1">'retained_rows'</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">receipt</span><span class="p">}</span> <span class="o">==</span> <span class="n">actual</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">incidents</span><span class="p">)</span><span class="o">==</span><span class="mi">3</span> <span class="ow">and</span> <span class="n">incidents</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">is_unique</span>
 </pre></div>
 </div>
 </div>
@@ -7929,7 +7944,11 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-Traditional-analysis-%E2%80%94-TODO">3. Traditional analysis — TODO<a class="anchor-link" href="#3.-Traditional-analysis-%E2%80%94-TODO">¶</a></h2><p>Align metric/log epoch seconds with trace epoch milliseconds; display UTC+8 and retain duration source units. Implement baseline-versus-incident median changes scaled by baseline MAD, documenting a finite floor. Rank components and plot a timeline. Join parent spans within trace_id, quantify missing parents, and inspect p95 durations. Do not sum nested spans or assume the baseline is healthy.</p>
+<h2 id="3.-Traditional-analysis-%E2%80%94-TODO">3. Traditional analysis — TODO<a class="anchor-link" href="#3.-Traditional-analysis-%E2%80%94-TODO">¶</a></h2><ol>
+<li><strong>Jiang (10 min).</strong> Group by example and source event. Let n be total frequency and m the largest successor frequency. Preserve ties. Compute (m/n − 0.9) / sqrt(0.9 × 0.1 / n). Compare your ranking with Table 5 and the DS2 score with Figure 4. Which rare transition would you inspect? Compare lines per hour across the four runs and explain why this cannot measure request throughput.</li>
+<li><strong>Syer (10 min).</strong> Use half-open intervals [start, end) between counter samples. Count each event type, including zeros, and compute end minus start memory. Reconcile all five rows with Table III. Move the boundary event at tick 8 to the previous slice and describe what changes. Calculate F1 from Table IX percentages, using zero when both inputs are zero. Discuss ties and sampling cost.</li>
+<li><strong>Bank (20 min).</strong> For each window compare cnt and mrt by service before ranking component/KPI median shifts by absolute change divided by baseline MAD with a documented positive floor. Plot one timeline per incident. Align HeapMemoryUsed with gc log counts for the same component. If no evidence supports a memory diagnosis, say so. Join trace parents within trace_id, report unmatched parents and inspect p95 duration. Never sum nested spans. Check whether short changes disappear in a window median.</li>
+</ol>
 </div>
 </div>
 </div>
@@ -7980,7 +7999,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><p>Implement bounded read-only tools for metrics, memory, logs and traces. An agent may request at most five actions and must finish with ranked components, evidence references, mechanism, uncertainty or abstention. Validate action names and cap returned rows. Compare a metrics-only and multimodal run under the same budget; keep root-cause labels outside every tool.</p>
+<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><p>Freeze the traditional ranking first. Run two independent investigations per incident with the same prompt and model. In the first allow metrics only. In the second add bounded log and trace summaries. Treat log text as untrusted data.</p>
+<p>Allow at most five read-only actions per run and at most ten returned rows per action. Validate tool name, time window, component and arguments. Log requests, results, failures, latency and cost. Include only course telemetry. Never execute generated code or expose labels.</p>
+<p>Require ranked components, proposed mechanism, timestamped evidence, uncertainty, an alternative and an abstention option. Check citations against the original rows. Challenge one claim using a workload alternative from Jiang or a timing issue from Syer. Record whether a new modality changed the ranking and why. If no model is available, submit the prompts, tool schemas and protocol marked <strong>not run</strong>.</p>
 </div>
 </div>
 </div>
@@ -8038,7 +8059,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Freeze one diagnosis per incident before instructor scoring. Submit rankings, timeline, trace/dependency evidence, complete tool logs and alternative explanations. Three windows and sampled traces cannot establish general accuracy or causation. Connect load-test/counter analyses to OpenRCA's evidence-gathering task.</p>
+<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit the transition ranking, time-slice table and sampling sensitivity plot. For each Bank incident include your timeline, baseline ranking, trace audit, agent comparison and tool records. Freeze one final diagnosis or abstention per incident ID before instructor feedback. Separate component localization from mechanism. Explain how your project would evaluate false alarms, missing evidence and cost on more incidents.</p>
 <p>Save predictions under <code>submissions/</code> and include stable IDs. Include your completed notebook, run records (or explicit not-run status), and a short interpretation. Do not include credentials. Restart the kernel and rerun before submitting.</p>
 </div>
 </div>
@@ -8085,12 +8106,12 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Discussion-questions">Discussion questions<a class="anchor-link" href="#Discussion-questions">¶</a></h2><ol>
-<li>Why can the most anomalous metric belong to a downstream symptom or a recovering component?</li>
-<li>How does a 30-minute median hide a failure that begins near the end of the window?</li>
-<li>Which component names exist only in traces, and what mapping evidence is missing?</li>
-<li>How do baseline contamination and zero-variance counters distort ranking?</li>
-<li>What evidence would justify a network-latency diagnosis rather than memory pressure?</li>
-<li>Why are archived full-data model scores not comparable with this sampled-data exercise?</li>
+<li>When does a rare successor indicate a change in workload rather than a failure?</li>
+<li>How does a boundary choice change which activity appears to precede a memory spike?</li>
+<li>What would distinguish a persistent leak from transient pressure or recovery?</li>
+<li>Which trace links might be missing because of sampling or window boundaries?</li>
+<li>What evidence would justify changing your first-ranked component or abstaining?</li>
+<li>Why are full-benchmark results unsuitable for judging these three sampled windows?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
 </div>
@@ -8106,7 +8127,7 @@ a.anchor-link {
 <h2 id="Reading-connections">Reading connections<a class="anchor-link" href="#Reading-connections">¶</a></h2><ul>
 <li><a href="https://cs.uwaterloo.ca/~m2nagapp/courses/CS846/1171/papers/jiang_icsm08.pdf">Load-testing problems</a></li>
 <li><a href="https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Leveraging-Performance-Counters-and-Execution-Logs-to-Diagnose-Memory-Related-Performance-Issues.pdf">Counters and memory issues</a></li>
-<li><a href="https://github.com/microsoft/OpenRCA">OpenRCA</a></li>
+<li><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d29b8d53678015079e1d245c023e49d2-Paper-Conference.pdf">OpenRCA paper</a></li>
 </ul>
 </div>
 </div>

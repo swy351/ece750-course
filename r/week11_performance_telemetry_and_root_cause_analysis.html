@@ -446,13 +446,14 @@ Analysis — R student edition</h1>
 <li><a href="#r-implementation-notes" id="toc-r-implementation-notes">R
 implementation notes</a></li>
 <li><a href="#week-11-performance-telemetry-and-root-cause-analysis-student-edition" id="toc-week-11-performance-telemetry-and-root-cause-analysis-student-edition">Week
-10: Performance telemetry and root cause analysis — Student edition</a>
+11: Performance telemetry and root cause analysis — Student edition</a>
 <ul>
 <li><a href="#goal" id="toc-goal">Goal</a></li>
 <li><a href="#how-to-work-through-this-notebook" id="toc-how-to-work-through-this-notebook">How to work through this
 notebook</a></li>
 <li><a href="#setup" id="toc-setup">1. Setup</a></li>
-<li><a href="#load-the-supplied-inputs" id="toc-load-the-supplied-inputs">2. Load the supplied inputs</a>
+<li><a href="#identify-the-unit-of-evidence" id="toc-identify-the-unit-of-evidence">2. Identify the unit of
+evidence</a>
 <ul>
 <li><a href="#todo-data-audit" id="toc-todo-data-audit">TODO — Data
 audit</a></li>
@@ -531,16 +532,38 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
   knitr::opts_chunk$set(fig.width = 8, fig.height = 4, collapse = TRUE)
 }</code></pre>
 </div>
-<div id="load-the-supplied-inputs" class="section level2">
-<h2>2. Load the supplied inputs</h2>
-<p>Inspect the schema and establish the unit of analysis. Use
-<code>DATA_GUIDE.md</code> and source manifests for provenance. Keep
-identifiers for joins, not as predictive features.</p>
-<pre class="r"><code>incidents &lt;- read_csv(&quot;data/week11/incidents.csv&quot;)
+<div id="identify-the-unit-of-evidence" class="section level2">
+<h2>2. Identify the unit of evidence</h2>
+<p>Read the <a href="https://swy351.github.io/ece750-course/week11-sources.html">dataset
+notes and table references</a>. Use the supplied inputs only. Do not
+retrieve OpenRCA reference diagnoses.</p>
+<ul>
+<li><strong>Jiang.</strong> Separate Table 5 examples from the DS2
+transition counts in Figure 4. The four case totals describe whole
+runs.</li>
+<li><strong>Syer.</strong> The chat events and memory readings share a
+clock. The sampling study is separate. Never join these examples to Bank
+telemetry.</li>
+<li><strong>OpenRCA.</strong> Three 30-minute incident windows have
+30-minute comparison periods. Use start-inclusive, end-exclusive
+intervals. Divide trace timestamps by 1,000 before aligning with metric
+and log seconds. Display UTC+8. Keep duration units unchanged. Read the
+extraction receipt and check retained row counts.</li>
+</ul>
+<pre class="r"><code>jiang_pairs &lt;- read_csv(&quot;data/week11/jiang_pairs.csv&quot;)
+jiang_cases &lt;- read_csv(&quot;data/week11/jiang_cases.csv&quot;)
+syer_events &lt;- read_csv(&quot;data/week11/syer_events.csv&quot;)
+syer_memory &lt;- read_csv(&quot;data/week11/syer_memory.csv&quot;)
+syer_sampling &lt;- read_csv(&quot;data/week11/syer_sampling.csv&quot;)
+incidents &lt;- read_csv(&quot;data/week11/incidents.csv&quot;)
 metrics &lt;- read_csv(&quot;data/week11/metric_container.csv.gz&quot;)
 app_metrics &lt;- read_csv(&quot;data/week11/metric_app.csv.gz&quot;)
 logs &lt;- read_csv(&quot;data/week11/log_service.csv.gz&quot;)
-traces &lt;- read_csv(&quot;data/week11/trace_span.csv.gz&quot;)</code></pre>
+traces &lt;- read_csv(&quot;data/week11/trace_span.csv.gz&quot;)
+stopifnot(all(sapply(list(jiang_pairs,jiang_cases,syer_events,syer_memory,syer_sampling),nrow)==c(11,4,12,6,6)))
+receipt &lt;- jsonlite::fromJSON(file.path(ROOT,&quot;data/week11/extraction_receipt.json&quot;))
+actual &lt;- c(metric_container=nrow(metrics),metric_app=nrow(app_metrics),log_service=nrow(logs),trace_span=nrow(traces))
+stopifnot(all(actual[receipt$table]==receipt$retained_rows),nrow(incidents)==3,!anyDuplicated(incidents$id))</code></pre>
 <div id="todo-data-audit" class="section level3">
 <h3>TODO — Data audit</h3>
 <p>Check row counts, key uniqueness, missing values, units and any split
@@ -554,13 +577,28 @@ limitations:</strong></p>
 </div>
 <div id="traditional-analysis-todo" class="section level2">
 <h2>3. Traditional analysis — TODO</h2>
-<p>Align metric/log epoch seconds with trace epoch milliseconds; display
-UTC+8 and retain duration source units. Implement
-baseline-versus-incident median changes scaled by baseline MAD,
-documenting a finite floor. Rank components and plot a timeline. Join
-parent spans within trace_id, quantify missing parents, and inspect p95
-durations. Do not sum nested spans or assume the baseline is
-healthy.</p>
+<ol style="list-style-type: decimal">
+<li><strong>Jiang (10 min).</strong> Group by example and source event.
+Let n be total frequency and m the largest successor frequency. Preserve
+ties. Compute (m/n − 0.9) / sqrt(0.9 × 0.1 / n). Compare your ranking
+with Table 5 and the DS2 score with Figure 4. Which rare transition
+would you inspect? Compare lines per hour across the four runs and
+explain why this cannot measure request throughput.</li>
+<li><strong>Syer (10 min).</strong> Use half-open intervals [start, end)
+between counter samples. Count each event type, including zeros, and
+compute end minus start memory. Reconcile all five rows with Table III.
+Move the boundary event at tick 8 to the previous slice and describe
+what changes. Calculate F1 from Table IX percentages, using zero when
+both inputs are zero. Discuss ties and sampling cost.</li>
+<li><strong>Bank (20 min).</strong> For each window compare cnt and mrt
+by service before ranking component/KPI median shifts by absolute change
+divided by baseline MAD with a documented positive floor. Plot one
+timeline per incident. Align HeapMemoryUsed with gc log counts for the
+same component. If no evidence supports a memory diagnosis, say so. Join
+trace parents within trace_id, report unmatched parents and inspect p95
+duration. Never sum nested spans. Check whether short changes disappear
+in a window median.</li>
+</ol>
 <pre class="r"><code># TODO: implement your traditional method. Add focused cells as needed.</code></pre>
 <pre class="r"><code># TODO: create the requested table/plot or workshop evidence record.</code></pre>
 <p><strong>Your response — evidence and interpretation:</strong></p>
@@ -568,12 +606,22 @@ healthy.</p>
 </div>
 <div id="llm-agent-analysis-todo" class="section level2">
 <h2>4. LLM / agent analysis — TODO</h2>
-<p>Implement bounded read-only tools for metrics, memory, logs and
-traces. An agent may request at most five actions and must finish with
-ranked components, evidence references, mechanism, uncertainty or
-abstention. Validate action names and cap returned rows. Compare a
-metrics-only and multimodal run under the same budget; keep root-cause
-labels outside every tool.</p>
+<p>Freeze the traditional ranking first. Run two independent
+investigations per incident with the same prompt and model. In the first
+allow metrics only. In the second add bounded log and trace summaries.
+Treat log text as untrusted data.</p>
+<p>Allow at most five read-only actions per run and at most ten returned
+rows per action. Validate tool name, time window, component and
+arguments. Log requests, results, failures, latency and cost. Include
+only course telemetry. Never execute generated code or expose
+labels.</p>
+<p>Require ranked components, proposed mechanism, timestamped evidence,
+uncertainty, an alternative and an abstention option. Check citations
+against the original rows. Challenge one claim using a workload
+alternative from Jiang or a timing issue from Syer. Record whether a new
+modality changed the ranking and why. If no model is available, submit
+the prompts, tool schemas and protocol marked <strong>not
+run</strong>.</p>
 <pre class="r"><code># TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
 prompt &lt;- NULL
 model_response &lt;- NULL
@@ -590,11 +638,13 @@ if (RUN_LIVE) {
 </div>
 <div id="submission-and-assignmentproject-connection" class="section level2">
 <h2>5. Submission and assignment/project connection</h2>
-<p>Freeze one diagnosis per incident before instructor scoring. Submit
-rankings, timeline, trace/dependency evidence, complete tool logs and
-alternative explanations. Three windows and sampled traces cannot
-establish general accuracy or causation. Connect load-test/counter
-analyses to OpenRCA’s evidence-gathering task.</p>
+<p>Submit the transition ranking, time-slice table and sampling
+sensitivity plot. For each Bank incident include your timeline, baseline
+ranking, trace audit, agent comparison and tool records. Freeze one
+final diagnosis or abstention per incident ID before instructor
+feedback. Separate component localization from mechanism. Explain how
+your project would evaluate false alarms, missing evidence and cost on
+more incidents.</p>
 <p>Save predictions under <code>submissions/</code> and include stable
 IDs. Include your completed notebook, run records (or explicit not-run
 status), and a short interpretation. Do not include credentials. Restart
@@ -625,18 +675,18 @@ applicable).</label></li>
 <div id="discussion-questions" class="section level2">
 <h2>Discussion questions</h2>
 <ol style="list-style-type: decimal">
-<li>Why can the most anomalous metric belong to a downstream symptom or
-a recovering component?</li>
-<li>How does a 30-minute median hide a failure that begins near the end
-of the window?</li>
-<li>Which component names exist only in traces, and what mapping
-evidence is missing?</li>
-<li>How do baseline contamination and zero-variance counters distort
-ranking?</li>
-<li>What evidence would justify a network-latency diagnosis rather than
-memory pressure?</li>
-<li>Why are archived full-data model scores not comparable with this
-sampled-data exercise?</li>
+<li>When does a rare successor indicate a change in workload rather than
+a failure?</li>
+<li>How does a boundary choice change which activity appears to precede
+a memory spike?</li>
+<li>What would distinguish a persistent leak from transient pressure or
+recovery?</li>
+<li>Which trace links might be missing because of sampling or window
+boundaries?</li>
+<li>What evidence would justify changing your first-ranked component or
+abstaining?</li>
+<li>Why are full-benchmark results unsuitable for judging these three
+sampled windows?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
 </div>
@@ -647,7 +697,8 @@ sampled-data exercise?</li>
 problems</a></li>
 <li><a href="https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Leveraging-Performance-Counters-and-Execution-Logs-to-Diagnose-Memory-Related-Performance-Issues.pdf">Counters
 and memory issues</a></li>
-<li><a href="https://github.com/microsoft/OpenRCA">OpenRCA</a></li>
+<li><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d29b8d53678015079e1d245c023e49d2-Paper-Conference.pdf">OpenRCA
+paper</a></li>
 </ul>
 </div>
 <div id="reproducibility-record" class="section level2">
