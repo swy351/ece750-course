@@ -38,11 +38,21 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 }
 ```
 
-## 2. Load the supplied inputs
-Inspect the schema and establish the unit of analysis. Use `DATA_GUIDE.md` and source manifests for provenance. Keep identifiers for joins, not as predictive features.
+## 2. Trace each input to its paper
+Consult the [source notes and column map](https://swy351.github.io/ece750-course/week07-sources.html). The three tables have different units. Never join them.
+
+- **Shang et al.** Eight pairs of published means from Table 4. Each row represents a release.
+- **Pádua and Shang.** All 10,195 files from the authors’ merged CSV, with eight selected fields. Use Hadoop 2.6 for the primary model. Keep Hibernate and Umbraco separate for optional replication.
+- **Hong et al.** A single column from the InfiAgent-DABench development table for question 0. Use this as a check before asking an agent to plan the regression.
+
+The older Ant class dataset remains optional practice. It has no logging or catch measurements.
 
 ```{r chunk-2}
-metrics <- read_csv("data/week07/ant_metrics.csv")
+logging_means <- read_csv("data/week07/logging_means.csv")
+metrics <- read_csv("data/week07/eh_files.csv")
+fares <- read_csv("data/week07/da_fares.csv")
+stopifnot(nrow(logging_means) == 8, nrow(metrics) == 10195, nrow(fares) == 715,
+          length(unique(metrics$project)) == 3, identical(names(fares), "Fare"))
 ```
 
 ### TODO — Data audit
@@ -57,7 +67,10 @@ Check row counts, key uniqueness, missing values, units and any split boundaries
 TODO
 
 ## 3. Traditional analysis — TODO
-Define class-level binary bug presence from bug > 0 and inspect missingness, zero values, skew and correlations. Pre-specify 1–3 pre-outcome metrics and justify transforms. Fit a binomial GLM; report sample exclusions, coefficients, odds ratios and confidence intervals. Plot distributions and an effect interval. Distinguish association from prediction and causation.
+1. **Logging (10 min).** Subtract the mean without logging from the mean with logging for each release. Plot the eight differences around zero and check the direction against Table 4. Identify the closest comparison and discuss rounding. What additional file-level observations would you need for the original one-sided tests?
+2. **Exception handling (25 min).** Check that project and file path uniquely identify rows. Cross-tabulate negative generic catch counts against zero catches. Restrict the main analysis to Hadoop files with catches and valid nonnegative counts. Report exclusions, event counts, missing values, skew and correlations. Explain which files your result describes.
+3. Define the outcome as post_issues > 0. Fit a binomial logit with log1p(loc) and log1p(prior_issues), then add an indicator for generic_catches > 0 on the same rows. Check convergence and sparse cells. Plot the adjusted odds ratio and 95% interval. Compare fitted probabilities with and without a generic catch at median controls. Discuss confounding by total catches.
+4. **Benchmark (5 min).** Compute the mean Fare over nonmissing rows and round once to two decimals. Record the denominator and format the answer as `@mean_fare[value]`.
 
 ```{r chunk-4}
 # TODO: implement your traditional method. Add focused cells as needed.
@@ -72,7 +85,11 @@ Define class-level binary bug presence from bug > 0 and inspect missingness, zer
 TODO
 
 ## 4. LLM / agent analysis — TODO
-Give a model the schema and training/descriptive summaries you computed, excluding your final chosen model and interpretation. Ask for a model plan, assumptions, and checks. Validate allowed features and transformations, then implement the accepted plan yourself. Compare coefficient interpretation and uncertainty; do not execute arbitrary model-written code.
+**20 minutes.** Keep your reference results hidden from the agent.
+
+1. For DABench question 0, supply the Fare schema and ask for the operation, missing-value rule and output format. Apply a validated plan locally, compare the formatted result with your independent calculation and log any mismatch.
+2. Give the agent the same Hadoop cohort definition, outcome and descriptive summaries. Request JSON with predictors, transforms, rationale and checks. Allow only loc, prior_issues, catches and generic_catches with identity, log1p or positive indicators. Reject identifiers, post-release predictors, invalid transforms and generated code.
+3. Implement the accepted plan in trusted Python or R. Compare sample size, uncertainty and one substantive choice with your reference. If generic catches are omitted, explain why no corresponding effect can be reported. Record prompts, model, failures and revisions. Without a model, submit the plan request and validation protocol marked **not run**.
 
 ```{r chunk-6}
 # TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
@@ -96,16 +113,7 @@ if (RUN_LIVE) {
 TODO
 
 ## 5. Submission and assignment/project connection
-Submit your reference model, independent model plan, trace, and audit of one substantive disagreement. Check the time availability of predictors. Connect to Assignment 3 Q2–Q3 and explain what additional split design prediction would require.
-
-Save predictions under `submissions/` and include stable IDs. Include your completed notebook, run records (or explicit not-run status), and a short interpretation. Do not include credentials. Restart the R session and rerun before submitting.
-
-```{r chunk-8}
-SUBMISSIONS <- file.path(ROOT, "submissions")
-dir.create(SUBMISSIONS, showWarnings = FALSE)
-# TODO: export completed predictions with stable IDs using write.csv(..., row.names = FALSE).
-# Never export placeholder predictions.
-```
+Submit the release plot, cohort audit, nested models, effect plot, benchmark check and agent trace. Explain one disagreement or a failure your validator would catch. For Assignment 3 Q2–Q3, distinguish explanatory controls from features available at prediction time and propose a future-release evaluation. No test predictions are required for this lab.
 
 ## Completion checks
 - [ ] Data checks and assumptions are documented.
@@ -116,11 +124,11 @@ dir.create(SUBMISSIONS, showWarnings = FALSE)
 - [ ] No TODOs remain in the work being submitted (optional activities may be marked not applicable).
 
 ## Discussion questions
-1. Why can a variable correlate with defects but weaken after controlling for size?
-2. What does a one-unit increase in log1p(LOC) mean on the original scale?
-3. How would you distinguish “logging causes bugs” from “complex code needs more logging”?
-4. Does an executable, numerically correct agent analysis necessarily answer a sensible research question?
-5. Which threats are not addressed by robust confidence intervals?
+1. Can the eight release means establish a file-level relationship after controlling for size?
+2. What changes if files without catch blocks are treated as files with zero generic catches?
+3. Why might an odds ratio and a change in probability tell different stories?
+4. Which inputs can static analysis produce, and which require repository or issue history?
+5. What does passing the fare calculation tell us about the agent’s model choice?
 
 **Your response:** TODO
 
