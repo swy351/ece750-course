@@ -452,7 +452,8 @@ implementation notes</a></li>
 <li><a href="#how-to-work-through-this-notebook" id="toc-how-to-work-through-this-notebook">How to work through this
 notebook</a></li>
 <li><a href="#setup" id="toc-setup">1. Setup</a></li>
-<li><a href="#trace-the-three-datasets" id="toc-trace-the-three-datasets">2. Trace the three datasets</a>
+<li><a href="#trace-the-patterns-and-comments" id="toc-trace-the-patterns-and-comments">2. Trace the patterns and
+comments</a>
 <ul>
 <li><a href="#todo-data-audit" id="toc-todo-data-audit">TODO — Data
 audit</a></li>
@@ -531,8 +532,8 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
   knitr::opts_chunk$set(fig.width = 8, fig.height = 4, collapse = TRUE)
 }</code></pre>
 </div>
-<div id="trace-the-three-datasets" class="section level2">
-<h2>2. Trace the three datasets</h2>
+<div id="trace-the-patterns-and-comments" class="section level2">
+<h2>2. Trace the patterns and comments</h2>
 <p>Read the <a href="https://swy351.github.io/ece750-course/week05-sources.html">source
 notes</a>. Use only the bundled inputs during assessment. The upstream
 corpus contains withheld answers. Keep IDs and source rows out of
@@ -542,9 +543,6 @@ features and prompts except for an opaque response ID.</p>
 pattern file. Some historical terms are offensive. Compare the nonblank
 and distinct line counts with the 62 reported in the paper. Retain all
 entries and explain your matching policy.</li>
-<li><strong>McIntosh et al.</strong> Use the Qt 5.0 course training
-extract. Its unit is a component. The original database endpoint was
-unavailable. Do not join Qt to the comment table.</li>
 <li><strong>Li et al.</strong> Use the five-project sample from the
 ten-project Maldonado corpus. Check the project split and quantify how
 sampling affects prevalence using Table 1. Never look up individual
@@ -552,11 +550,10 @@ labels.</li>
 </ul>
 <pre class="r"><code>comments &lt;- read_csv(&quot;data/week05/comments.csv&quot;)
 development_labels &lt;- read_csv(&quot;data/week05/development_labels.csv&quot;)
-qt_train &lt;- read_csv(&quot;data/week12/train.csv&quot;)
 patterns &lt;- readLines(file.path(ROOT, &quot;data/week05/patterns.txt&quot;), warn = FALSE)
 validation &lt;- comments[comments$split == &quot;validation&quot;, c(&quot;id&quot;, &quot;commenttext&quot;)]
 stopifnot(setequal(development_labels$id, comments$id[comments$split != &quot;test&quot;]),
-          nrow(qt_train) == 892, nrow(validation) == 400)</code></pre>
+          nrow(validation) == 400)</code></pre>
 <div id="todo-data-audit" class="section level3">
 <h3>TODO — Data audit</h3>
 <p>Check row counts, key uniqueness, missing values, units and any split
@@ -581,11 +578,6 @@ on training projects only. Choose a threshold on validation. Plot the
 validation precision–recall curve and compare precision, recall and F1
 against both rules. Audit duplicates and freeze settings before
 jEdit.</li>
-<li><strong>Qt and Assignment 3 Q1.</strong> Plot training review_rate
-by whether post_bugs exceeds zero. Report group sizes and the difference
-in means (buggy minus clean) with a 95% bootstrap interval resampling
-components within groups. Recheck within size bands and discuss prior
-defects. Explain why this comparison cannot establish causality.</li>
 </ol>
 <pre class="r"><code># TODO: implement your traditional method. Add focused cells as needed.</code></pre>
 <pre class="r"><code># TODO: create the requested table/plot or workshop evidence record.</code></pre>
@@ -603,10 +595,6 @@ and fall back to the classifier on failure. Compare rules, classifier
 and LLM on those same IDs. Compare the hybrid with the classifier across
 all validation rows. Report calls, failures and latency. This budgeted
 exercise simplifies Li’s ensemble.</li>
-<li><strong>McIntosh.</strong> Give the model only your Qt group
-summaries and interval. Ask for one association, one confounder and one
-unsupported claim. Check each number and the direction against your
-table. Explain what static source analysis alone misses.</li>
 <li>Freeze the routing policy before test predictions. If inference is
 unavailable, submit the prompts, routing IDs and evaluation plan marked
 <strong>not run</strong>. Never report simulated results.</li>
@@ -627,12 +615,9 @@ if (RUN_LIVE) {
 </div>
 <div id="submission-and-assignmentproject-connection" class="section level2">
 <h2>5. Submission and assignment/project connection</h2>
-<p>Submit the pattern audit, routing log, Qt claim check and validation
-metrics, matched comparisons, test predictions with no test scores, and
-the Qt group comparison. Discuss project transfer and artificial
-sampling balance. Wehaibi/hybrid SATD readings motivate comment
-analysis; McIntosh motivates the Qt extension. The group comparison
-prepares Assignment 3 Q1.</p>
+<p>Submit the pattern audit, validation metrics, matched comparison,
+routing log and frozen test predictions. Explain how sampling affects
+transfer to another project.</p>
 <p>Save predictions under <code>submissions/</code> and include stable
 IDs. Include your completed notebook, run records (or explicit not-run
 status), and a short interpretation. Do not include credentials. Restart
@@ -669,8 +654,8 @@ match affect a file-level result?</li>
 changes at the original class balance?</li>
 <li>Would you spend 20 calls on uncertain cases or a random sample?
 Which comparison estimates deployment performance?</li>
-<li>What review history and post-release evidence would you need beyond
-a static code snapshot?</li>
+<li>What can a static scan detect about debt, and what requires
+developer intent?</li>
 <li>What evidence would justify linking a debt admission to a subsequent
 defect?</li>
 </ol>
@@ -681,8 +666,6 @@ defect?</li>
 <ul>
 <li><a href="https://users.encs.concordia.ca/~eshihab/pubs/Wehaibi_SANER2016.pdf">SATD
 and quality</a></li>
-<li><a href="https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf">Code
-review and quality</a></li>
 <li><a href="https://xiaoyu-cs.github.io/pdf/largelanguage.pdf">ChatGPT
 and small models for SATD</a></li>
 </ul>

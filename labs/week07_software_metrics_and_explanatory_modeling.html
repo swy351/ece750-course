@@ -7863,10 +7863,11 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Trace-each-input-to-its-paper">2. Trace each input to its paper<a class="anchor-link" href="#2.-Trace-each-input-to-its-paper">¶</a></h2><p>Consult the <a href="https://swy351.github.io/ece750-course/week07-sources.html">source notes and column map</a>. The three tables have different units. Never join them.</p>
+<h2 id="2.-Trace-each-input-to-its-paper">2. Trace each input to its paper<a class="anchor-link" href="#2.-Trace-each-input-to-its-paper">¶</a></h2><p>Consult the <a href="https://swy351.github.io/ece750-course/week07-sources.html">source notes and column map</a>. The four tables have different units. Never join them.</p>
 <ul>
 <li><strong>Shang et al.</strong> Eight pairs of published means from Table 4. Each row represents a release.</li>
 <li><strong>Pádua and Shang.</strong> All 10,195 files from the authors’ merged CSV, with eight selected fields. Use Hadoop 2.6 for the primary model. Keep Hibernate and Umbraco separate for optional replication.</li>
+<li><strong>McIntosh et al.</strong> Load the 892 Qt training components from data/week12/train.csv. Keep the held-out outcomes private.</li>
 <li><strong>Hong et al.</strong> A single column from the InfiAgent-DABench development table for question 0. Use this as a check before asking an agent to plan the regression.</li>
 </ul>
 <p>The older Ant class dataset remains optional practice. It has no logging or catch measurements.</p>
@@ -7881,7 +7882,9 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">folder</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/week07'</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">qt_train</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/train.csv'</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">qt_train</span><span class="p">)</span><span class="o">==</span><span class="mi">892</span> <span class="ow">and</span> <span class="p">{</span><span class="s1">'review_rate'</span><span class="p">,</span><span class="s1">'post_bugs'</span><span class="p">,</span><span class="s1">'size'</span><span class="p">,</span><span class="s1">'prior_bugs'</span><span class="p">}</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">qt_train</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/week07'</span>
 <span class="n">logging_means</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s1">'logging_means.csv'</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s1">'release'</span><span class="p">:</span> <span class="nb">str</span><span class="p">})</span>
 <span class="n">metrics</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s1">'eh_files.csv'</span><span class="p">)</span>
 <span class="n">fares</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s1">'da_fares.csv'</span><span class="p">)</span>
@@ -7937,9 +7940,10 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-Traditional-analysis-%E2%80%94-TODO">3. Traditional analysis — TODO<a class="anchor-link" href="#3.-Traditional-analysis-%E2%80%94-TODO">¶</a></h2><ol>
-<li><strong>Logging (10 min).</strong> Subtract the mean without logging from the mean with logging for each release. Plot the eight differences around zero and check the direction against Table 4. Identify the closest comparison and discuss rounding. What additional file-level observations would you need for the original one-sided tests?</li>
-<li><strong>Exception handling (25 min).</strong> Check that project and file path uniquely identify rows. Cross-tabulate negative generic catch counts against zero catches. Restrict the main analysis to Hadoop files with catches and valid nonnegative counts. Report exclusions, event counts, missing values, skew and correlations. Explain which files your result describes.</li>
+<li><strong>Logging (5 min).</strong> Subtract the mean without logging from the mean with logging for each release. Plot the eight differences around zero and check the direction against Table 4. Identify the closest comparison and discuss rounding. What additional file-level observations would you need for the original one-sided tests?</li>
+<li><strong>Exception handling (20 min).</strong> Check that project and file path uniquely identify rows. Cross-tabulate negative generic catch counts against zero catches. Restrict the main analysis to Hadoop files with catches and valid nonnegative counts. Report exclusions, event counts, missing values, skew and correlations. Explain which files your result describes.</li>
 <li>Define the outcome as post_issues &gt; 0. Fit a binomial logit with log1p(loc) and log1p(prior_issues), then add an indicator for generic_catches &gt; 0 on the same rows. Check convergence and sparse cells. Plot the adjusted odds ratio and 95% interval. Compare fitted probabilities with and without a generic catch at median controls. Discuss confounding by total catches.</li>
+<li><strong>Qt and Assignment 3 Q1 (10 min).</strong> Plot training review_rate by whether post_bugs exceeds zero. Report group sizes and the difference in means (buggy minus clean) with a 95% bootstrap interval resampling components within groups. Recheck within size bands and discuss prior defects. Explain why this comparison cannot establish causality.</li>
 <li><strong>Benchmark (5 min).</strong> Compute the mean Fare over nonmissing rows and round once to two decimals. Record the denominator and format the answer as <code>@mean_fare[value]</code>.</li>
 </ol>
 </div>
@@ -7992,7 +7996,10 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><p><strong>20 minutes.</strong> Keep your reference results hidden from the agent.</p>
+<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><p><strong>20 minutes.</strong> Keep the Hadoop reference results hidden from the agent.</p>
+<ul>
+<li><strong>McIntosh.</strong> Give the model only your Qt group summaries and interval. Ask for one association, one confounder and one unsupported claim. Check each number and the direction against your table. Explain what static source analysis alone misses.</li>
+</ul>
 <ol>
 <li>For DABench question 0, supply the Fare schema and ask for the operation, missing-value rule and output format. Apply a validated plan locally, compare the formatted result with your independent calculation and log any mismatch.</li>
 <li>Give the agent the same Hadoop cohort definition, outcome and descriptive summaries. Request JSON with predictors, transforms, rationale and checks. Allow only loc, prior_issues, catches and generic_catches with identity, log1p or positive indicators. Reject identifiers, post-release predictors, invalid transforms and generated code.</li>
@@ -8055,7 +8062,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit the release plot, cohort audit, nested models, effect plot, benchmark check and agent trace. Explain one disagreement or a failure your validator would catch. For Assignment 3 Q2–Q3, distinguish explanatory controls from features available at prediction time and propose a future-release evaluation. No test predictions are required for this lab.</p>
+<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit the Qt group comparison, bootstrap interval, claim check, release plot, cohort audit, nested models, effect plot, benchmark check and agent trace. Explain one disagreement or a failure your validator would catch. For Assignment 3 Q2–Q3, distinguish explanatory controls from features available at prediction time and propose a future-release evaluation. No test predictions are required for this lab.</p>
 </div>
 </div>
 </div>
@@ -8102,7 +8109,7 @@ a.anchor-link {
 <li>Can the eight release means establish a file-level relationship after controlling for size?</li>
 <li>What changes if files without catch blocks are treated as files with zero generic catches?</li>
 <li>Why might an odds ratio and a change in probability tell different stories?</li>
-<li>Which inputs can static analysis produce, and which require repository or issue history?</li>
+<li>What review history and post-release evidence would you need beyond a static code snapshot?</li>
 <li>What does passing the fare calculation tell us about the agent’s model choice?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
@@ -8119,6 +8126,7 @@ a.anchor-link {
 <h2 id="Reading-connections">Reading connections<a class="anchor-link" href="#Reading-connections">¶</a></h2><ul>
 <li><a href="https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Studying-the-Relationship-between-Logging-Characteristics-and-the-Code-Quality-of-Platform-Software.pdf">Logging and quality</a></li>
 <li><a href="https://guipadua.github.io/resources/eh-model-defects2018_cr.pdf">Exception handling and defects</a></li>
+<li><a href="https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf">Code review and quality</a></li>
 <li><a href="https://arxiv.org/abs/2402.18679">Data Interpreter</a></li>
 </ul>
 </div>

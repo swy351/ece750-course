@@ -7863,10 +7863,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Trace-the-three-datasets">2. Trace the three datasets<a class="anchor-link" href="#2.-Trace-the-three-datasets">¶</a></h2><p>Read the <a href="https://swy351.github.io/ece750-course/week05-sources.html">source notes</a>. Use only the bundled inputs during assessment. The upstream corpus contains withheld answers. Keep IDs and source rows out of features and prompts except for an opaque response ID.</p>
+<h2 id="2.-Trace-the-patterns-and-comments">2. Trace the patterns and comments<a class="anchor-link" href="#2.-Trace-the-patterns-and-comments">¶</a></h2><p>Read the <a href="https://swy351.github.io/ece750-course/week05-sources.html">source notes</a>. Use only the bundled inputs during assessment. The upstream corpus contains withheld answers. Keep IDs and source rows out of features and prompts except for an opaque response ID.</p>
 <ul>
 <li><strong>Wehaibi et al.</strong> Load the original Potdar and Shihab pattern file. Some historical terms are offensive. Compare the nonblank and distinct line counts with the 62 reported in the paper. Retain all entries and explain your matching policy.</li>
-<li><strong>McIntosh et al.</strong> Use the Qt 5.0 course training extract. Its unit is a component. The original database endpoint was unavailable. Do not join Qt to the comment table.</li>
 <li><strong>Li et al.</strong> Use the five-project sample from the ten-project Maldonado corpus. Check the project split and quantify how sampling affects prevalence using Table 1. Never look up individual labels.</li>
 </ul>
 </div>
@@ -7882,11 +7881,10 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">comments</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week05/comments.csv'</span><span class="p">)</span>
 <span class="n">development_labels</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week05/development_labels.csv'</span><span class="p">)</span>
-<span class="n">qt_train</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/train.csv'</span><span class="p">)</span>
 <span class="n">patterns</span> <span class="o">=</span> <span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week05/patterns.txt'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
 <span class="n">validation</span> <span class="o">=</span> <span class="n">comments</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments</span><span class="o">.</span><span class="n">split</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'validation'</span><span class="p">),</span> <span class="p">[</span><span class="s1">'id'</span><span class="p">,</span><span class="s1">'commenttext'</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">development_labels</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">comments</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments</span><span class="o">.</span><span class="n">split</span><span class="o">.</span><span class="n">ne</span><span class="p">(</span><span class="s1">'test'</span><span class="p">),</span><span class="s1">'id'</span><span class="p">])</span>
-<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">qt_train</span><span class="p">)</span> <span class="o">==</span> <span class="mi">892</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">validation</span><span class="p">)</span> <span class="o">==</span> <span class="mi">400</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">validation</span><span class="p">)</span> <span class="o">==</span> <span class="mi">400</span>
 </pre></div>
 </div>
 </div>
@@ -7939,7 +7937,6 @@ a.anchor-link {
 <h2 id="3.-Traditional-analysis-%E2%80%94-TODO">3. Traditional analysis — TODO<a class="anchor-link" href="#3.-Traditional-analysis-%E2%80%94-TODO">¶</a></h2><ol>
 <li><strong>Patterns.</strong> Match literal phrases case-insensitively. Record matched phrases per comment and count each comment once. Compare with a TODO/FIXME rule. Inspect one disagreement. Explain which file, commit and defect links you would need to test the SANER quality claim.</li>
 <li><strong>Classification.</strong> Fit TF–IDF and logistic regression on training projects only. Choose a threshold on validation. Plot the validation precision–recall curve and compare precision, recall and F1 against both rules. Audit duplicates and freeze settings before jEdit.</li>
-<li><strong>Qt and Assignment 3 Q1.</strong> Plot training review_rate by whether post_bugs exceeds zero. Report group sizes and the difference in means (buggy minus clean) with a 95% bootstrap interval resampling components within groups. Recheck within size bands and discuss prior defects. Explain why this comparison cannot establish causality.</li>
 </ol>
 </div>
 </div>
@@ -7993,7 +7990,6 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><ul>
 <li><strong>Li and Wehaibi.</strong> Rank validation IDs by distance to the frozen classifier threshold, breaking ties by ID. Route the closest 20 to the LLM. Supply only ID and comment text. Require a binary SATD decision, an exact supporting span and uncertainty. Reject invalid spans and fall back to the classifier on failure. Compare rules, classifier and LLM on those same IDs. Compare the hybrid with the classifier across all validation rows. Report calls, failures and latency. This budgeted exercise simplifies Li’s ensemble.</li>
-<li><strong>McIntosh.</strong> Give the model only your Qt group summaries and interval. Ask for one association, one confounder and one unsupported claim. Check each number and the direction against your table. Explain what static source analysis alone misses.</li>
 <li>Freeze the routing policy before test predictions. If inference is unavailable, submit the prompts, routing IDs and evaluation plan marked <strong>not run</strong>. Never report simulated results.</li>
 </ul>
 </div>
@@ -8053,7 +8049,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit the pattern audit, routing log, Qt claim check and validation metrics, matched comparisons, test predictions with no test scores, and the Qt group comparison. Discuss project transfer and artificial sampling balance. Wehaibi/hybrid SATD readings motivate comment analysis; McIntosh motivates the Qt extension. The group comparison prepares Assignment 3 Q1.</p>
+<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit the pattern audit, validation metrics, matched comparison, routing log and frozen test predictions. Explain how sampling affects transfer to another project.</p>
 <p>Save predictions under <code>submissions/</code> and include stable IDs. Include your completed notebook, run records (or explicit not-run status), and a short interpretation. Do not include credentials. Restart the kernel and rerun before submitting.</p>
 </div>
 </div>
@@ -8103,7 +8099,7 @@ a.anchor-link {
 <li>Which pattern match is misleading in context? How could a single match affect a file-level result?</li>
 <li>Can project overlap or repeated comments inflate precision? What changes at the original class balance?</li>
 <li>Would you spend 20 calls on uncertain cases or a random sample? Which comparison estimates deployment performance?</li>
-<li>What review history and post-release evidence would you need beyond a static code snapshot?</li>
+<li>What can a static scan detect about debt, and what requires developer intent?</li>
 <li>What evidence would justify linking a debt admission to a subsequent defect?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
@@ -8119,7 +8115,6 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Reading-connections">Reading connections<a class="anchor-link" href="#Reading-connections">¶</a></h2><ul>
 <li><a href="https://users.encs.concordia.ca/~eshihab/pubs/Wehaibi_SANER2016.pdf">SATD and quality</a></li>
-<li><a href="https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf">Code review and quality</a></li>
 <li><a href="https://xiaoyu-cs.github.io/pdf/largelanguage.pdf">ChatGPT and small models for SATD</a></li>
 </ul>
 </div>
