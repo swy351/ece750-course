@@ -128,7 +128,6 @@ Submit a small disagreement table in class. This is practice, not a new graded a
 
 ## Reading connections
 - [Software Analytics in Practice](https://www.microsoft.com/en-us/research/publication/software-analytics-practice-2/)
-- [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html)
 
 ## Reproducibility record
 ```{r session-info}

@@ -29,14 +29,6 @@
           "idea": "Software data supports concrete engineering decisions.",
           "question": "Where does an analytical result become actionable?",
           "connection": "Frame the comment-labeling task around a review decision."
-        },
-        {
-          "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
-          "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html",
-          "venue": "ICLR 2024 / selected sections",
-          "idea": "An executable evaluation links issue resolution to tests.",
-          "question": "What does passing a benchmark establish, and what remains unknown?",
-          "connection": "Compare evaluation contracts. Our comment task is classification, not issue repair."
         }
       ],
       "traditional": "<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><p>Manually annotate the 12 comments before using a model. Define SATD, a positive label, and an uncertain label. Record id, label, exact evidence text, and rationale. Ask a partner to annotate independently; quantify agreement and discuss disagreements. Implement a keyword baseline and compare its flags with your manual judgments. Plot counts by method without calling agreement correctness.</p>\n",
