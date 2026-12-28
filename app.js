@@ -160,21 +160,53 @@ function schedule(){
     ],
     "note": "Try one benchmark question, then audit a software defect model."
   },
-  "https://das.encs.concordia.ca/pdf/Kamei_TSE2013.pdf": [
-    "week08-data.zip",
-    "Commit histories",
-    ""
-  ],
-  "https://users.encs.concordia.ca/~shang/pubs/Jinfu2020TSE.pdf": [
-    "week08-data.zip",
-    "Commit histories",
-    "The sample labels functional defects only."
-  ],
-  "https://www.sciencedirect.com/science/article/pii/S0950584926002338": [
-    "week08-data.zip",
-    "Commit histories",
-    ""
-  ],
+  "https://das.encs.concordia.ca/pdf/Kamei_TSE2013.pdf": {
+    "links": [
+      [
+        "https://research.cs.queensu.ca/home/kamei/jittse/jit.zip",
+        "Six OSS datasets and R scripts"
+      ],
+      [
+        "week08-sources.html#kamei",
+        "Bugzilla data guide"
+      ]
+    ],
+    "note": "The lab uses all 4,620 Bugzilla changes."
+  },
+  "https://users.encs.concordia.ca/~shang/pubs/Jinfu2020TSE.pdf": {
+    "links": [
+      [
+        "https://github.com/hyh1993959/PerfJIT/tree/f6152052b3598d6522d6fe5ffc64e90a3a017602/data/metrics",
+        "Test metrics"
+      ],
+      [
+        "https://github.com/hyh1993959/PerfJIT/tree/f6152052b3598d6522d6fe5ffc64e90a3a017602/data/perfRawData",
+        "Raw measurements"
+      ],
+      [
+        "week08-sources.html#perf",
+        "Version and label audit"
+      ]
+    ],
+    "note": "Earlier replication package. Check label totals against Table 4."
+  },
+  "https://www.sciencedirect.com/science/article/pii/S0950584926002338": {
+    "links": [
+      [
+        "downloads/week08-data.zip",
+        "All Week 8 lab inputs"
+      ],
+      [
+        "https://github.com/JIT-LSM/JIT-Defect-Extended/tree/f60b12750fda98a0566b6e47e775b826a9bf2ce4",
+        "Original labeled data · after grading"
+      ],
+      [
+        "https://github.com/JIT-LSM/JIT_LSM",
+        "JIT-LSM code"
+      ]
+    ],
+    "note": "Use the course split only. Upstream folders reveal test outcomes."
+  },
   "https://sail.cs.queensu.ca/data/pdfs/JSME_AnAutomatedApproachForAbstractingExecutionLogsToExecutionEvents.pdf": [
     "week10-data.zip",
     "BGL and HDFS logs",
@@ -243,5 +275,5 @@ function wirePractice(){if($('#threshold')){const update=()=>{const scores=[.9,.
 if($('#check-leakage'))$('#check-leakage').onclick=()=>{const chosen=$('input[name=leakage]:checked')?.value;$('#leakage-feedback').innerHTML=`<p class="feedback">${!chosen?'Select a protocol first.':chosen==='b'?'Correct. The validation folds include preprocessing, and the final holdout stays outside selection.':chosen==='a'?'Scaling all rows lets holdout information influence preprocessing. Fit it separately within each training fold.':'Test-label threshold selection turns the holdout into tuning data. Use training-only validation and freeze the decision rule.'}</p>`};
 if($('#window')){const update=()=>{const n=+$('#window').value,v=[10,10,10,10,10,100].slice(-n),s=[...v].sort((a,b)=>a-b),median=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;$('#window-value').textContent=n+' bucket'+(n===1?'':'s');document.querySelectorAll('.bar-chart div').forEach((b,i)=>b.classList.toggle('active',i>=6-n));$('#window-results').innerHTML=`<div class="metric-row"><div><strong>${(v.reduce((a,b)=>a+b,0)/n).toFixed(1)} ms</strong><span>window mean</span></div><div><strong>${median} ms</strong><span>window median</span></div><div><strong>100 ms</strong><span>peak bucket</span></div></div>`};$('#window').oninput=update;update()}}
 function render(){const [route,arg,section]=(location.hash||'#home').slice(1).split('/');progress();if(route==='week'){const w=course.weeks.find(w=>w.week===Number(arg));if(w)week(w);else main.innerHTML='<h1>Week not found</h1><p><a href="#home">Browse the twelve weeks</a></p>'}else if(route==='schedule')schedule();else if(route==='assignments')assignments();else if(route==='resources')resources();else if(route==='about')about();else home();$('#browse').open=false;document.title=($('#main h1')?.textContent||'Software Analytics')+' · ECE 750';if(section&&['lessons','papers','lab','connection'].includes(section)){document.getElementById(section)?.scrollIntoView()}else window.scrollTo(0,0)}
-fetch('course.json?v=winter27-source7').then(r=>{if(!r.ok)throw Error('Course load failed');return r.json()}).then(d=>{course=d;render();addEventListener('hashchange',render)}).catch(()=>{main.innerHTML='<h1>The course could not load</h1><p>Reload the hosted site, or serve the downloaded website through a local HTTP server.</p>'});
+fetch('course.json?v=winter27-source8').then(r=>{if(!r.ok)throw Error('Course load failed');return r.json()}).then(d=>{course=d;render();addEventListener('hashchange',render)}).catch(()=>{main.innerHTML='<h1>The course could not load</h1><p>Reload the hosted site, or serve the downloaded website through a local HTTP server.</p>'});
 $('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()};

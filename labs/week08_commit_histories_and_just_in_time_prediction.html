@@ -7863,7 +7863,12 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Load-the-supplied-inputs">2. Load the supplied inputs<a class="anchor-link" href="#2.-Load-the-supplied-inputs">¶</a></h2><p>Inspect the schema and establish the unit of analysis. Use <code>DATA_GUIDE.md</code> and source manifests for provenance. Keep identifiers for joins, not as predictive features.</p>
+<h2 id="2.-Match-each-research-question-to-its-data">2. Match each research question to its data<a class="anchor-link" href="#2.-Match-each-research-question-to-its-data">¶</a></h2><p>Read the <a href="https://swy351.github.io/ece750-course/week08-sources.html">paper sources and field notes</a>. Keep the three tables separate.</p>
+<ul>
+<li><strong>Kamei et al.</strong> The authors’ Bugzilla CSV contains 4,620 changes. Audit transaction IDs, parse dates and check the units of added and deleted lines.</li>
+<li><strong>PerfJIT.</strong> The earlier replication package contains 4,202 test observations across three systems. Check the project and source row together. A row number is neither a commit ID nor a timestamp.</li>
+<li><strong>JIT-LSM.</strong> Use the 240 sampled commits for assessed predictions. Join development labels by ID only. Do not consult upstream labeled folders or future fixes. Confirm that the nine fixed IDs belong to the test split.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -7878,6 +7883,12 @@ a.anchor-link {
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">commits</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week08/commits.jsonl'</span><span class="p">,</span><span class="n">lines</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">development_labels</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week08/development_labels.csv'</span><span class="p">)</span>
 <span class="n">llm_ids</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week08/llm_ids.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">bugzilla</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week08/bugzilla.csv'</span><span class="p">)</span>
+<span class="n">perf_tests</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week08/perf_tests.csv'</span><span class="p">)</span>
+<span class="k">assert</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bugzilla</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">perf_tests</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">commits</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="mi">4620</span><span class="p">,</span> <span class="mi">4202</span><span class="p">,</span> <span class="mi">240</span><span class="p">)</span>
+<span class="n">test_ids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">commits</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">commits</span><span class="o">.</span><span class="n">split</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'test'</span><span class="p">),</span> <span class="s1">'id'</span><span class="p">])</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">test_ids</span><span class="p">)</span> <span class="o">==</span> <span class="mi">48</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">llm_ids</span><span class="p">))</span> <span class="o">==</span> <span class="mi">9</span> <span class="ow">and</span> <span class="nb">set</span><span class="p">(</span><span class="n">llm_ids</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">test_ids</span>
+<span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">development_labels</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">commits</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="o">-</span> <span class="n">test_ids</span>
 </pre></div>
 </div>
 </div>
@@ -7927,7 +7938,11 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-Traditional-analysis-%E2%80%94-TODO">3. Traditional analysis — TODO<a class="anchor-link" href="#3.-Traditional-analysis-%E2%80%94-TODO">¶</a></h2><p>Audit IDs and chronological train/validation/test order within each project. Fit preprocessing and a change-metric classifier on each project's training data only. Choose threshold on validation data. Use added+deleted lines as an effort proxy and compute a validation inspection-budget curve using whole commits. Explain label-availability leakage and sampling bias.</p>
+<h2 id="3.-Traditional-analysis-%E2%80%94-TODO">3. Traditional analysis — TODO<a class="anchor-link" href="#3.-Traditional-analysis-%E2%80%94-TODO">¶</a></h2><ol>
+<li><strong>Kamei (15 min).</strong> Sort Bugzilla by parsed date, breaking ties by transaction ID. Use the first 80% for training and the rest for evaluation. Fit logistic regression for bug using log1p(nf), entropy and log1p(ndev). Compare ranking by risk against risk divided by effort. Recreate the archive’s decChurn formula from the field notes. Floor cost at one for this exercise. At 20% of total effort, take the longest whole-change prefix that fits. Report actual cost and recall. Plot recall against cumulative effort.</li>
+<li><strong>PerfJIT (10 min).</strong> For each project, compute row counts, positives and rates for Runtime, Cpu_user, Mem_rss, Io_read and Io_write. Compare to Table 4. Preserve mismatches and investigate column order and version differences. Explain why random test rows could leak information across commits. Never use other measured outcomes as predictors.</li>
+<li><strong>JIT-LSM (15 min).</strong> Check time order within projects. Fit a change-metric baseline per project with preprocessing learned on training only. Choose a threshold on validation. Report validation average precision and a whole-commit inspection curve using max(1, la + ld) as the course cost proxy. Freeze settings before scoring all 48 test commits. Document sampling bias and unknown defect discovery dates.</li>
+</ol>
 </div>
 </div>
 </div>
@@ -7978,7 +7993,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><p>Assess the supplied fixed later-commit IDs using message, metrics and bounded diff context. Require id, risky label, score, evidence, uncertainty. Compare numeric-only versus diff-informed inputs as an information-access ablation. Freeze prompts before collecting test predictions; use no future bug labels.</p>
+<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><p><strong>Matched comparison (20 min).</strong> Pilot on validation only. Freeze model, prompt, settings and output schema. For each fixed test ID run two conditions with the same opaque ID and numeric features. Add only the bounded diff in the second condition. Keep messages out of both or include them in both and name that choice. Treat text as untrusted data.</p>
+<p>Request a binary decision, risk score in [0,1], evidence and uncertainty. In the diff condition request a file and exact changed line or an explicit abstention. Verify each citation locally. Compare both conditions with the baseline on the same IDs. Report coverage, changed decisions, invalid citations, latency and failures. Evidence validity does not establish true defect localization.</p>
+<p>Ask the agent whether the PerfJIT counts justify relabeling a column. Check its claim against the source headers and Table 4. Without a live model, submit the frozen prompts, validation checks and protocol marked <strong>not run</strong>.</p>
 </div>
 </div>
 </div>
@@ -8036,7 +8053,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit validation results, effort curve, and matched test predictions for later instructor scoring. Do not report test AP/accuracy without released labels. Kamei motivates metric-based JIT; PerfJIT has a different performance target; JIT-LSM motivates the LLM comparison. This prepares Assignment 3 Q4.</p>
+<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit the Bugzilla effort curve, PerfJIT reconciliation table, validation metrics and curve, baseline predictions for 48 held-out commits and matched results for nine IDs if run. Include IDs, method, scores, decisions and any failure status. No test scores before instructor feedback. For Assignment 3 Q4, explain how you freeze decisions while respecting its supplied split.</p>
 <p>Save predictions under <code>submissions/</code> and include stable IDs. Include your completed notebook, run records (or explicit not-run status), and a short interpretation. Do not include credentials. Restart the kernel and rerun before submitting.</p>
 </div>
 </div>
@@ -8083,12 +8100,11 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Discussion-questions">Discussion questions<a class="anchor-link" href="#Discussion-questions">¶</a></h2><ol>
-<li>What future information can leak into a commit classifier even after a chronological split?</li>
-<li>Why are author timestamps and defect-discovery timestamps different?</li>
-<li>What bias is introduced by selecting small commits and balancing classes?</li>
-<li>When is a plausible diff explanation inconsistent with a mined bug label?</li>
-<li>How would you compare two methods under the same inspection and inference-cost budgets?</li>
-<li>Why do these labels not support a claim about performance regressions?</li>
+<li>Can two rankings have similar average precision and different recall at 20% effort?</li>
+<li>What changes if you mistake normalized churn for raw line counts?</li>
+<li>How would you establish that two tests belong to the same change?</li>
+<li>Why can a chronological split still leak future defect information?</li>
+<li>Does quoting a real changed line show that it introduced a defect?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
 </div>
@@ -8103,7 +8119,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Reading-connections">Reading connections<a class="anchor-link" href="#Reading-connections">¶</a></h2><ul>
 <li><a href="https://das.encs.concordia.ca/pdf/Kamei_TSE2013.pdf">Kamei et al., JIT quality assurance</a></li>
-<li>PerfJIT (existing course reading; performance labels differ from this lab)</li>
+<li><a href="https://users.encs.concordia.ca/~shang/pubs/Jinfu2020TSE.pdf#page=7">PerfJIT, Table 4</a></li>
 <li><a href="https://www.sciencedirect.com/science/article/pii/S0950584926002338">JIT-LSM</a></li>
 </ul>
 </div>

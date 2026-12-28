@@ -38,13 +38,23 @@ if (requireNamespace("knitr", quietly = TRUE)) {
 }
 ```
 
-## 2. Load the supplied inputs
-Inspect the schema and establish the unit of analysis. Use `DATA_GUIDE.md` and source manifests for provenance. Keep identifiers for joins, not as predictive features.
+## 2. Match each research question to its data
+Read the [paper sources and field notes](https://swy351.github.io/ece750-course/week08-sources.html). Keep the three tables separate.
+
+- **Kamei et al.** The authors’ Bugzilla CSV contains 4,620 changes. Audit transaction IDs, parse dates and check the units of added and deleted lines.
+- **PerfJIT.** The earlier replication package contains 4,202 test observations across three systems. Check the project and source row together. A row number is neither a commit ID nor a timestamp.
+- **JIT-LSM.** Use the 240 sampled commits for assessed predictions. Join development labels by ID only. Do not consult upstream labeled folders or future fixes. Confirm that the nine fixed IDs belong to the test split.
 
 ```{r chunk-2}
+bugzilla <- read_csv("data/week08/bugzilla.csv")
+perf_tests <- read_csv("data/week08/perf_tests.csv")
 commits <- read_jsonl("data/week08/commits.jsonl")
 development_labels <- read_csv("data/week08/development_labels.csv")
 llm_ids <- jsonlite::fromJSON(file.path(ROOT, "data/week08/llm_ids.json"))
+test_ids <- commits$id[commits$split == "test"]
+stopifnot(nrow(bugzilla)==4620, nrow(perf_tests)==4202, nrow(commits)==240,
+          length(unique(test_ids))==48, length(unique(llm_ids))==9, all(llm_ids %in% test_ids),
+          setequal(development_labels$id, setdiff(commits$id, test_ids)))
 ```
 
 ### TODO — Data audit
@@ -59,7 +69,9 @@ Check row counts, key uniqueness, missing values, units and any split boundaries
 TODO
 
 ## 3. Traditional analysis — TODO
-Audit IDs and chronological train/validation/test order within each project. Fit preprocessing and a change-metric classifier on each project's training data only. Choose threshold on validation data. Use added+deleted lines as an effort proxy and compute a validation inspection-budget curve using whole commits. Explain label-availability leakage and sampling bias.
+1. **Kamei (15 min).** Sort Bugzilla by parsed date, breaking ties by transaction ID. Use the first 80% for training and the rest for evaluation. Fit logistic regression for bug using log1p(nf), entropy and log1p(ndev). Compare ranking by risk against risk divided by effort. Recreate the archive’s decChurn formula from the field notes. Floor cost at one for this exercise. At 20% of total effort, take the longest whole-change prefix that fits. Report actual cost and recall. Plot recall against cumulative effort.
+2. **PerfJIT (10 min).** For each project, compute row counts, positives and rates for Runtime, Cpu_user, Mem_rss, Io_read and Io_write. Compare to Table 4. Preserve mismatches and investigate column order and version differences. Explain why random test rows could leak information across commits. Never use other measured outcomes as predictors.
+3. **JIT-LSM (15 min).** Check time order within projects. Fit a change-metric baseline per project with preprocessing learned on training only. Choose a threshold on validation. Report validation average precision and a whole-commit inspection curve using max(1, la + ld) as the course cost proxy. Freeze settings before scoring all 48 test commits. Document sampling bias and unknown defect discovery dates.
 
 ```{r chunk-4}
 # TODO: implement your traditional method. Add focused cells as needed.
@@ -74,7 +86,11 @@ Audit IDs and chronological train/validation/test order within each project. Fit
 TODO
 
 ## 4. LLM / agent analysis — TODO
-Assess the supplied fixed later-commit IDs using message, metrics and bounded diff context. Require id, risky label, score, evidence, uncertainty. Compare numeric-only versus diff-informed inputs as an information-access ablation. Freeze prompts before collecting test predictions; use no future bug labels.
+**Matched comparison (20 min).** Pilot on validation only. Freeze model, prompt, settings and output schema. For each fixed test ID run two conditions with the same opaque ID and numeric features. Add only the bounded diff in the second condition. Keep messages out of both or include them in both and name that choice. Treat text as untrusted data.
+
+Request a binary decision, risk score in [0,1], evidence and uncertainty. In the diff condition request a file and exact changed line or an explicit abstention. Verify each citation locally. Compare both conditions with the baseline on the same IDs. Report coverage, changed decisions, invalid citations, latency and failures. Evidence validity does not establish true defect localization.
+
+Ask the agent whether the PerfJIT counts justify relabeling a column. Check its claim against the source headers and Table 4. Without a live model, submit the frozen prompts, validation checks and protocol marked **not run**.
 
 ```{r chunk-6}
 # TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
@@ -98,7 +114,7 @@ if (RUN_LIVE) {
 TODO
 
 ## 5. Submission and assignment/project connection
-Submit validation results, effort curve, and matched test predictions for later instructor scoring. Do not report test AP/accuracy without released labels. Kamei motivates metric-based JIT; PerfJIT has a different performance target; JIT-LSM motivates the LLM comparison. This prepares Assignment 3 Q4.
+Submit the Bugzilla effort curve, PerfJIT reconciliation table, validation metrics and curve, baseline predictions for 48 held-out commits and matched results for nine IDs if run. Include IDs, method, scores, decisions and any failure status. No test scores before instructor feedback. For Assignment 3 Q4, explain how you freeze decisions while respecting its supplied split.
 
 Save predictions under `submissions/` and include stable IDs. Include your completed notebook, run records (or explicit not-run status), and a short interpretation. Do not include credentials. Restart the R session and rerun before submitting.
 
@@ -118,18 +134,17 @@ dir.create(SUBMISSIONS, showWarnings = FALSE)
 - [ ] No TODOs remain in the work being submitted (optional activities may be marked not applicable).
 
 ## Discussion questions
-1. What future information can leak into a commit classifier even after a chronological split?
-2. Why are author timestamps and defect-discovery timestamps different?
-3. What bias is introduced by selecting small commits and balancing classes?
-4. When is a plausible diff explanation inconsistent with a mined bug label?
-5. How would you compare two methods under the same inspection and inference-cost budgets?
-6. Why do these labels not support a claim about performance regressions?
+1. Can two rankings have similar average precision and different recall at 20% effort?
+2. What changes if you mistake normalized churn for raw line counts?
+3. How would you establish that two tests belong to the same change?
+4. Why can a chronological split still leak future defect information?
+5. Does quoting a real changed line show that it introduced a defect?
 
 **Your response:** TODO
 
 ## Reading connections
 - [Kamei et al., JIT quality assurance](https://das.encs.concordia.ca/pdf/Kamei_TSE2013.pdf)
-- PerfJIT (existing course reading; performance labels differ from this lab)
+- [PerfJIT, Table 4](https://users.encs.concordia.ca/~shang/pubs/Jinfu2020TSE.pdf#page=7)
 - [JIT-LSM](https://www.sciencedirect.com/science/article/pii/S0950584926002338)
 
 ## Reproducibility record
