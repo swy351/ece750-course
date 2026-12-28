@@ -14,3 +14,5 @@ pre{overflow:auto;font-size:13px;line-height:1.7}code{overflow-wrap:anywhere}det
  .schedule tbody th::before{content:"Week "}
  .schedule td:nth-child(2){font-size:1.1rem;font-weight:600}
 }
+
+.badge.focus-label{display:block;width:fit-content;max-width:100%;font-size:12px;line-height:1.45;font-weight:600;color:var(--good);background:color-mix(in srgb,var(--good) 9%,var(--bg));padding:5px 9px;margin:9px 0 0}
