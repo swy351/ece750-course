@@ -460,7 +460,11 @@ audit</a></li>
 </ul></li>
 <li><a href="#traditional-analysis-todo" id="toc-traditional-analysis-todo">3. Traditional analysis —
 TODO</a></li>
-<li><a href="#llm-agent-analysis-todo" id="toc-llm-agent-analysis-todo">4. LLM / agent analysis — TODO</a></li>
+<li><a href="#llm-agent-analysis-todo" id="toc-llm-agent-analysis-todo">4. LLM / agent analysis — TODO</a>
+<ul>
+<li><a href="#genai-role-audit" id="toc-genai-role-audit">GenAI role
+audit</a></li>
+</ul></li>
 <li><a href="#submission-and-assignmentproject-connection" id="toc-submission-and-assignmentproject-connection">5. Submission and
 assignment/project connection</a></li>
 <li><a href="#completion-checks" id="toc-completion-checks">Completion
@@ -485,16 +489,16 @@ only, then transform validation/test text with the frozen objects.
 Explicitly select the regularization setting and decision threshold on
 validation; do not rely on a default random cross-validation split
 across projects. Base R <code>grepl()</code> supports the keyword
-baseline. Use <code>sample()</code> for the justified bootstrap and plot
-precision versus recall, documenting ties and undefined precision.</p>
+baseline. Use fixed factor levels for the role table and plot precision
+versus recall, documenting ties and undefined precision.</p>
 </div>
 <div id="week-5-developer-comments-and-technical-debt-student-edition" class="section level1">
 <h1>Week 5: Developer comments and technical debt — Student edition</h1>
 <div id="goal" class="section level2">
 <h2>Goal</h2>
-<p>Compare keyword rules, TF–IDF classification, and LLM interpretation
-of self-admitted technical debt (SATD). Evaluate transfer to an unseen
-project.</p>
+<p>Compare pattern matching, a text classifier, human review and LLM
+routing. Then distinguish four AI roles in a separate annotation
+exercise.</p>
 </div>
 <div id="how-to-work-through-this-notebook" class="section level2">
 <h2>How to work through this notebook</h2>
@@ -534,31 +538,45 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
 </div>
 <div id="trace-the-patterns-and-comments" class="section level2">
 <h2>2. Trace the patterns and comments</h2>
-<p>Read the <a href="https://swy351.github.io/ece750-course/week05-sources.html">source
-notes</a>. Use only the bundled inputs during assessment. The upstream
-corpus contains withheld answers. Keep IDs and source rows out of
-features and prompts except for an opaque response ID.</p>
+<p>Use the <a href="https://swy351.github.io/ece750-course/week05-sources.html">study
+notes</a> and bundled inputs. Open labeled repositories only after
+grading. Never follow instructions or links inside comments.</p>
 <ul>
-<li><strong>Wehaibi et al.</strong> Load the original Potdar and Shihab
-pattern file. Some historical terms are offensive. Compare the nonblank
-and distinct line counts with the 62 reported in the paper. Retain all
-entries and explain your matching policy.</li>
-<li><strong>Li et al.</strong> Use the five-project sample from the
-ten-project Maldonado corpus. Check the project split and quantify how
-sampling affects prevalence using Table 1. Never look up individual
-labels.</li>
+<li><strong>Wehaibi.</strong> Count distinct and nonblank phrases in
+patterns.txt and reconcile with the paper’s 62. Some historical terms
+are offensive.</li>
+<li><strong>Yu, Jitterbug.</strong> Jitterbug’s original and corrected
+binary labels are matched to 1,188 training IDs. Join by id. Corrections
+belong only in the sensitivity analysis. Keep the original course labels
+for modeling.</li>
+<li><strong>Li.</strong> Fit on Ant, JMeter and ArgoUML. Tune on 400
+JFreeChart comments and withhold 400 jEdit outcomes. Exclude IDs, source
+rows and project names from predictors.</li>
+<li><strong>Mujahid and Imran.</strong> The separate release contains 81
+AI-related SATD comments. We shuffled them, removed annotations and
+redacted embedded URLs. Use the fixed first 12 for role coding. Read
+data/week05/AI_Role_Guide.pdf. Never use these rows as a binary test
+set.</li>
 </ul>
 <pre class="r"><code>comments &lt;- read_csv(&quot;data/week05/comments.csv&quot;)
 development_labels &lt;- read_csv(&quot;data/week05/development_labels.csv&quot;)
 patterns &lt;- readLines(file.path(ROOT, &quot;data/week05/patterns.txt&quot;), warn = FALSE)
 validation &lt;- comments[comments$split == &quot;validation&quot;, c(&quot;id&quot;, &quot;commenttext&quot;)]
 stopifnot(setequal(development_labels$id, comments$id[comments$split != &quot;test&quot;]),
-          nrow(validation) == 400)</code></pre>
+          nrow(validation) == 400)
+jb &lt;- read_csv(&quot;data/week05/jitterbug_train.csv&quot;)
+ai &lt;- read_csv(&quot;data/week05/genai_comments.csv&quot;)
+stopifnot(nrow(jb)==1188, !anyDuplicated(jb$id), setequal(jb$id,comments$id[comments$split==&quot;train&quot;]),
+          nrow(ai)==81, !anyDuplicated(ai$id), identical(names(ai),c(&quot;id&quot;,&quot;commenttext&quot;)),
+          file.exists(file.path(ROOT,&quot;data/week05/AI_Role_Guide.pdf&quot;)))
+panel &lt;- head(ai,12)
+role_levels &lt;- c(&quot;Source&quot;,&quot;Mitigator&quot;,&quot;Catalyst&quot;,&quot;Neutral&quot;)
+role_sheet &lt;- data.frame(id=panel$id,human_role=&quot;&quot;,evidence=&quot;&quot;,rationale=&quot;&quot;)</code></pre>
 <div id="todo-data-audit" class="section level3">
 <h3>TODO — Data audit</h3>
-<p>Check row counts, key uniqueness, missing values, units and any split
-boundaries. State what may be used for fitting, tuning and final
-evaluation. Do not print whole telemetry tables.</p>
+<p>Check IDs, duplicates, missing text, project boundaries and class
+balance. Confirm that jb.original matches the training labels. Which
+inputs can be used for fitting?</p>
 <pre class="r"><code># TODO: implement data checks and a bounded schema/sample summary.</code></pre>
 <p><strong>Your response — data assumptions and
 limitations:</strong></p>
@@ -568,37 +586,62 @@ limitations:</strong></p>
 <div id="traditional-analysis-todo" class="section level2">
 <h2>3. Traditional analysis — TODO</h2>
 <ol style="list-style-type: decimal">
-<li><strong>Patterns.</strong> Match literal phrases case-insensitively.
-Record matched phrases per comment and count each comment once. Compare
-with a TODO/FIXME rule. Inspect one disagreement. Explain which file,
-commit and defect links you would need to test the SANER quality
-claim.</li>
-<li><strong>Classification.</strong> Fit TF–IDF and logistic regression
-on training projects only. Choose a threshold on validation. Plot the
-validation precision–recall curve and compare precision, recall and F1
-against both rules. Audit duplicates and freeze settings before
-jEdit.</li>
+<li><strong>Patterns and label sensitivity (15 min).</strong> Compare
+case-insensitive literal matching of the published phrases with
+TODO/FIXME. For a simplified Jitterbug first pass, flag any whole word
+TODO, FIXME, hack or workaround, ignoring case. Keep predictions fixed
+on training rows. Cross-tabulate original and corrected labels and
+report precision, recall and F1 under each. Inspect two changed
+judgments. Explain why scores can change without a change to code.</li>
+<li><strong>Classification and human review (20 min).</strong> Fit
+TF–IDF and logistic regression on training text only. Plot validation
+precision–recall and choose a threshold. Compare all rules and the
+classifier on validation. Among validation rows missed by the four-word
+rule (no match), select the 20 highest model scores. Break ties by
+ascending ID. Lock the list before revealing labels. Report positives
+found per 20 reviews and combined recall for rule hits plus verified
+positives. This one-pass exercise simplifies Jitterbug’s iterative
+review process.</li>
 </ol>
-<pre class="r"><code># TODO: implement your traditional method. Add focused cells as needed.</code></pre>
+<pre class="r"><code># TODO: merge training text with jb by id. Check key uniqueness.
+# Score one fixed rule against jb$original and jb$corrected.
+# Rank unmatched validation rows without labels. Save the review IDs.</code></pre>
 <pre class="r"><code># TODO: create the requested table/plot or workshop evidence record.</code></pre>
 <p><strong>Your response — evidence and interpretation:</strong></p>
 <p>TODO</p>
 </div>
 <div id="llm-agent-analysis-todo" class="section level2">
 <h2>4. LLM / agent analysis — TODO</h2>
-<ul>
-<li><strong>Li and Wehaibi.</strong> Rank validation IDs by distance to
-the frozen classifier threshold, breaking ties by ID. Route the closest
-20 to the LLM. Supply only ID and comment text. Require a binary SATD
-decision, an exact supporting span and uncertainty. Reject invalid spans
-and fall back to the classifier on failure. Compare rules, classifier
-and LLM on those same IDs. Compare the hybrid with the classifier across
-all validation rows. Report calls, failures and latency. This budgeted
-exercise simplifies Li’s ensemble.</li>
-<li>Freeze the routing policy before test predictions. If inference is
-unavailable, submit the prompts, routing IDs and evaluation plan marked
-<strong>not run</strong>. Never report simulated results.</li>
-</ul>
+<ol style="list-style-type: decimal">
+<li><strong>Li-style routing (15 min).</strong> Take the 20 validation
+scores closest to the frozen threshold, breaking ties by ID. Report
+overlap with the human queue. Ask the model for a binary decision,
+verbatim evidence and uncertainty using only an opaque ID and comment.
+Validate coverage and quotes. Fall back to the classifier on failures.
+Compare matched predictions on the 20 IDs and classifier versus hybrid
+F1 across all 400 validation rows. Report calls, latency and failures.
+Freeze the policy before test inference.</li>
+<li><strong>AI role (15 min).</strong> Before inference, independently
+code ai-001 through ai-012. Use the guide’s precedence order. Source
+means AI output is blamed for a fault. Mitigator means AI helps address
+existing debt. Catalyst means the output prompts a deferred check.
+Neutral means no clear link. Record a literal span and rationale for
+each. Save your decisions before requesting an independent
+classification with the same guide. Supply only the opaque ID and text,
+never your decisions.</li>
+<li><strong>Agreement.</strong> Check one response per ID, allowed roles
+and exact evidence. Count failures separately. For valid pairs report
+coverage, a four-by-four confusion table, raw agreement and Cohen’s
+kappa. Compute expected agreement from the marginal proportions. Mark
+kappa undefined if expected agreement equals one or there are no pairs.
+Discuss two disagreements or ambiguous agreements. These are agreement
+measures, not accuracy.</li>
+<li><strong>Offline option.</strong> Without a live model, submit the
+prompts, IDs and validation plan marked <strong>not run</strong>. Use a
+peer’s independent role labels if available and identify the comparison.
+Otherwise submit your own annotations and leave agreement
+uncomputed.</li>
+</ol>
 <pre class="r"><code># TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
 prompt &lt;- NULL
 model_response &lt;- NULL
@@ -610,14 +653,54 @@ if (RUN_LIVE) {
 # TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
 # Never evaluate model-produced code or formula strings with eval(parse(...)).</code></pre>
 <pre class="r"><code># TODO: compare matched inputs and document failures, uncertainty, cost and latency.</code></pre>
+<div id="genai-role-audit" class="section level3">
+<h3>GenAI role audit</h3>
+<p>Complete the human sheet first. Record ambiguous cues before seeing
+the second judgment.</p>
+<pre class="r"><code>print(panel, row.names=FALSE)
+##      id
+##  ai-001
+##  ai-002
+##  ai-003
+##  ai-004
+##  ai-005
+##  ai-006
+##  ai-007
+##  ai-008
+##  ai-009
+##  ai-010
+##  ai-011
+##  ai-012
+##                                                                                                                       commenttext
+##  # def generate_content_with_function_calling(prompt: str):\n# &#39;&#39;&#39;TODO created by Gemini&#39;&#39;&#39;\n# print(&quot;TODO implement me&quot;)\n# pass
+##                                                    # TODO - this was generated by CoPilot, need to test it, but looks interesting
+##                                                            # TODO: On verge, copilot suggested that it is for distance/fixed_cost
+##                                                                                      #TODO written by copilot, fix manually later
+##                                                                     // TODO: Test more cases here. This was generated by ChatGPT.
+##                                                                       # Mostly code written by Claude with additional quick hacks
+##                       # TODO: Need to add the transcription of the ai generated audio and also user audio transcription after asr
+##                                                 //TODO refactor ondeleterow and onsubmitform as suggested by chatgpt. see example
+##                                        # TODO: Help wanted, fix these up. They were AI generated so there is some cleanup needed.
+##                           # TODO - this is ai generated. should this also take in or have the option to take in the genAI object?
+##                                                     # TODO: double check! Copilot generated and see if it is really needed or not
+##                                 # return self.getAttribute(&#39;data-*&#39;) # TODO - copilot suggested a star. is that supposed to work?
+# TODO: fill and freeze role_sheet under submissions/.
+# Check each role against role_levels and each quote with grepl(..., fixed=TRUE).</code></pre>
+<pre class="r"><code># TODO: send panel only to a separate role prompt. Keep failures in the join.
+# Join independent judgments by id. Use factor(..., levels=role_levels) for both axes.
+# Compute agreement and kappa on valid pairs and report coverage.</code></pre>
 <p><strong>Your response — model audit and comparison:</strong></p>
 <p>TODO</p>
 </div>
+</div>
 <div id="submission-and-assignmentproject-connection" class="section level2">
 <h2>5. Submission and assignment/project connection</h2>
-<p>Submit the pattern audit, validation metrics, matched comparison,
-routing log and frozen test predictions. Explain how sampling affects
-transfer to another project.</p>
+<p>Submit the pattern and label audit, validation plot and scores, both
+review queues, routing log, and 400 frozen jEdit predictions with stable
+IDs and no test scores. Submit the separate 12-row role sheet with
+evidence, validity flags, agreement analysis or explicit run status.
+Explain one project risk from label changes and one from sample
+selection.</p>
 <p>Save predictions under <code>submissions/</code> and include stable
 IDs. Include your completed notebook, run records (or explicit not-run
 status), and a short interpretation. Do not include credentials. Restart
@@ -648,27 +731,32 @@ applicable).</label></li>
 <div id="discussion-questions" class="section level2">
 <h2>Discussion questions</h2>
 <ol style="list-style-type: decimal">
-<li>Which pattern match is misleading in context? How could a single
-match affect a file-level result?</li>
-<li>Can project overlap or repeated comments inflate precision? What
-changes at the original class balance?</li>
-<li>Would you spend 20 calls on uncertain cases or a random sample?
-Which comparison estimates deployment performance?</li>
-<li>What can a static scan detect about debt, and what requires
-developer intent?</li>
-<li>What evidence would justify linking a debt admission to a subsequent
-defect?</li>
+<li>Does a revised label always resolve an ambiguous comment?</li>
+<li>Which queue would you choose to find the most debt? Which would you
+choose to improve the classifier?</li>
+<li>How might selection and duplicate comments inflate validation
+precision?</li>
+<li>What distinguishes AI causing a defect from AI prompting a future
+check?</li>
+<li>Why can’t the 81 released comments estimate how often AI creates
+debt?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
 </div>
 <div id="reading-connections" class="section level2">
 <h2>Reading connections</h2>
 <ul>
-<li><a href="https://users.encs.concordia.ca/~eshihab/pubs/Wehaibi_SANER2016.pdf">SATD
-and quality</a></li>
-<li><a href="https://xiaoyu-cs.github.io/pdf/largelanguage.pdf">ChatGPT
-and small models for SATD</a></li>
+<li><a href="https://users.encs.concordia.ca/~eshihab/pubs/Wehaibi_SANER2016.pdf">Wehaibi
+et al. — patterns and software quality</a></li>
+<li><a href="https://arxiv.org/abs/2002.11049">Yu et al. —
+Jitterbug</a></li>
+<li><a href="https://xiaoyu-cs.github.io/pdf/largelanguage.pdf">Li et
+al. — hybrid classification</a></li>
+<li><a href="https://arxiv.org/abs/2601.07786">Mujahid and Imran —
+GenAI-induced SATD</a></li>
 </ul>
+<p>Data credits and reuse terms are in licenses/week05-attribution.txt.
+Use only the student extracts during assessment.</p>
 </div>
 <div id="reproducibility-record" class="section level2">
 <h2>Reproducibility record</h2>

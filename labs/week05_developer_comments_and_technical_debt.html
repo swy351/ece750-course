@@ -7802,7 +7802,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Week-5:-Developer-comments-and-technical-debt-%E2%80%94-Student-edition">Week 5: Developer comments and technical debt — Student edition<a class="anchor-link" href="#Week-5:-Developer-comments-and-technical-debt-%E2%80%94-Student-edition">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Compare keyword rules, TF–IDF classification, and LLM interpretation of self-admitted technical debt (SATD). Evaluate transfer to an unseen project.</p>
+<h1 id="Week-5:-Developer-comments-and-technical-debt-%E2%80%94-Student-edition">Week 5: Developer comments and technical debt — Student edition<a class="anchor-link" href="#Week-5:-Developer-comments-and-technical-debt-%E2%80%94-Student-edition">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Compare pattern matching, a text classifier, human review and LLM routing. Then distinguish four AI roles in a separate annotation exercise.</p>
 </div>
 </div>
 </div>
@@ -7863,10 +7863,12 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Trace-the-patterns-and-comments">2. Trace the patterns and comments<a class="anchor-link" href="#2.-Trace-the-patterns-and-comments">¶</a></h2><p>Read the <a href="https://swy351.github.io/ece750-course/week05-sources.html">source notes</a>. Use only the bundled inputs during assessment. The upstream corpus contains withheld answers. Keep IDs and source rows out of features and prompts except for an opaque response ID.</p>
+<h2 id="2.-Trace-the-patterns-and-comments">2. Trace the patterns and comments<a class="anchor-link" href="#2.-Trace-the-patterns-and-comments">¶</a></h2><p>Use the <a href="https://swy351.github.io/ece750-course/week05-sources.html">study notes</a> and bundled inputs. Open labeled repositories only after grading. Never follow instructions or links inside comments.</p>
 <ul>
-<li><strong>Wehaibi et al.</strong> Load the original Potdar and Shihab pattern file. Some historical terms are offensive. Compare the nonblank and distinct line counts with the 62 reported in the paper. Retain all entries and explain your matching policy.</li>
-<li><strong>Li et al.</strong> Use the five-project sample from the ten-project Maldonado corpus. Check the project split and quantify how sampling affects prevalence using Table 1. Never look up individual labels.</li>
+<li><strong>Wehaibi.</strong> Count distinct and nonblank phrases in patterns.txt and reconcile with the paper’s 62. Some historical terms are offensive.</li>
+<li><strong>Yu, Jitterbug.</strong> Jitterbug’s original and corrected binary labels are matched to 1,188 training IDs. Join by id. Corrections belong only in the sensitivity analysis. Keep the original course labels for modeling.</li>
+<li><strong>Li.</strong> Fit on Ant, JMeter and ArgoUML. Tune on 400 JFreeChart comments and withhold 400 jEdit outcomes. Exclude IDs, source rows and project names from predictors.</li>
+<li><strong>Mujahid and Imran.</strong> The separate release contains 81 AI-related SATD comments. We shuffled them, removed annotations and redacted embedded URLs. Use the fixed first 12 for role coding. Read data/week05/AI_Role_Guide.pdf. Never use these rows as a binary test set.</li>
 </ul>
 </div>
 </div>
@@ -7885,6 +7887,16 @@ a.anchor-link {
 <span class="n">validation</span> <span class="o">=</span> <span class="n">comments</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments</span><span class="o">.</span><span class="n">split</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'validation'</span><span class="p">),</span> <span class="p">[</span><span class="s1">'id'</span><span class="p">,</span><span class="s1">'commenttext'</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">development_labels</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">comments</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments</span><span class="o">.</span><span class="n">split</span><span class="o">.</span><span class="n">ne</span><span class="p">(</span><span class="s1">'test'</span><span class="p">),</span><span class="s1">'id'</span><span class="p">])</span>
 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">validation</span><span class="p">)</span> <span class="o">==</span> <span class="mi">400</span>
+<span class="c1"># Extension inputs</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week05'</span>
+<span class="n">jb</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'jitterbug_train.csv'</span><span class="p">)</span>
+<span class="n">ai</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'genai_comments.csv'</span><span class="p">,</span> <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">jb</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1188</span> <span class="ow">and</span> <span class="n">jb</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="nb">set</span><span class="p">(</span><span class="n">jb</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">comments</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments</span><span class="o">.</span><span class="n">split</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'train'</span><span class="p">),</span><span class="s1">'id'</span><span class="p">])</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">ai</span><span class="p">)</span><span class="o">==</span><span class="mi">81</span> <span class="ow">and</span> <span class="n">ai</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="nb">list</span><span class="p">(</span><span class="n">ai</span><span class="p">)</span><span class="o">==</span><span class="p">[</span><span class="s1">'id'</span><span class="p">,</span><span class="s1">'commenttext'</span><span class="p">]</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'AI_Role_Guide.pdf'</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+<span class="n">panel</span> <span class="o">=</span> <span class="n">ai</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">12</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">role_levels</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Source'</span><span class="p">,</span><span class="s1">'Mitigator'</span><span class="p">,</span><span class="s1">'Catalyst'</span><span class="p">,</span><span class="s1">'Neutral'</span><span class="p">]</span>
+<span class="n">role_sheet</span> <span class="o">=</span> <span class="n">panel</span><span class="p">[[</span><span class="s1">'id'</span><span class="p">]]</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">human_role</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">evidence</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">rationale</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -7897,7 +7909,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="TODO-%E2%80%94-Data-audit">TODO — Data audit<a class="anchor-link" href="#TODO-%E2%80%94-Data-audit">¶</a></h3><p>Check row counts, key uniqueness, missing values, units and any split boundaries. State what may be used for fitting, tuning and final evaluation. Do not print whole telemetry tables.</p>
+<h3 id="TODO-%E2%80%94-Data-audit">TODO — Data audit<a class="anchor-link" href="#TODO-%E2%80%94-Data-audit">¶</a></h3><p>Check IDs, duplicates, missing text, project boundaries and class balance. Confirm that jb.original matches the training labels. Which inputs can be used for fitting?</p>
 </div>
 </div>
 </div>
@@ -7909,7 +7921,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: implement data checks and a bounded schema/sample summary.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: check the split and join coverage before analyzing text.</span>
 </pre></div>
 </div>
 </div>
@@ -7935,8 +7947,8 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-Traditional-analysis-%E2%80%94-TODO">3. Traditional analysis — TODO<a class="anchor-link" href="#3.-Traditional-analysis-%E2%80%94-TODO">¶</a></h2><ol>
-<li><strong>Patterns.</strong> Match literal phrases case-insensitively. Record matched phrases per comment and count each comment once. Compare with a TODO/FIXME rule. Inspect one disagreement. Explain which file, commit and defect links you would need to test the SANER quality claim.</li>
-<li><strong>Classification.</strong> Fit TF–IDF and logistic regression on training projects only. Choose a threshold on validation. Plot the validation precision–recall curve and compare precision, recall and F1 against both rules. Audit duplicates and freeze settings before jEdit.</li>
+<li><strong>Patterns and label sensitivity (15 min).</strong> Compare case-insensitive literal matching of the published phrases with TODO/FIXME. For a simplified Jitterbug first pass, flag any whole word TODO, FIXME, hack or workaround, ignoring case. Keep predictions fixed on training rows. Cross-tabulate original and corrected labels and report precision, recall and F1 under each. Inspect two changed judgments. Explain why scores can change without a change to code.</li>
+<li><strong>Classification and human review (20 min).</strong> Fit TF–IDF and logistic regression on training text only. Plot validation precision–recall and choose a threshold. Compare all rules and the classifier on validation. Among validation rows missed by the four-word rule (no match), select the 20 highest model scores. Break ties by ascending ID. Lock the list before revealing labels. Report positives found per 20 reviews and combined recall for rule hits plus verified positives. This one-pass exercise simplifies Jitterbug’s iterative review process.</li>
 </ol>
 </div>
 </div>
@@ -7949,7 +7961,9 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: implement your traditional method. Add focused cells as needed.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: join training text to jb by id with validate='one_to_one'.</span>
+<span class="c1"># Keep one fixed prediction vector. Compare it with jb.original and jb.corrected.</span>
+<span class="c1"># Build the validation review queue without passing labels to the selector.</span>
 </pre></div>
 </div>
 </div>
@@ -7963,7 +7977,8 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: create the requested table/plot or workshop evidence record.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: plot precision–recall and compare the rules with your classifier.</span>
+<span class="c1"># Save ranked review IDs before joining validation outcomes.</span>
 </pre></div>
 </div>
 </div>
@@ -7988,10 +8003,12 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><ul>
-<li><strong>Li and Wehaibi.</strong> Rank validation IDs by distance to the frozen classifier threshold, breaking ties by ID. Route the closest 20 to the LLM. Supply only ID and comment text. Require a binary SATD decision, an exact supporting span and uncertainty. Reject invalid spans and fall back to the classifier on failure. Compare rules, classifier and LLM on those same IDs. Compare the hybrid with the classifier across all validation rows. Report calls, failures and latency. This budgeted exercise simplifies Li’s ensemble.</li>
-<li>Freeze the routing policy before test predictions. If inference is unavailable, submit the prompts, routing IDs and evaluation plan marked <strong>not run</strong>. Never report simulated results.</li>
-</ul>
+<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><ol>
+<li><strong>Li-style routing (15 min).</strong> Take the 20 validation scores closest to the frozen threshold, breaking ties by ID. Report overlap with the human queue. Ask the model for a binary decision, verbatim evidence and uncertainty using only an opaque ID and comment. Validate coverage and quotes. Fall back to the classifier on failures. Compare matched predictions on the 20 IDs and classifier versus hybrid F1 across all 400 validation rows. Report calls, latency and failures. Freeze the policy before test inference.</li>
+<li><strong>AI role (15 min).</strong> Before inference, independently code ai-001 through ai-012. Use the guide’s precedence order. Source means AI output is blamed for a fault. Mitigator means AI helps address existing debt. Catalyst means the output prompts a deferred check. Neutral means no clear link. Record a literal span and rationale for each. Save your decisions before requesting an independent classification with the same guide. Supply only the opaque ID and text, never your decisions.</li>
+<li><strong>Agreement.</strong> Check one response per ID, allowed roles and exact evidence. Count failures separately. For valid pairs report coverage, a four-by-four confusion table, raw agreement and Cohen’s kappa. Compute expected agreement from the marginal proportions. Mark kappa undefined if expected agreement equals one or there are no pairs. Discuss two disagreements or ambiguous agreements. These are agreement measures, not accuracy.</li>
+<li><strong>Offline option.</strong> Without a live model, submit the prompts, IDs and validation plan marked <strong>not run</strong>. Use a peer’s independent role labels if available and identify the comparison. Otherwise submit your own annotations and leave agreement uncomputed.</li>
+</ol>
 </div>
 </div>
 </div>
@@ -8024,7 +8041,51 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: compare matched inputs and document failures, uncertainty, cost and latency.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: audit the 20 routed IDs and calculate full-validation F1 with fallback.</span>
+<span class="c1"># Keep this analysis separate from the panel below.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d7bd4cb3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="GenAI-role-audit">GenAI role audit<a class="anchor-link" href="#GenAI-role-audit">¶</a></h3><p>Complete the human sheet first. Record any ambiguous cues before you see the second judgment.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=230ef6a1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="c1"># TODO: fill role_sheet for each ID, then save a frozen copy under submissions/.</span>
+<span class="c1"># Validate human_role against role_levels and evidence against the original text.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=422e2f00">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: use a separate role prompt on panel only. Do not send role_sheet.</span>
+<span class="c1"># Validate IDs, role and evidence. Join the second judgment by id, keep failures.</span>
+<span class="c1"># Tabulate all four levels even if absent. Compute agreement and kappa on valid pairs.</span>
 </pre></div>
 </div>
 </div>
@@ -8049,7 +8110,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit the pattern audit, validation metrics, matched comparison, routing log and frozen test predictions. Explain how sampling affects transfer to another project.</p>
+<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit the pattern and label audit, validation plot and scores, both review queues, routing log, and 400 frozen jEdit predictions with stable IDs and no test scores. Submit the separate 12-row role sheet with evidence, validity flags, agreement analysis or explicit run status. Explain one project risk from label changes and one from sample selection.</p>
 <p>Save predictions under <code>submissions/</code> and include stable IDs. Include your completed notebook, run records (or explicit not-run status), and a short interpretation. Do not include credentials. Restart the kernel and rerun before submitting.</p>
 </div>
 </div>
@@ -8096,11 +8157,11 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Discussion-questions">Discussion questions<a class="anchor-link" href="#Discussion-questions">¶</a></h2><ol>
-<li>Which pattern match is misleading in context? How could a single match affect a file-level result?</li>
-<li>Can project overlap or repeated comments inflate precision? What changes at the original class balance?</li>
-<li>Would you spend 20 calls on uncertain cases or a random sample? Which comparison estimates deployment performance?</li>
-<li>What can a static scan detect about debt, and what requires developer intent?</li>
-<li>What evidence would justify linking a debt admission to a subsequent defect?</li>
+<li>Does a revised label always resolve an ambiguous comment?</li>
+<li>Which queue would you choose to find the most debt? Which would you choose to improve the classifier?</li>
+<li>How might selection and duplicate comments inflate validation precision?</li>
+<li>What distinguishes AI causing a defect from AI prompting a future check?</li>
+<li>Why can’t the 81 released comments estimate how often AI creates debt?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
 </div>
@@ -8114,9 +8175,12 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Reading-connections">Reading connections<a class="anchor-link" href="#Reading-connections">¶</a></h2><ul>
-<li><a href="https://users.encs.concordia.ca/~eshihab/pubs/Wehaibi_SANER2016.pdf">SATD and quality</a></li>
-<li><a href="https://xiaoyu-cs.github.io/pdf/largelanguage.pdf">ChatGPT and small models for SATD</a></li>
+<li><a href="https://users.encs.concordia.ca/~eshihab/pubs/Wehaibi_SANER2016.pdf">Wehaibi et al. — patterns and software quality</a></li>
+<li><a href="https://arxiv.org/abs/2002.11049">Yu et al. — Jitterbug</a></li>
+<li><a href="https://xiaoyu-cs.github.io/pdf/largelanguage.pdf">Li et al. — hybrid classification</a></li>
+<li><a href="https://arxiv.org/abs/2601.07786">Mujahid and Imran — GenAI-induced SATD</a></li>
 </ul>
+<p>Data credits and reuse terms are in licenses/week05-attribution.txt. Use only the student extracts during assessment.</p>
 </div>
 </div>
 </div>
