@@ -452,7 +452,7 @@ implementation notes</a></li>
 <li><a href="#how-to-work-through-this-notebook" id="toc-how-to-work-through-this-notebook">How to work through this
 notebook</a></li>
 <li><a href="#setup" id="toc-setup">1. Setup</a></li>
-<li><a href="#load-the-supplied-inputs" id="toc-load-the-supplied-inputs">2. Load the supplied inputs</a>
+<li><a href="#trace-the-three-datasets" id="toc-trace-the-three-datasets">2. Trace the three datasets</a>
 <ul>
 <li><a href="#todo-data-audit" id="toc-todo-data-audit">TODO — Data
 audit</a></li>
@@ -531,14 +531,32 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
   knitr::opts_chunk$set(fig.width = 8, fig.height = 4, collapse = TRUE)
 }</code></pre>
 </div>
-<div id="load-the-supplied-inputs" class="section level2">
-<h2>2. Load the supplied inputs</h2>
-<p>Inspect the schema and establish the unit of analysis. Use
-<code>DATA_GUIDE.md</code> and source manifests for provenance. Keep
-identifiers for joins, not as predictive features.</p>
+<div id="trace-the-three-datasets" class="section level2">
+<h2>2. Trace the three datasets</h2>
+<p>Read the <a href="https://swy351.github.io/ece750-course/week05-sources.html">source
+notes</a>. Use only the bundled inputs during assessment. The upstream
+corpus contains withheld answers. Keep IDs and source rows out of
+features and prompts except for an opaque response ID.</p>
+<ul>
+<li><strong>Wehaibi et al.</strong> Load the original Potdar and Shihab
+pattern file. Some historical terms are offensive. Compare the nonblank
+and distinct line counts with the 62 reported in the paper. Retain all
+entries and explain your matching policy.</li>
+<li><strong>McIntosh et al.</strong> Use the Qt 5.0 course training
+extract. Its unit is a component. The original database endpoint was
+unavailable. Do not join Qt to the comment table.</li>
+<li><strong>Li et al.</strong> Use the five-project sample from the
+ten-project Maldonado corpus. Check the project split and quantify how
+sampling affects prevalence using Table 1. Never look up individual
+labels.</li>
+</ul>
 <pre class="r"><code>comments &lt;- read_csv(&quot;data/week05/comments.csv&quot;)
 development_labels &lt;- read_csv(&quot;data/week05/development_labels.csv&quot;)
-qt_train &lt;- read_csv(&quot;data/week12/train.csv&quot;)</code></pre>
+qt_train &lt;- read_csv(&quot;data/week12/train.csv&quot;)
+patterns &lt;- readLines(file.path(ROOT, &quot;data/week05/patterns.txt&quot;), warn = FALSE)
+validation &lt;- comments[comments$split == &quot;validation&quot;, c(&quot;id&quot;, &quot;commenttext&quot;)]
+stopifnot(setequal(development_labels$id, comments$id[comments$split != &quot;test&quot;]),
+          nrow(qt_train) == 892, nrow(validation) == 400)</code></pre>
 <div id="todo-data-audit" class="section level3">
 <h3>TODO — Data audit</h3>
 <p>Check row counts, key uniqueness, missing values, units and any split
@@ -552,13 +570,23 @@ limitations:</strong></p>
 </div>
 <div id="traditional-analysis-todo" class="section level2">
 <h2>3. Traditional analysis — TODO</h2>
-<p>Audit IDs, missing text, normalized duplicates, and project overlap
-by supplied split. Join only development labels. Implement a keyword
-baseline and TF–IDF/logistic classifier, fitting vocabulary on training
-projects and choosing threshold on validation only. Plot validation
-precision–recall. For the Qt extension, compare review_rate
-distributions by post_bugs &gt; 0 in training data and bootstrap an
-effect interval; distinguish review metrics from comments.</p>
+<ol style="list-style-type: decimal">
+<li><strong>Patterns.</strong> Match literal phrases case-insensitively.
+Record matched phrases per comment and count each comment once. Compare
+with a TODO/FIXME rule. Inspect one disagreement. Explain which file,
+commit and defect links you would need to test the SANER quality
+claim.</li>
+<li><strong>Classification.</strong> Fit TF–IDF and logistic regression
+on training projects only. Choose a threshold on validation. Plot the
+validation precision–recall curve and compare precision, recall and F1
+against both rules. Audit duplicates and freeze settings before
+jEdit.</li>
+<li><strong>Qt and Assignment 3 Q1.</strong> Plot training review_rate
+by whether post_bugs exceeds zero. Report group sizes and the difference
+in means (buggy minus clean) with a 95% bootstrap interval resampling
+components within groups. Recheck within size bands and discuss prior
+defects. Explain why this comparison cannot establish causality.</li>
+</ol>
 <pre class="r"><code># TODO: implement your traditional method. Add focused cells as needed.</code></pre>
 <pre class="r"><code># TODO: create the requested table/plot or workshop evidence record.</code></pre>
 <p><strong>Your response — evidence and interpretation:</strong></p>
@@ -566,11 +594,23 @@ effect interval; distinguish review metrics from comments.</p>
 </div>
 <div id="llm-agent-analysis-todo" class="section level2">
 <h2>4. LLM / agent analysis — TODO</h2>
-<p>Choose a fixed small validation batch before looking at model
-performance. Prompt with id/commenttext only and request SATD label,
-evidence, uncertainty. Compare both methods on exactly those IDs. Freeze
-the protocol before predicting the test project. Inspect failure types
-rather than selecting only convincing examples.</p>
+<ul>
+<li><strong>Li and Wehaibi.</strong> Rank validation IDs by distance to
+the frozen classifier threshold, breaking ties by ID. Route the closest
+20 to the LLM. Supply only ID and comment text. Require a binary SATD
+decision, an exact supporting span and uncertainty. Reject invalid spans
+and fall back to the classifier on failure. Compare rules, classifier
+and LLM on those same IDs. Compare the hybrid with the classifier across
+all validation rows. Report calls, failures and latency. This budgeted
+exercise simplifies Li’s ensemble.</li>
+<li><strong>McIntosh.</strong> Give the model only your Qt group
+summaries and interval. Ask for one association, one confounder and one
+unsupported claim. Check each number and the direction against your
+table. Explain what static source analysis alone misses.</li>
+<li>Freeze the routing policy before test predictions. If inference is
+unavailable, submit the prompts, routing IDs and evaluation plan marked
+<strong>not run</strong>. Never report simulated results.</li>
+</ul>
 <pre class="r"><code># TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
 prompt &lt;- NULL
 model_response &lt;- NULL
@@ -587,11 +627,12 @@ if (RUN_LIVE) {
 </div>
 <div id="submission-and-assignmentproject-connection" class="section level2">
 <h2>5. Submission and assignment/project connection</h2>
-<p>Submit validation metrics, matched comparisons, test predictions with
-no test scores, and the Qt group comparison. Discuss project transfer
-and artificial sampling balance. Wehaibi/hybrid SATD readings motivate
-comment analysis; McIntosh motivates the Qt extension. The group
-comparison prepares Assignment 3 Q1.</p>
+<p>Submit the pattern audit, routing log, Qt claim check and validation
+metrics, matched comparisons, test predictions with no test scores, and
+the Qt group comparison. Discuss project transfer and artificial
+sampling balance. Wehaibi/hybrid SATD readings motivate comment
+analysis; McIntosh motivates the Qt extension. The group comparison
+prepares Assignment 3 Q1.</p>
 <p>Save predictions under <code>submissions/</code> and include stable
 IDs. Include your completed notebook, run records (or explicit not-run
 status), and a short interpretation. Do not include credentials. Restart
@@ -622,16 +663,16 @@ applicable).</label></li>
 <div id="discussion-questions" class="section level2">
 <h2>Discussion questions</h2>
 <ol style="list-style-type: decimal">
-<li>Which comments reveal debt without TODO/FIXME? Which keyword matches
-are harmless?</li>
-<li>What does WITHOUT_CLASSIFICATION mean in the original protocol, and
-what label uncertainty remains?</li>
-<li>How does imposed class balance affect precision and
-calibration?</li>
-<li>Can duplicated or near-duplicated comments inflate cross-project
-performance?</li>
-<li>Is an exact supporting quotation enough to show that the LLM
-interpreted the comment correctly?</li>
+<li>Which pattern match is misleading in context? How could a single
+match affect a file-level result?</li>
+<li>Can project overlap or repeated comments inflate precision? What
+changes at the original class balance?</li>
+<li>Would you spend 20 calls on uncertain cases or a random sample?
+Which comparison estimates deployment performance?</li>
+<li>What review history and post-release evidence would you need beyond
+a static code snapshot?</li>
+<li>What evidence would justify linking a debt admission to a subsequent
+defect?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
 </div>
@@ -642,8 +683,8 @@ interpreted the comment correctly?</li>
 and quality</a></li>
 <li><a href="https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf">Code
 review and quality</a></li>
-<li><a href="https://xiaoyu-cs.github.io/pdf/largelanguage.pdf">ChatGPT and small models
-for SATD</a></li>
+<li><a href="https://xiaoyu-cs.github.io/pdf/largelanguage.pdf">ChatGPT
+and small models for SATD</a></li>
 </ul>
 </div>
 <div id="reproducibility-record" class="section level2">
