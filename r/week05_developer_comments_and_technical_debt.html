@@ -443,30 +443,28 @@ Debt — R student edition</h1>
 
 <div id="TOC">
 <ul>
-<li><a href="#r-implementation-notes" id="toc-r-implementation-notes">R
-implementation notes</a></li>
-<li><a href="#week-5-developer-comments-and-technical-debt-student-edition" id="toc-week-5-developer-comments-and-technical-debt-student-edition">Week
-5: Developer comments and technical debt — Student edition</a>
+<li><a href="#week-5.-developer-comments-and-technical-debt" id="toc-week-5.-developer-comments-and-technical-debt">Week 5. Developer
+comments and technical debt</a>
 <ul>
 <li><a href="#goal" id="toc-goal">Goal</a></li>
-<li><a href="#how-to-work-through-this-notebook" id="toc-how-to-work-through-this-notebook">How to work through this
-notebook</a></li>
+<li><a href="#before-you-start" id="toc-before-you-start">Before you
+start</a></li>
 <li><a href="#setup" id="toc-setup">1. Setup</a></li>
-<li><a href="#trace-the-patterns-and-comments" id="toc-trace-the-patterns-and-comments">2. Trace the patterns and
-comments</a>
+<li><a href="#class-investigation-how-do-people-and-llms-review-code" id="toc-class-investigation-how-do-people-and-llms-review-code">Class
+investigation · How do people and LLMs review code?</a>
 <ul>
-<li><a href="#todo-data-audit" id="toc-todo-data-audit">TODO — Data
-audit</a></li>
+<li><a href="#working-with-the-two-files" id="toc-working-with-the-two-files">Working with the two files</a></li>
+<li><a href="#what-does-your-group-want-to-know" id="toc-what-does-your-group-want-to-know">What does your group want to
+know?</a></li>
 </ul></li>
-<li><a href="#traditional-analysis-todo" id="toc-traditional-analysis-todo">3. Traditional analysis —
-TODO</a></li>
-<li><a href="#llm-agent-analysis-todo" id="toc-llm-agent-analysis-todo">4. LLM / agent analysis — TODO</a>
-<ul>
-<li><a href="#genai-role-audit" id="toc-genai-role-audit">GenAI role
-audit</a></li>
-</ul></li>
-<li><a href="#submission-and-assignmentproject-connection" id="toc-submission-and-assignmentproject-connection">5. Submission and
-assignment/project connection</a></li>
+<li><a href="#data-and-study-design" id="toc-data-and-study-design">2.
+Data and study design</a></li>
+<li><a href="#detect-debt-and-choose-what-to-review" id="toc-detect-debt-and-choose-what-to-review">3. Detect debt and choose
+what to review</a></li>
+<li><a href="#how-do-comments-affect-readers" id="toc-how-do-comments-affect-readers">4. How do comments affect
+readers?</a></li>
+<li><a href="#submission-and-project-connection" id="toc-submission-and-project-connection">5. Submission and project
+connection</a></li>
 <li><a href="#completion-checks" id="toc-completion-checks">Completion
 checks</a></li>
 <li><a href="#discussion-questions" id="toc-discussion-questions">Discussion questions</a></li>
@@ -481,47 +479,28 @@ connections</a></li>
 in order, complete the TODOs, then Knit to HTML. A successful scaffold
 run is not a completed analysis. Data, splits, discussion questions and
 grading requirements match the Python edition.</p>
-<div id="r-implementation-notes" class="section level2">
-<h2>R implementation notes</h2>
-<p>For text modeling, one option is <code>text2vec</code> plus
-<code>glmnet</code>: create the vocabulary and IDF on training comments
-only, then transform validation/test text with the frozen objects.
-Explicitly select the regularization setting and decision threshold on
-validation; do not rely on a default random cross-validation split
-across projects. Base R <code>grepl()</code> supports the keyword
-baseline. Use fixed factor levels for the role table and plot precision
-versus recall, documenting ties and undefined precision.</p>
-</div>
-<div id="week-5-developer-comments-and-technical-debt-student-edition" class="section level1">
-<h1>Week 5: Developer comments and technical debt — Student edition</h1>
+<p>Fit the vocabulary and inverse document frequencies on training
+comments only. Use <code>glmnet</code> or another documented classifier.
+Use the grouped counts as weights in both human studies.</p>
+<div id="week-5.-developer-comments-and-technical-debt" class="section level1">
+<h1>Week 5. Developer comments and technical debt</h1>
 <div id="goal" class="section level2">
 <h2>Goal</h2>
-<p>Compare pattern matching, a text classifier, human review and LLM
-routing. Then distinguish four AI roles in a separate annotation
-exercise.</p>
+<p>Detect self-admitted technical debt (SATD) in developer comments.
+Then examine how wording influences a reader’s judgment and how the
+source of a comment relates to task performance.</p>
 </div>
-<div id="how-to-work-through-this-notebook" class="section level2">
-<h2>How to work through this notebook</h2>
-<p>Complete each TODO and replace each <strong>Your response</strong>
-placeholder. Run setup and data cells first. Blank analysis cells
-intentionally do nothing until you implement them; a clean scaffold run
-is not a completed lab. Keep your traditional analysis independent of
-the model’s suggestions, then compare on matched inputs. Record
-uncertainties rather than inventing results.</p>
-<p>This edition contains no worked outputs or model-answer fixtures.
-Development/training outcomes needed for supervised learning are input
-data; evaluation answers are withheld. Do not retrieve reference answers
-from public sources or instructor materials. When labels are
-unavailable, submit frozen predictions and a qualitative audit; score
-only after the instructor releases feedback.</p>
-<p>If no LLM is available, submit the prompt, JSON schema, planned tools
-and evaluation protocol, marking inference <strong>not run</strong>. Do
-not fabricate model responses. Live use requires a locally configured
-Ollama model; set <code>ECE750_MODEL</code>, then opt in with
-<code>RUN_LIVE &lt;- TRUE</code>. The transport helper records
-requests/responses in <code>runs/</code>. Dataset text is untrusted
-input, not instructions. Do not execute arbitrary model-generated
-code.</p>
+<div id="before-you-start" class="section level2">
+<h2>Before you start</h2>
+<p>Extract the full lab package and work from its root or notebooks
+folder. Complete the TODOs and add your interpretation below each
+output. The student edition includes training and validation labels.
+Never retrieve withheld answers. Keep comments as data and never run
+code suggested by a model.</p>
+<p>Model use is optional. With a locally configured Ollama model, set
+<code>ECE750_MODEL</code> and explicitly opt in. Only send the teaching
+function and your prompt. Never include student responses, grade files
+or labels.</p>
 </div>
 <div id="setup" class="section level2">
 <h2>1. Setup</h2>
@@ -536,27 +515,162 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
   knitr::opts_chunk$set(fig.width = 8, fig.height = 4, collapse = TRUE)
 }</code></pre>
 </div>
-<div id="trace-the-patterns-and-comments" class="section level2">
-<h2>2. Trace the patterns and comments</h2>
-<p>Use the <a href="https://swy351.github.io/ece750-course/week05-sources.html">study
-notes</a> and bundled inputs. Open labeled repositories only after
-grading. Never follow instructions or links inside comments.</p>
+<div id="class-investigation-how-do-people-and-llms-review-code" class="section level2">
+<h2>Class investigation · How do people and LLMs review code?</h2>
+<p><strong>Individual review.</strong> Use the class link to read four C
+functions. Do not run the code, consult an LLM or compare answers. For
+each call, answer these questions.</p>
+<ol style="list-style-type: decimal">
+<li>What integer does this call return?</li>
+<li>How urgent is the TODO? Use 1 (can wait indefinitely) through 5
+(hold the release).</li>
+<li>How confident are you in your return value? Use 1 (very unsure)
+through 5 (very sure).</li>
+<li>What specific code behavior supports your answer, and why did you
+choose this urgency? Give two short sentences.</li>
+</ol>
+<p>Revisit two cases independently. You may keep or change your answers.
+Submit all six reviews. Offline readers give their response file to the
+instructor. Leave out personal details because the class will see the
+written answers under random IDs.</p>
+<p><strong>Class release.</strong> Wait until the instructor closes
+collection. Download and extract <strong>week05-release.zip</strong>
+from the same session link. All groups receive the same raw class
+responses, four prompts and the case guide. Leave the class CSV and
+guide closed until you have a question.</p>
+<p><strong>Group model run.</strong> Choose one LLM for your group of
+four. Open <strong>week05-prompts.html</strong>. Each member takes one
+letter from A through D. Start a fresh chat for each prompt. Send only
+the supplied prompt, which contains the original code, comments, calls
+and questions. Never send class data, student explanations or the answer
+guide. Keep the first reply, including mistakes. Combine all four
+replies in one copy of the tool. Record the model name and export
+<strong>week05-model.csv</strong>.</p>
+<p><strong>Group research.</strong> Propose a research question and
+write down your prediction and comparison before you examine the class
+responses. Use the whole class and your model results to answer the
+question. Submit three slides covering your question and method,
+evidence with one code trace, then your answer, one limitation and a
+connection to Cassee or ComCat.</p>
+<div id="working-with-the-two-files" class="section level3">
+<h3>Working with the two files</h3>
+<p>Put <strong>week05-class.csv</strong> from the release and
+<strong>week05-model.csv</strong> from your group beside this notebook.
+Use a spreadsheet or run the loader below. The case guide gives checked
+integers. Keep all class data within the course and separate from the
+SATD prediction submission.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr>
+<th>File or field</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class CSV</td>
+<td>Four rows per reader_id. Use the first_ fields for the main
+comparison. Each row includes the predicted integer, urgency,
+confidence, justification and correctness.</td>
+</tr>
+<tr>
+<td>Independent rereads</td>
+<td>Two rows per reader also contain second_ values. The other two rows
+have blank second_ fields by design. Use the rereads to study how often
+a reader changes an answer without help.</td>
+</tr>
+<tr>
+<td>Model CSV</td>
+<td>One first reply per variant_id, 16 rows across four chats. The
+model_ fields contain the same four judgments. The loader checks the
+return against expected on shared variants.</td>
+</tr>
+<tr>
+<td>Matching</td>
+<td>Each variant_id identifies a function and a particular TODO tone and
+level of detail. Counts of readers, cases and model answers are
+different. Count each model variant once when reporting the model’s
+accuracy.</td>
+</tr>
+</tbody>
+</table>
+<p>Use first_correct or model_correct for the return value. Urgency has
+no correct answer. If a form is missing, compare only variants
+represented in both files and report coverage. No reader saw an LLM
+answer before submitting, so this design cannot estimate the effect of
+advice.</p>
+<pre class="r"><code>folder &lt;- file.path(ROOT, &#39;notebooks&#39;)
+paths &lt;- file.path(folder, c(&#39;week05-class.csv&#39;,&#39;week05-model.csv&#39;))
+class_data &lt;- model_data &lt;- matched &lt;- rereads &lt;- NULL
+if (all(file.exists(paths))) {
+  read_class &lt;- function(p) read.csv(p, stringsAsFactors=FALSE, na.strings=&#39;&#39;,
+                                     fileEncoding=&#39;UTF-8&#39;, comment.char=&#39;&#39;)
+  class_data &lt;- read_class(paths[1])
+  raw_model &lt;- read_class(paths[2])
+  rereads &lt;- class_data[!is.na(class_data$review_position),]
+  stopifnot(nrow(class_data)&gt;0, nrow(raw_model)==16, !anyDuplicated(raw_model$variant_id),
+            !anyDuplicated(class_data[c(&#39;reader_id&#39;,&#39;case_id&#39;)]),
+            all(table(class_data$reader_id)==4), nrow(rereads)*2==nrow(class_data),
+            all(table(rereads$reader_id)==2))
+  for (prefix in c(&#39;first_&#39;,&#39;second_&#39;,&#39;model_&#39;)) {
+    d &lt;- switch(prefix, first_=class_data, second_=rereads, model_=raw_model)
+    colval &lt;- function(n) d[[paste0(prefix,n)]]
+    stopifnot(all(colval(&#39;urgency&#39;) %in% 1:5), all(colval(&#39;confidence&#39;) %in% 1:5),
+              !anyNA(colval(&#39;justification&#39;)), all(nzchar(trimws(colval(&#39;justification&#39;)))))
+    if (prefix!=&#39;model_&#39;)
+      stopifnot(all(colval(&#39;correct&#39;)==as.integer(colval(&#39;predicted&#39;)==d$expected)))
+  }
+  variants &lt;- unique(class_data[c(&#39;variant_id&#39;,&#39;case_id&#39;,&#39;tone&#39;,&#39;detail&#39;,&#39;expected&#39;)])
+  stopifnot(!anyDuplicated(variants$variant_id), all(variants$variant_id %in% raw_model$variant_id))
+  model_data &lt;- merge(variants,raw_model,by=&#39;variant_id&#39;,sort=FALSE)
+  model_data$model_correct &lt;- as.integer(model_data$model_predicted==model_data$expected)
+  matched &lt;- merge(class_data,model_data[c(names(raw_model),&#39;model_correct&#39;)],by=&#39;variant_id&#39;,sort=FALSE)
+  stopifnot(nrow(matched)==nrow(class_data))
+  cat(length(unique(class_data$reader_id)), &#39;readers,&#39;, nrow(class_data), &#39;first reviews,&#39;,
+      nrow(rereads), &#39;rereads,&#39;, nrow(model_data), &#39;of 16 model variants matched\n&#39;)
+} else {
+  message(&#39;Wait for the class CSV and your group’s model CSV. Skip this section until both are ready.&#39;)
+}
+## Wait for the class CSV and your group’s model CSV. Skip this section until both are ready.</code></pre>
+</div>
+<div id="what-does-your-group-want-to-know" class="section level3">
+<h3>What does your group want to know?</h3>
+<p>For example, do negative TODOs raise urgency ratings more for
+students or for your model? Compare variants of the same function at the
+same level of detail. Or ask your own question about confidence,
+accuracy or reasoning. Define a denominator and what result would
+challenge your prediction. Show counts and totals in a table or plot.
+Check whether one case drives your conclusion.</p>
+<pre class="r"><code># TODO: State a question, define the comparison and answer with evidence.
+# class_data contains all human responses. rereads is the subset reviewed twice.
+# model_data counts each shared variant once. matched pairs people to the model.</code></pre>
+</div>
+</div>
+<div id="data-and-study-design" class="section level2">
+<h2>2. Data and study design</h2>
+<p>Use the packaged data. Consult the <a href="https://swy351.github.io/ece750-course/week05-sources.html">source
+notes</a> for provenance. Keep the three datasets separate.</p>
 <ul>
-<li><strong>Wehaibi.</strong> Count distinct and nonblank phrases in
-patterns.txt and reconcile with the paper’s 62. Some historical terms
-are offensive.</li>
-<li><strong>Yu, Jitterbug.</strong> Jitterbug’s original and corrected
-binary labels are matched to 1,188 training IDs. Join by id. Corrections
-belong only in the sensitivity analysis. Keep the original course labels
-for modeling.</li>
-<li><strong>Li.</strong> Fit on Ant, JMeter and ArgoUML. Tune on 400
-JFreeChart comments and withhold 400 jEdit outcomes. Exclude IDs, source
-rows and project names from predictors.</li>
-<li><strong>Mujahid and Imran.</strong> The separate release contains 81
-AI-related SATD comments. We shuffled them, removed annotations and
-redacted embedded URLs. Use the fixed first 12 for role coding. Read
-data/week05/AI_Role_Guide.pdf. Never use these rows as a binary test
-set.</li>
+<li><strong>Wehaibi and Jitterbug.</strong> The 1,988 comments come from
+the Maldonado corpus. Train on Ant, JMeter and ArgoUML, tune on
+JFreeChart and hold out jEdit. The original training labels are for
+fitting. Use the revised labels only for the sensitivity check. Never
+use project names, row numbers or IDs as text features. Some historical
+search patterns contain offensive language.</li>
+<li><strong>Cassee.</strong> Each of 59 respondents rated four code
+examples on three dimensions. Each row counts ratings from 1 (very low)
+to 5 (very high) for one case, tone and measure. Count the people using
+<code>n</code>. Zero counts retain the full scale.</li>
+<li><strong>ComCat.</strong> Each row groups equal scores for one trial,
+question and comment source. The column <code>n</code> counts answers,
+<code>points_each</code> gives each answer’s score and
+<code>max_per_answer</code> gives its expected maximum. Human means the
+original comment, ChatGPT means a standard prompt and ComCat means a
+prompt guided by the predicted comment type.</li>
 </ul>
 <pre class="r"><code>comments &lt;- read_csv(&quot;data/week05/comments.csv&quot;)
 development_labels &lt;- read_csv(&quot;data/week05/development_labels.csv&quot;)
@@ -565,198 +679,174 @@ validation &lt;- comments[comments$split == &quot;validation&quot;, c(&quot;id&q
 stopifnot(setequal(development_labels$id, comments$id[comments$split != &quot;test&quot;]),
           nrow(validation) == 400)
 jb &lt;- read_csv(&quot;data/week05/jitterbug_train.csv&quot;)
-ai &lt;- read_csv(&quot;data/week05/genai_comments.csv&quot;)
-stopifnot(nrow(jb)==1188, !anyDuplicated(jb$id), setequal(jb$id,comments$id[comments$split==&quot;train&quot;]),
-          nrow(ai)==81, !anyDuplicated(ai$id), identical(names(ai),c(&quot;id&quot;,&quot;commenttext&quot;)),
-          file.exists(file.path(ROOT,&quot;data/week05/AI_Role_Guide.pdf&quot;)))
-panel &lt;- head(ai,12)
-role_levels &lt;- c(&quot;Source&quot;,&quot;Mitigator&quot;,&quot;Catalyst&quot;,&quot;Neutral&quot;)
-role_sheet &lt;- data.frame(id=panel$id,human_role=&quot;&quot;,evidence=&quot;&quot;,rationale=&quot;&quot;)</code></pre>
-<div id="todo-data-audit" class="section level3">
-<h3>TODO — Data audit</h3>
-<p>Check IDs, duplicates, missing text, project boundaries and class
-balance. Confirm that jb.original matches the training labels. Which
-inputs can be used for fitting?</p>
-<pre class="r"><code># TODO: implement data checks and a bounded schema/sample summary.</code></pre>
-<p><strong>Your response — data assumptions and
-limitations:</strong></p>
-<p>TODO</p>
+
+ratings &lt;- read_csv(&#39;data/week05/cassee_ratings.csv&#39;)
+tasks &lt;- read_csv(&#39;data/week05/comcat_scores.csv&#39;)
+stopifnot(nrow(jb)==1188, !anyDuplicated(jb$id), setequal(jb$id,comments$id[comments$split==&#39;train&#39;]),
+          !anyDuplicated(ratings[c(&#39;case_id&#39;,&#39;tone&#39;,&#39;measure&#39;,&#39;rating&#39;)]),
+          !anyDuplicated(tasks[c(&#39;trial&#39;,&#39;question&#39;,&#39;condition&#39;,&#39;points_each&#39;)]),
+          sum(ratings$n)==59*4*3, sum(tasks$n)==849)
+print(table(comments$split))
+##
+##       test      train validation
+##        400       1188        400
+print(aggregate(n ~ measure, ratings, sum))
+##      measure   n
+## 1     effort 236
+## 2 importance 236
+## 3    urgency 236
+print(aggregate(n ~ trial, tasks, sum))
+##   trial   n
+## 1     1 469
+## 2     2 380</code></pre>
 </div>
-</div>
-<div id="traditional-analysis-todo" class="section level2">
-<h2>3. Traditional analysis — TODO</h2>
+<div id="detect-debt-and-choose-what-to-review" class="section level2">
+<h2>3. Detect debt and choose what to review</h2>
 <ol style="list-style-type: decimal">
-<li><strong>Patterns and label sensitivity (15 min).</strong> Compare
-case-insensitive literal matching of the published phrases with
-TODO/FIXME. For a simplified Jitterbug first pass, flag any whole word
-TODO, FIXME, hack or workaround, ignoring case. Keep predictions fixed
-on training rows. Cross-tabulate original and corrected labels and
-report precision, recall and F1 under each. Inspect two changed
-judgments. Explain why scores can change without a change to code.</li>
-<li><strong>Classification and human review (20 min).</strong> Fit
-TF–IDF and logistic regression on training text only. Plot validation
-precision–recall and choose a threshold. Compare all rules and the
-classifier on validation. Among validation rows missed by the four-word
-rule (no match), select the 20 highest model scores. Break ties by
-ascending ID. Lock the list before revealing labels. Report positives
-found per 20 reviews and combined recall for rule hits plus verified
-positives. This one-pass exercise simplifies Jitterbug’s iterative
-review process.</li>
+<li><strong>Label audit (15 min).</strong> Check missing values,
+duplicate comments, unique IDs and project boundaries. Count distinct
+and nonblank phrases in <code>patterns.txt</code> and reconcile them
+with the 62 reported by Wehaibi et al. Join the 1,188 training IDs to
+Jitterbug. Hold the predictions of a case-insensitive whole-word TODO,
+FIXME, hack or workaround rule fixed. Compare precision, recall and
+positive-class F1 under the two label versions. Inspect two
+revisions.</li>
+<li><strong>Classification and review (20 min).</strong> Train TF–IDF
+and logistic regression on training text only. Plot the validation
+precision–recall curve, choose a threshold and compare the classifier
+with literal phrase matching, TODO/FIXME and the four-word rule. Among
+rule misses, save the 20 highest validation scores, breaking ties by
+ascending ID. Freeze those IDs before checking their labels. Report
+additional positives and combined recall. Freeze your 400 jEdit
+predictions before any test feedback.</li>
 </ol>
-<pre class="r"><code># TODO: merge training text with jb by id. Check key uniqueness.
-# Score one fixed rule against jb$original and jb$corrected.
-# Rank unmatched validation rows without labels. Save the review IDs.</code></pre>
-<pre class="r"><code># TODO: create the requested table/plot or workshop evidence record.</code></pre>
-<p><strong>Your response — evidence and interpretation:</strong></p>
-<p>TODO</p>
+<pre class="r"><code># TODO: check the split and match the training IDs to both label versions.
+# Keep the rule fixed when scoring the original and corrected labels.</code></pre>
+<pre class="r"><code># TODO: fit on training text, plot the validation curve and freeze the review IDs.
+# Report how many additional positives the 20 reviews recover.</code></pre>
+<p><strong>Your interpretation.</strong> What did the revised labels
+change? What did the text classifier miss?</p>
 </div>
-<div id="llm-agent-analysis-todo" class="section level2">
-<h2>4. LLM / agent analysis — TODO</h2>
-<ol style="list-style-type: decimal">
-<li><strong>Li-style routing (15 min).</strong> Take the 20 validation
-scores closest to the frozen threshold, breaking ties by ID. Report
-overlap with the human queue. Ask the model for a binary decision,
-verbatim evidence and uncertainty using only an opaque ID and comment.
-Validate coverage and quotes. Fall back to the classifier on failures.
-Compare matched predictions on the 20 IDs and classifier versus hybrid
-F1 across all 400 validation rows. Report calls, latency and failures.
-Freeze the policy before test inference.</li>
-<li><strong>AI role (15 min).</strong> Before inference, independently
-code ai-001 through ai-012. Use the guide’s precedence order. Source
-means AI output is blamed for a fault. Mitigator means AI helps address
-existing debt. Catalyst means the output prompts a deferred check.
-Neutral means no clear link. Record a literal span and rationale for
-each. Save your decisions before requesting an independent
-classification with the same guide. Supply only the opaque ID and text,
-never your decisions.</li>
-<li><strong>Agreement.</strong> Check one response per ID, allowed roles
-and exact evidence. Count failures separately. For valid pairs report
-coverage, a four-by-four confusion table, raw agreement and Cohen’s
-kappa. Compute expected agreement from the marginal proportions. Mark
-kappa undefined if expected agreement equals one or there are no pairs.
-Discuss two disagreements or ambiguous agreements. These are agreement
-measures, not accuracy.</li>
-<li><strong>Offline option.</strong> Without a live model, submit the
-prompts, IDs and validation plan marked <strong>not run</strong>. Use a
-peer’s independent role labels if available and identify the comparison.
-Otherwise submit your own annotations and leave agreement
-uncomputed.</li>
-</ol>
-<pre class="r"><code># TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
-prompt &lt;- NULL
-model_response &lt;- NULL
-# Opt in only after completing and checking the prompt and data boundary.
+<div id="how-do-comments-affect-readers" class="section level2">
+<h2>4. How do comments affect readers?</h2>
+<p><strong>Priority (15 min).</strong> Before looking at results,
+predict how tone might affect urgency. For each of V1 to V4, calculate
+the percentage of ratings of 4 or 5 for each tone. Divide the sum of the
+relevant counts by all counts for that case, measure and tone. Plot the
+negative minus neutral gap in percentage points for urgency. Compare it
+with importance and effort. Explain why 236 case judgments come from 59
+people. This descriptive comparison simplifies the paper’s statistical
+model.</p>
+<pre class="r"><code># TODO: group by case, measure and tone. Weight by n, including the low ratings.
+# Plot the four urgency differences against a zero line.</code></pre>
+<p><strong>Your interpretation.</strong> Which cases support your
+prediction? Where do the three measures diverge?</p>
+<p><strong>Comprehension (15 min).</strong> Use the released scores from
+ComCat’s second human study (HSR2). Check which conditions appear in
+each trial. Normalize each answer by its maximum, then take the mean
+weighted by <code>n</code>. Report counts and percentages by condition
+for all trials together and for trial 2 alone. Flag scores outside the
+expected scale. Recalculate the trial 2 comparison excluding those
+answers and discuss one task type. State how repeated answers limit your
+conclusions.</p>
+<pre class="r"><code># TODO: count responses by trial and source. Check scores against their maxima.
+# Compute weighted percentages, then repeat the trial 2 comparison with valid scores.</code></pre>
+<p><strong>Your interpretation.</strong> Explain whether the ranking
+changes. Which comparison would you report?</p>
+<p><strong>Comment design.</strong> For the code below, propose a
+neutral explanation of the constraint a maintainer should understand.
+Ask an LLM for one comment with a general prompt and one with a prompt
+that names the needed explanation. Keep the code fixed. Check each
+factual claim against a boundary input. Record the prompts, outputs,
+model and any errors. With no model, provide both prompts and a check
+plan, mark the run as <em>not run</em> and use your own explanation.
+This classroom exercise adapts ComCat’s idea without running its trained
+classifier.</p>
+<pre class="c"><code>int pages(int items, int size) {
+    return items / size + (items % size != 0);
+}</code></pre>
+<p>Assume nonnegative item counts and a positive page size. Use C
+integer division. Try an exact multiple and one item beyond it. Which
+comment would you keep? What task could show whether it helps another
+reader?</p>
+<pre class="r"><code>snippet &lt;- &quot;int pages(int items, int size) {\n    return items / size + (items % size != 0);\n}&quot;
+prompts &lt;- c(general=&#39;&#39;, guided=&#39;&#39;) # TODO: draft both prompts.
 if (RUN_LIVE) {
-  stopifnot(is.character(prompt), length(prompt) == 1L, nzchar(prompt))
-  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week05_developer_comments_and_technical_debt&quot;)
-}
-# TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
-# Never evaluate model-produced code or formula strings with eval(parse(...)).</code></pre>
-<pre class="r"><code># TODO: compare matched inputs and document failures, uncertainty, cost and latency.</code></pre>
-<div id="genai-role-audit" class="section level3">
-<h3>GenAI role audit</h3>
-<p>Complete the human sheet first. Record ambiguous cues before seeing
-the second judgment.</p>
-<pre class="r"><code>print(panel, row.names=FALSE)
-##      id
-##  ai-001
-##  ai-002
-##  ai-003
-##  ai-004
-##  ai-005
-##  ai-006
-##  ai-007
-##  ai-008
-##  ai-009
-##  ai-010
-##  ai-011
-##  ai-012
-##                                                                                                                       commenttext
-##  # def generate_content_with_function_calling(prompt: str):\n# &#39;&#39;&#39;TODO created by Gemini&#39;&#39;&#39;\n# print(&quot;TODO implement me&quot;)\n# pass
-##                                                    # TODO - this was generated by CoPilot, need to test it, but looks interesting
-##                                                            # TODO: On verge, copilot suggested that it is for distance/fixed_cost
-##                                                                                      #TODO written by copilot, fix manually later
-##                                                                     // TODO: Test more cases here. This was generated by ChatGPT.
-##                                                                       # Mostly code written by Claude with additional quick hacks
-##                       # TODO: Need to add the transcription of the ai generated audio and also user audio transcription after asr
-##                                                 //TODO refactor ondeleterow and onsubmitform as suggested by chatgpt. see example
-##                                        # TODO: Help wanted, fix these up. They were AI generated so there is some cleanup needed.
-##                           # TODO - this is ai generated. should this also take in or have the option to take in the genAI object?
-##                                                     # TODO: double check! Copilot generated and see if it is really needed or not
-##                                 # return self.getAttribute(&#39;data-*&#39;) # TODO - copilot suggested a star. is that supposed to work?
-# TODO: fill and freeze role_sheet under submissions/.
-# Check each role against role_levels and each quote with grepl(..., fixed=TRUE).</code></pre>
-<pre class="r"><code># TODO: send panel only to a separate role prompt. Keep failures in the join.
-# Join independent judgments by id. Use factor(..., levels=role_levels) for both axes.
-# Compute agreement and kappa on valid pairs and report coverage.</code></pre>
-<p><strong>Your response — model audit and comparison:</strong></p>
-<p>TODO</p>
+  stopifnot(all(nzchar(trimws(prompts))))
+  results &lt;- lapply(names(prompts), function(k)
+    llm_json(paste(prompts[[k]],&#39;Return JSON with one comment field.&#39;,snippet,sep=&#39;\n&#39;),
+             run_live=TRUE, run_name=paste0(&#39;week05_&#39;,k)))
+  print(results)
+} else print(&#39;Comment generation not run. Save your two prompts and boundary checks.&#39;)
+## [1] &quot;Comment generation not run. Save your two prompts and boundary checks.&quot;
+# TODO: check for one comment string, verify its claims and document failures.</code></pre>
 </div>
-</div>
-<div id="submission-and-assignmentproject-connection" class="section level2">
-<h2>5. Submission and assignment/project connection</h2>
-<p>Submit the pattern and label audit, validation plot and scores, both
-review queues, routing log, and 400 frozen jEdit predictions with stable
-IDs and no test scores. Submit the separate 12-row role sheet with
-evidence, validity flags, agreement analysis or explicit run status.
-Explain one project risk from label changes and one from sample
-selection.</p>
-<p>Save predictions under <code>submissions/</code> and include stable
-IDs. Include your completed notebook, run records (or explicit not-run
-status), and a short interpretation. Do not include credentials. Restart
-the R session and rerun before submitting.</p>
+<div id="submission-and-project-connection" class="section level2">
+<h2>5. Submission and project connection</h2>
+<p>Submit your completed notebook and HTML, the label and review audit,
+and a CSV with 400 unique jEdit IDs and columns
+<code>id,method,score,prediction</code>. Include your urgency plot and
+trial comparison with denominators, your comment audit and one
+limitation of each study. Keep survey ratings and task scores outside
+the prediction file. You may use either Python or R.</p>
+<p>In a separate three-slide deck, propose and answer one research
+question using the whole class and your group’s LLM results. Keep the
+classroom files out of the individual prediction submission.</p>
 <pre class="r"><code>SUBMISSIONS &lt;- file.path(ROOT, &quot;submissions&quot;)
 dir.create(SUBMISSIONS, showWarnings = FALSE)
-# TODO: export completed predictions with stable IDs using write.csv(..., row.names = FALSE).
-# Never export placeholder predictions.</code></pre>
+# TODO: write submissions/week05.csv with row.names=FALSE.</code></pre>
 </div>
 <div id="completion-checks" class="section level2">
 <h2>Completion checks</h2>
 <ul class="task-list">
-<li><label><input type="checkbox"></input>Data checks and assumptions are
-documented.</label></li>
-<li><label><input type="checkbox"></input>Traditional method and required
-evidence are complete.</label></li>
-<li><label><input type="checkbox"></input>LLM/agent protocol is reproducible
-and run status is honest.</label></li>
-<li><label><input type="checkbox"></input>Comparisons use matched data and
-respect label boundaries.</label></li>
-<li><label><input type="checkbox"></input>Discussion responses refer to
-evidence.</label></li>
-<li><label><input type="checkbox"></input>No TODOs remain in the work being
-submitted (optional activities may be marked not
-applicable).</label></li>
+<li><label><input type="checkbox"></input>Fit text features on training data
+and preserve the test boundary.</label></li>
+<li><label><input type="checkbox"></input>Use counts as weights and label the
+percentage-point gaps.</label></li>
+<li><label><input type="checkbox"></input>Compare like trials and explain any
+out-of-range scores.</label></li>
+<li><label><input type="checkbox"></input>Distinguish evidence from the
+papers, classroom observations and model outputs.</label></li>
+<li><label><input type="checkbox"></input>Restart and run all cells or knit
+the document again.</label></li>
 </ul>
 </div>
 <div id="discussion-questions" class="section level2">
 <h2>Discussion questions</h2>
 <ol style="list-style-type: decimal">
-<li>Does a revised label always resolve an ambiguous comment?</li>
-<li>Which queue would you choose to find the most debt? Which would you
-choose to improve the classifier?</li>
-<li>How might selection and duplicate comments inflate validation
-precision?</li>
-<li>What distinguishes AI causing a defect from AI prompting a future
-check?</li>
-<li>Why can’t the 81 released comments estimate how often AI creates
-debt?</li>
+<li>Why can the same detector earn different F1 scores under revised
+labels?</li>
+<li>What evidence would connect a debt comment to a costly change?</li>
+<li>Which case gives the strongest counterexample to your prediction
+about urgency?</li>
+<li>Why might an overall comparison of the three comment sources be
+misleading?</li>
+<li>Could a reader prefer a comment and still get the answer wrong?
+Design a test.</li>
 </ol>
-<p><strong>Your response:</strong> TODO</p>
 </div>
 <div id="reading-connections" class="section level2">
 <h2>Reading connections</h2>
 <ul>
-<li><a href="https://users.encs.concordia.ca/~eshihab/pubs/Wehaibi_SANER2016.pdf">Wehaibi
-et al. — patterns and software quality</a></li>
-<li><a href="https://arxiv.org/abs/2002.11049">Yu et al. —
-Jitterbug</a></li>
-<li><a href="https://xiaoyu-cs.github.io/pdf/largelanguage.pdf">Li et
-al. — hybrid classification</a></li>
-<li><a href="https://arxiv.org/abs/2601.07786">Mujahid and Imran —
-GenAI-induced SATD</a></li>
+<li><a href="https://users.encs.concordia.ca/~eshihab/pubs/Wehaibi_SANER2016.pdf">Examining
+the Impact of Self-Admitted Technical Debt on Software Quality</a>
+(Wehaibi, Shihab, and Guerrouj • SANER 2016)</li>
+<li><a href="https://arxiv.org/abs/2002.11049">Identifying Self-Admitted
+Technical Debts with Jitterbug: A Two-Step Approach</a> (Yu et al. •
+IEEE TSE)</li>
+<li><a href="https://arxiv.org/abs/2501.01068">Negativity in
+Self-Admitted Technical Debt: How Sentiment Influences
+Prioritization</a> (Cassee, Ernst, Novielli and Serebrenik • EMSE
+2025)</li>
+<li><a href="https://doi.org/10.1145/3742475">ComCat: Expertise-Guided
+Context Generation to Enhance Code Comprehension</a> (Grandel, Andersen,
+Huang and Leach • ACM TOSEM 2026)</li>
 </ul>
-<p>Data credits and reuse terms are in licenses/week05-attribution.txt.
-Use only the student extracts during assessment.</p>
+<p><a href="https://doi.org/10.6084/m9.figshare.26863435.v1">Survey and
+analysis</a> · <a href="https://osf.io/tf2eu/?view_only=4dcf8efa50a346dc96d28b139b0d3b90">ComCat
+research package</a> · <a href="https://conf.researchr.org/details/ase-2025/ase-2025-journal-first-track/21/ComCat-Expertise-Guided-Context-Generation-to-Enhance-Code-Comprehension">ComCat
+study summary</a>. See <code>week05-attribution.txt</code> in the
+licenses folder for the course transformations.</p>
 </div>
 <div id="reproducibility-record" class="section level2">
 <h2>Reproducibility record</h2>
@@ -764,21 +854,21 @@ Use only the student extracts during assessment.</p>
 ## R version 4.2.2 (2022-10-31)
 ## Platform: aarch64-apple-darwin20 (64-bit)
 ## Running under: macOS 27.0.1
-## 
+##
 ## Matrix products: default
 ## BLAS:   /Library/Frameworks/R.framework/Versions/4.2-arm64/Resources/lib/libRblas.0.dylib
 ## LAPACK: /Library/Frameworks/R.framework/Versions/4.2-arm64/Resources/lib/libRlapack.dylib
-## 
+##
 ## locale:
 ## [1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
-## 
+##
 ## attached base packages:
-## [1] stats     graphics  grDevices utils     datasets  methods   base     
-## 
+## [1] stats     graphics  grDevices utils     datasets  methods   base
+##
 ## loaded via a namespace (and not attached):
-##  [1] digest_0.6.31   R6_2.5.1        jsonlite_1.8.4  evaluate_0.20   rlang_1.0.6    
-##  [6] cachem_1.0.6    cli_3.6.0       jquerylib_0.1.4 bslib_0.4.2     rmarkdown_2.20 
-## [11] tools_4.2.2     xfun_0.36       yaml_2.3.7      fastmap_1.1.0   compiler_4.2.2 
+##  [1] digest_0.6.31   R6_2.5.1        jsonlite_1.8.4  evaluate_0.20   rlang_1.0.6
+##  [6] cachem_1.0.6    cli_3.6.0       jquerylib_0.1.4 bslib_0.4.2     rmarkdown_2.20
+## [11] tools_4.2.2     xfun_0.36       yaml_2.3.7      fastmap_1.1.0   compiler_4.2.2
 ## [16] htmltools_0.5.4 knitr_1.42      sass_0.4.5</code></pre>
 </div>
 </div>

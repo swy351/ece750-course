@@ -25,3 +25,5 @@ pre{overflow:auto;font-size:13px;line-height:1.7}code{overflow-wrap:anywhere}det
 .paper-data a{display:inline-block;color:var(--good);font-size:13px;line-height:1.5}
 .paper-data .small{display:block;margin-top:.3rem;font-size:12px;line-height:1.45}
 @media(max-width:850px){.schedule-papers li{grid-template-columns:1fr;gap:.35rem}}
+#activity ~ #lab .labtext{min-width:0}
+#activity ~ #lab .labtext pre{white-space:pre-wrap}

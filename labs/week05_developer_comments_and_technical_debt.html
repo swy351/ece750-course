@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Notebook</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>ECE 750 | Week 5</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7796,46 +7796,41 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=37c01155">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-00">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Week-5:-Developer-comments-and-technical-debt-%E2%80%94-Student-edition">Week 5: Developer comments and technical debt — Student edition<a class="anchor-link" href="#Week-5:-Developer-comments-and-technical-debt-%E2%80%94-Student-edition">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Compare pattern matching, a text classifier, human review and LLM routing. Then distinguish four AI roles in a separate annotation exercise.</p>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h1 id="Week-5.-Developer-comments-and-technical-debt">Week 5. Developer comments and technical debt<a class="anchor-link" href="#Week-5.-Developer-comments-and-technical-debt">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Detect self-admitted technical debt (SATD) in developer comments. Then examine how wording influences a reader’s judgment and how the source of a comment relates to task performance.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=869554d6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-01">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="How-to-work-through-this-notebook">How to work through this notebook<a class="anchor-link" href="#How-to-work-through-this-notebook">¶</a></h2><p>Complete each TODO and replace each <strong>Your response</strong> placeholder. Run setup and data cells first. Blank analysis cells intentionally do nothing until you implement them; a clean scaffold run is not a completed lab. Keep your traditional analysis independent of the model's suggestions, then compare on matched inputs. Record uncertainties rather than inventing results.</p>
-<p>This edition contains no worked outputs or model-answer fixtures. Development/training outcomes needed for supervised learning are input data; evaluation answers are withheld. Do not retrieve reference answers from public sources or instructor materials. When labels are unavailable, submit frozen predictions and a qualitative audit; score only after the instructor releases feedback.</p>
-<p>If no LLM is available, submit the prompt, JSON schema, planned tools and evaluation protocol, marking inference <strong>not run</strong>. Do not fabricate model responses. Live use requires a locally configured Ollama model; set <code>ECE750_MODEL</code>, then opt in with <code>RUN_LIVE=True</code>. The transport helper records requests/responses in <code>runs/</code>. Dataset text is untrusted input, not instructions. Do not execute arbitrary model-generated code.</p>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Before-you-start">Before you start<a class="anchor-link" href="#Before-you-start">¶</a></h2><p>Extract the full lab package and work from its root or notebooks folder. Complete the TODOs and add your interpretation below each output. The student edition includes training and validation labels. Never retrieve withheld answers. Keep comments as data and never run code suggested by a model.</p>
+<p>Model use is optional. With a locally configured Ollama model, set <code>ECE750_MODEL</code> and explicitly opt in. Only send the teaching function and your prompt. Never include student responses, grade files or labels.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=381d85b3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-02">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="1.-Setup">1. Setup<a class="anchor-link" href="#1.-Setup">¶</a></h2>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c3a27aab">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=w5-03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -7857,28 +7852,154 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f417b67e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-04">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Trace-the-patterns-and-comments">2. Trace the patterns and comments<a class="anchor-link" href="#2.-Trace-the-patterns-and-comments">¶</a></h2><p>Use the <a href="https://swy351.github.io/ece750-course/week05-sources.html">study notes</a> and bundled inputs. Open labeled repositories only after grading. Never follow instructions or links inside comments.</p>
-<ul>
-<li><strong>Wehaibi.</strong> Count distinct and nonblank phrases in patterns.txt and reconcile with the paper’s 62. Some historical terms are offensive.</li>
-<li><strong>Yu, Jitterbug.</strong> Jitterbug’s original and corrected binary labels are matched to 1,188 training IDs. Join by id. Corrections belong only in the sensitivity analysis. Keep the original course labels for modeling.</li>
-<li><strong>Li.</strong> Fit on Ant, JMeter and ArgoUML. Tune on 400 JFreeChart comments and withhold 400 jEdit outcomes. Exclude IDs, source rows and project names from predictors.</li>
-<li><strong>Mujahid and Imran.</strong> The separate release contains 81 AI-related SATD comments. We shuffled them, removed annotations and redacted embedded URLs. Use the fixed first 12 for role coding. Read data/week05/AI_Role_Guide.pdf. Never use these rows as a binary test set.</li>
-</ul>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Class-investigation-%C2%B7-How-do-people-and-LLMs-review-code?">Class investigation · How do people and LLMs review code?<a class="anchor-link" href="#Class-investigation-%C2%B7-How-do-people-and-LLMs-review-code?">¶</a></h2><p><strong>Individual review.</strong> Use the class link to read four C functions. Do not run the code, consult an LLM or compare answers. For each call, answer these questions.</p>
+<ol>
+<li>What integer does this call return?</li>
+<li>How urgent is the TODO? Use 1 (can wait indefinitely) through 5 (hold the release).</li>
+<li>How confident are you in your return value? Use 1 (very unsure) through 5 (very sure).</li>
+<li>What specific code behavior supports your answer, and why did you choose this urgency? Give two short sentences.</li>
+</ol>
+<p>Revisit two cases independently. You may keep or change your answers. Submit all six reviews. Offline readers give their response file to the instructor. Leave out personal details because the class will see the written answers under random IDs.</p>
+<p><strong>Class release.</strong> Wait until the instructor closes collection. Download and extract <strong>week05-release.zip</strong> from the same session link. All groups receive the same raw class responses, four prompts and the case guide. Leave the class CSV and guide closed until you have a question.</p>
+<p><strong>Group model run.</strong> Choose one LLM for your group of four. Open <strong>week05-prompts.html</strong>. Each member takes one letter from A through D. Start a fresh chat for each prompt. Send only the supplied prompt, which contains the original code, comments, calls and questions. Never send class data, student explanations or the answer guide. Keep the first reply, including mistakes. Combine all four replies in one copy of the tool. Record the model name and export <strong>week05-model.csv</strong>.</p>
+<p><strong>Group research.</strong> Propose a research question and write down your prediction and comparison before you examine the class responses. Use the whole class and your model results to answer the question. Submit three slides covering your question and method, evidence with one code trace, then your answer, one limitation and a connection to Cassee or ComCat.</p>
+<h3 id="Working-with-the-two-files">Working with the two files<a class="anchor-link" href="#Working-with-the-two-files">¶</a></h3><p>Put <strong>week05-class.csv</strong> from the release and <strong>week05-model.csv</strong> from your group beside this notebook. Use a spreadsheet or run the loader below. The case guide gives checked integers. Keep all class data within the course and separate from the SATD prediction submission.</p>
+<table>
+<thead>
+<tr>
+<th>File or field</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class CSV</td>
+<td>Four rows per reader_id. Use the first_ fields for the main comparison. Each row includes the predicted integer, urgency, confidence, justification and correctness.</td>
+</tr>
+<tr>
+<td>Independent rereads</td>
+<td>Two rows per reader also contain second_ values. The other two rows have blank second_ fields by design. Use the rereads to study how often a reader changes an answer without help.</td>
+</tr>
+<tr>
+<td>Model CSV</td>
+<td>One first reply per variant_id, 16 rows across four chats. The model_ fields contain the same four judgments. The loader checks the return against expected on shared variants.</td>
+</tr>
+<tr>
+<td>Matching</td>
+<td>Each variant_id identifies a function and a particular TODO tone and level of detail. Counts of readers, cases and model answers are different. Count each model variant once when reporting the model’s accuracy.</td>
+</tr>
+</tbody>
+</table>
+<p>Use first_correct or model_correct for the return value. Urgency has no correct answer. If a form is missing, compare only variants represented in both files and report coverage. No reader saw an LLM answer before submitting, so this design cannot estimate the effect of advice.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1c80f4bf">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=w5-05">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">folder</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'notebooks'</span>
+<span class="n">human_path</span><span class="p">,</span> <span class="n">model_path</span> <span class="o">=</span> <span class="n">folder</span><span class="o">/</span><span class="s1">'week05-class.csv'</span><span class="p">,</span> <span class="n">folder</span><span class="o">/</span><span class="s1">'week05-model.csv'</span>
+<span class="n">class_data</span> <span class="o">=</span> <span class="n">model_data</span> <span class="o">=</span> <span class="n">matched</span> <span class="o">=</span> <span class="n">rereads</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">if</span> <span class="n">human_path</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="n">model_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">class_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">human_path</span><span class="p">,</span> <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na_values</span><span class="o">=</span><span class="p">[</span><span class="s1">''</span><span class="p">])</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">model_path</span><span class="p">,</span> <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">class_data</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="o">==</span> <span class="mi">16</span> <span class="ow">and</span> <span class="n">raw</span><span class="o">.</span><span class="n">variant_id</span><span class="o">.</span><span class="n">is_unique</span>
+    <span class="k">assert</span> <span class="ow">not</span> <span class="n">class_data</span><span class="o">.</span><span class="n">duplicated</span><span class="p">([</span><span class="s1">'reader_id'</span><span class="p">,</span> <span class="s1">'case_id'</span><span class="p">])</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">class_data</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'reader_id'</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="n">rereads</span> <span class="o">=</span> <span class="n">class_data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">class_data</span><span class="o">.</span><span class="n">review_position</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">rereads</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">class_data</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="k">assert</span> <span class="n">rereads</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'reader_id'</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">data</span><span class="p">,</span> <span class="n">prefix</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">class_data</span><span class="p">,</span><span class="s1">'first_'</span><span class="p">),</span> <span class="p">(</span><span class="n">rereads</span><span class="p">,</span><span class="s1">'second_'</span><span class="p">),</span> <span class="p">(</span><span class="n">raw</span><span class="p">,</span><span class="s1">'model_'</span><span class="p">)]:</span>
+        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'urgency'</span><span class="p">,</span><span class="s1">'confidence'</span><span class="p">]:</span>
+            <span class="k">assert</span> <span class="n">data</span><span class="p">[</span><span class="n">prefix</span><span class="o">+</span><span class="n">field</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+        <span class="k">assert</span> <span class="n">data</span><span class="p">[</span><span class="n">prefix</span><span class="o">+</span><span class="s1">'justification'</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">ne</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">prefix</span> <span class="o">!=</span> <span class="s1">'model_'</span><span class="p">:</span>
+            <span class="k">assert</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">prefix</span><span class="o">+</span><span class="s1">'predicted'</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">expected</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span> <span class="o">==</span> <span class="n">data</span><span class="p">[</span><span class="n">prefix</span><span class="o">+</span><span class="s1">'correct'</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="n">variants</span> <span class="o">=</span> <span class="n">class_data</span><span class="p">[[</span><span class="s1">'variant_id'</span><span class="p">,</span><span class="s1">'case_id'</span><span class="p">,</span><span class="s1">'tone'</span><span class="p">,</span><span class="s1">'detail'</span><span class="p">,</span><span class="s1">'expected'</span><span class="p">]]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">variants</span><span class="o">.</span><span class="n">variant_id</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="n">variants</span><span class="o">.</span><span class="n">variant_id</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">variant_id</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="n">model_data</span> <span class="o">=</span> <span class="n">variants</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s1">'variant_id'</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s1">'one_to_one'</span><span class="p">)</span>
+    <span class="n">model_data</span><span class="p">[</span><span class="s1">'model_correct'</span><span class="p">]</span> <span class="o">=</span> <span class="n">model_data</span><span class="o">.</span><span class="n">model_predicted</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">model_data</span><span class="o">.</span><span class="n">expected</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">matched</span> <span class="o">=</span> <span class="n">class_data</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">model_data</span><span class="p">[[</span><span class="s1">'variant_id'</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'model_correct'</span><span class="p">]],</span>
+                               <span class="n">on</span><span class="o">=</span><span class="s1">'variant_id'</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s1">'many_to_one'</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">matched</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">class_data</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">class_data</span><span class="o">.</span><span class="n">reader_id</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="s1">'readers,'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">class_data</span><span class="p">),</span> <span class="s1">'first reviews,'</span><span class="p">,</span>
+          <span class="nb">len</span><span class="p">(</span><span class="n">rereads</span><span class="p">),</span> <span class="s1">'rereads,'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">model_data</span><span class="p">),</span> <span class="s1">'of 16 model variants matched'</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Wait for the class CSV and your group’s model CSV. Skip this section until both are ready.'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Wait for the class CSV and your group’s model CSV. Skip this section until both are ready.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-06">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="What-does-your-group-want-to-know?">What does your group want to know?<a class="anchor-link" href="#What-does-your-group-want-to-know?">¶</a></h3><p>For example, do negative TODOs raise urgency ratings more for students or for your model? Compare variants of the same function at the same level of detail. Or ask your own question about confidence, accuracy or reasoning. Define a denominator and what result would challenge your prediction. Show counts and totals in a table or plot. Check whether one case drives your conclusion.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=w5-07">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: State a question, define the comparison and answer with evidence.</span>
+<span class="c1"># class_data contains all human responses. rereads is the subset reviewed twice.</span>
+<span class="c1"># model_data counts each shared variant once. matched pairs people to the model.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-08">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="2.-Data-and-study-design">2. Data and study design<a class="anchor-link" href="#2.-Data-and-study-design">¶</a></h2><p>Use the packaged data. Consult the <a href="https://swy351.github.io/ece750-course/week05-sources.html">source notes</a> for provenance. Keep the three datasets separate.</p>
+<ul>
+<li><strong>Wehaibi and Jitterbug.</strong> The 1,988 comments come from the Maldonado corpus. Train on Ant, JMeter and ArgoUML, tune on JFreeChart and hold out jEdit. The original training labels are for fitting. Use the revised labels only for the sensitivity check. Never use project names, row numbers or IDs as text features. Some historical search patterns contain offensive language.</li>
+<li><strong>Cassee.</strong> Each of 59 respondents rated four code examples on three dimensions. Each row counts ratings from 1 (very low) to 5 (very high) for one case, tone and measure. Count the people using <code>n</code>. Zero counts retain the full scale.</li>
+<li><strong>ComCat.</strong> Each row groups equal scores for one trial, question and comment source. The column <code>n</code> counts answers, <code>points_each</code> gives each answer’s score and <code>max_per_answer</code> gives its expected maximum. Human means the original comment, ChatGPT means a standard prompt and ComCat means a prompt guided by the predicted comment type.</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=w5-09">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">comments</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week05/comments.csv'</span><span class="p">)</span>
@@ -7887,300 +8008,276 @@ a.anchor-link {
 <span class="n">validation</span> <span class="o">=</span> <span class="n">comments</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments</span><span class="o">.</span><span class="n">split</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'validation'</span><span class="p">),</span> <span class="p">[</span><span class="s1">'id'</span><span class="p">,</span><span class="s1">'commenttext'</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">development_labels</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">comments</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments</span><span class="o">.</span><span class="n">split</span><span class="o">.</span><span class="n">ne</span><span class="p">(</span><span class="s1">'test'</span><span class="p">),</span><span class="s1">'id'</span><span class="p">])</span>
 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">validation</span><span class="p">)</span> <span class="o">==</span> <span class="mi">400</span>
-<span class="c1"># Extension inputs</span>
-<span class="n">folder</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week05'</span>
+
+<span class="n">folder</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/week05'</span>
 <span class="n">jb</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'jitterbug_train.csv'</span><span class="p">)</span>
-<span class="n">ai</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'genai_comments.csv'</span><span class="p">,</span> <span class="n">keep_default_na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">jb</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1188</span> <span class="ow">and</span> <span class="n">jb</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="nb">set</span><span class="p">(</span><span class="n">jb</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">comments</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments</span><span class="o">.</span><span class="n">split</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'train'</span><span class="p">),</span><span class="s1">'id'</span><span class="p">])</span>
-<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">ai</span><span class="p">)</span><span class="o">==</span><span class="mi">81</span> <span class="ow">and</span> <span class="n">ai</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="nb">list</span><span class="p">(</span><span class="n">ai</span><span class="p">)</span><span class="o">==</span><span class="p">[</span><span class="s1">'id'</span><span class="p">,</span><span class="s1">'commenttext'</span><span class="p">]</span>
-<span class="k">assert</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'AI_Role_Guide.pdf'</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
-<span class="n">panel</span> <span class="o">=</span> <span class="n">ai</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">12</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">role_levels</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Source'</span><span class="p">,</span><span class="s1">'Mitigator'</span><span class="p">,</span><span class="s1">'Catalyst'</span><span class="p">,</span><span class="s1">'Neutral'</span><span class="p">]</span>
-<span class="n">role_sheet</span> <span class="o">=</span> <span class="n">panel</span><span class="p">[[</span><span class="s1">'id'</span><span class="p">]]</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">human_role</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">evidence</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">rationale</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+<span class="n">ratings</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'cassee_ratings.csv'</span><span class="p">)</span>
+<span class="n">tasks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'comcat_scores.csv'</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">jb</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="nb">set</span><span class="p">(</span><span class="n">jb</span><span class="o">.</span><span class="n">id</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">comments</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">comments</span><span class="o">.</span><span class="n">split</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'train'</span><span class="p">),</span> <span class="s1">'id'</span><span class="p">])</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">ratings</span><span class="o">.</span><span class="n">duplicated</span><span class="p">([</span><span class="s1">'case_id'</span><span class="p">,</span><span class="s1">'tone'</span><span class="p">,</span><span class="s1">'measure'</span><span class="p">,</span><span class="s1">'rating'</span><span class="p">])</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">tasks</span><span class="o">.</span><span class="n">duplicated</span><span class="p">([</span><span class="s1">'trial'</span><span class="p">,</span><span class="s1">'question'</span><span class="p">,</span><span class="s1">'condition'</span><span class="p">,</span><span class="s1">'points_each'</span><span class="p">])</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">ratings</span><span class="o">.</span><span class="n">n</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">59</span><span class="o">*</span><span class="mi">4</span><span class="o">*</span><span class="mi">3</span> <span class="ow">and</span> <span class="n">tasks</span><span class="o">.</span><span class="n">n</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">849</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Comment split'</span><span class="p">,</span> <span class="n">comments</span><span class="p">[</span><span class="s1">'split'</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Survey counts by measure'</span><span class="p">,</span> <span class="n">ratings</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'measure'</span><span class="p">)</span><span class="o">.</span><span class="n">n</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Graded answers by trial'</span><span class="p">,</span> <span class="n">tasks</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'trial'</span><span class="p">)</span><span class="o">.</span><span class="n">n</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=00ad61e1">
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Comment split {'train': 1188, 'test': 400, 'validation': 400}
+Survey counts by measure {'effort': 236, 'importance': 236, 'urgency': 236}
+Graded answers by trial {1: 469, 2: 380}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-10">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="TODO-%E2%80%94-Data-audit">TODO — Data audit<a class="anchor-link" href="#TODO-%E2%80%94-Data-audit">¶</a></h3><p>Check IDs, duplicates, missing text, project boundaries and class balance. Confirm that jb.original matches the training labels. Which inputs can be used for fitting?</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2bf63f08">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: check the split and join coverage before analyzing text.</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ec0c17ef">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Your response — data assumptions and limitations:</strong></p>
-<p>TODO</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95996ba3">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-Traditional-analysis-%E2%80%94-TODO">3. Traditional analysis — TODO<a class="anchor-link" href="#3.-Traditional-analysis-%E2%80%94-TODO">¶</a></h2><ol>
-<li><strong>Patterns and label sensitivity (15 min).</strong> Compare case-insensitive literal matching of the published phrases with TODO/FIXME. For a simplified Jitterbug first pass, flag any whole word TODO, FIXME, hack or workaround, ignoring case. Keep predictions fixed on training rows. Cross-tabulate original and corrected labels and report precision, recall and F1 under each. Inspect two changed judgments. Explain why scores can change without a change to code.</li>
-<li><strong>Classification and human review (20 min).</strong> Fit TF–IDF and logistic regression on training text only. Plot validation precision–recall and choose a threshold. Compare all rules and the classifier on validation. Among validation rows missed by the four-word rule (no match), select the 20 highest model scores. Break ties by ascending ID. Lock the list before revealing labels. Report positives found per 20 reviews and combined recall for rule hits plus verified positives. This one-pass exercise simplifies Jitterbug’s iterative review process.</li>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="3.-Detect-debt-and-choose-what-to-review">3. Detect debt and choose what to review<a class="anchor-link" href="#3.-Detect-debt-and-choose-what-to-review">¶</a></h2><ol>
+<li><strong>Label audit (15 min).</strong> Check missing values, duplicate comments, unique IDs and project boundaries. Count distinct and nonblank phrases in <code>patterns.txt</code> and reconcile them with the 62 reported by Wehaibi et al. Join the 1,188 training IDs to Jitterbug. Hold the predictions of a case-insensitive whole-word TODO, FIXME, hack or workaround rule fixed. Compare precision, recall and positive-class F1 under the two label versions. Inspect two revisions.</li>
+<li><strong>Classification and review (20 min).</strong> Train TF–IDF and logistic regression on training text only. Plot the validation precision–recall curve, choose a threshold and compare the classifier with literal phrase matching, TODO/FIXME and the four-word rule. Among rule misses, save the 20 highest validation scores, breaking ties by ascending ID. Freeze those IDs before checking their labels. Report additional positives and combined recall. Freeze your 400 jEdit predictions before any test feedback.</li>
 </ol>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=338eacf7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=w5-11">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: join training text to jb by id with validate='one_to_one'.</span>
-<span class="c1"># Keep one fixed prediction vector. Compare it with jb.original and jb.corrected.</span>
-<span class="c1"># Build the validation review queue without passing labels to the selector.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: check the split and match the training IDs to both label versions.</span>
+<span class="c1"># Keep the rule fixed when scoring the original and corrected labels.</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4680df66">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=w5-12">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: plot precision–recall and compare the rules with your classifier.</span>
-<span class="c1"># Save ranked review IDs before joining validation outcomes.</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=272f71fa">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Your response — evidence and interpretation:</strong></p>
-<p>TODO</p>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7a36e9d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><ol>
-<li><strong>Li-style routing (15 min).</strong> Take the 20 validation scores closest to the frozen threshold, breaking ties by ID. Report overlap with the human queue. Ask the model for a binary decision, verbatim evidence and uncertainty using only an opaque ID and comment. Validate coverage and quotes. Fall back to the classifier on failures. Compare matched predictions on the 20 IDs and classifier versus hybrid F1 across all 400 validation rows. Report calls, latency and failures. Freeze the policy before test inference.</li>
-<li><strong>AI role (15 min).</strong> Before inference, independently code ai-001 through ai-012. Use the guide’s precedence order. Source means AI output is blamed for a fault. Mitigator means AI helps address existing debt. Catalyst means the output prompts a deferred check. Neutral means no clear link. Record a literal span and rationale for each. Save your decisions before requesting an independent classification with the same guide. Supply only the opaque ID and text, never your decisions.</li>
-<li><strong>Agreement.</strong> Check one response per ID, allowed roles and exact evidence. Count failures separately. For valid pairs report coverage, a four-by-four confusion table, raw agreement and Cohen’s kappa. Compute expected agreement from the marginal proportions. Mark kappa undefined if expected agreement equals one or there are no pairs. Discuss two disagreements or ambiguous agreements. These are agreement measures, not accuracy.</li>
-<li><strong>Offline option.</strong> Without a live model, submit the prompts, IDs and validation plan marked <strong>not run</strong>. Use a peer’s independent role labels if available and identify the comparison. Otherwise submit your own annotations and leave agreement uncomputed.</li>
-</ol>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bc7aa302">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: define input selection, prompt, response schema and (where required) tools.</span>
-<span class="n">prompt</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="n">model_response</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="c1"># Once your prompt and data boundary are checked, opt in to a real call:</span>
-<span class="c1"># if RUN_LIVE:</span>
-<span class="c1">#     assert isinstance(prompt, str) and prompt.strip()</span>
-<span class="c1">#     model_response = llm_json(prompt, run_live=True, run_name='week05_developer_comments_and_technical_debt')</span>
-<span class="c1"># TODO: validate IDs, types, evidence references and tool budgets before using the response.</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=55d85d5d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: audit the 20 routed IDs and calculate full-validation F1 with fallback.</span>
-<span class="c1"># Keep this analysis separate from the panel below.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: fit on training text, plot the validation curve and freeze the review IDs.</span>
+<span class="c1"># Report how many additional positives the 20 reviews recover.</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d7bd4cb3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="GenAI-role-audit">GenAI role audit<a class="anchor-link" href="#GenAI-role-audit">¶</a></h3><p>Complete the human sheet first. Record any ambiguous cues before you see the second judgment.</p>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Your interpretation.</strong> What did the revised labels change? What did the text classifier miss?</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=230ef6a1">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
-<span class="c1"># TODO: fill role_sheet for each ID, then save a frozen copy under submissions/.</span>
-<span class="c1"># Validate human_role against role_levels and evidence against the original text.</span>
-</pre></div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="4.-How-do-comments-affect-readers?">4. How do comments affect readers?<a class="anchor-link" href="#4.-How-do-comments-affect-readers?">¶</a></h2><p><strong>Priority (15 min).</strong> Before looking at results, predict how tone might affect urgency. For each of V1 to V4, calculate the percentage of ratings of 4 or 5 for each tone. Divide the sum of the relevant counts by all counts for that case, measure and tone. Plot the negative minus neutral gap in percentage points for urgency. Compare it with importance and effort. Explain why 236 case judgments come from 59 people. This descriptive comparison simplifies the paper’s statistical model.</p>
 </div>
 </div>
 </div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=422e2f00">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=w5-15">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: use a separate role prompt on panel only. Do not send role_sheet.</span>
-<span class="c1"># Validate IDs, role and evidence. Join the second judgment by id, keep failures.</span>
-<span class="c1"># Tabulate all four levels even if absent. Compute agreement and kappa on valid pairs.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: group by case, measure and tone. Weight by n, including the low ratings.</span>
+<span class="c1"># Plot the four urgency differences against a zero line.</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=adda7e78">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-16">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Your response — model audit and comparison:</strong></p>
-<p>TODO</p>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Your interpretation.</strong> Which cases support your prediction? Where do the three measures diverge?</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=38440054">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-17">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit the pattern and label audit, validation plot and scores, both review queues, routing log, and 400 frozen jEdit predictions with stable IDs and no test scores. Submit the separate 12-row role sheet with evidence, validity flags, agreement analysis or explicit run status. Explain one project risk from label changes and one from sample selection.</p>
-<p>Save predictions under <code>submissions/</code> and include stable IDs. Include your completed notebook, run records (or explicit not-run status), and a short interpretation. Do not include credentials. Restart the kernel and rerun before submitting.</p>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Comprehension (15 min).</strong> Use the released scores from ComCat’s second human study (HSR2). Check which conditions appear in each trial. Normalize each answer by its maximum, then take the mean weighted by <code>n</code>. Report counts and percentages by condition for all trials together and for trial 2 alone. Flag scores outside the expected scale. Recalculate the trial 2 comparison excluding those answers and discuss one task type. State how repeated answers limit your conclusions.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2ae633d6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=w5-18">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: count responses by trial and source. Check scores against their maxima.</span>
+<span class="c1"># Compute weighted percentages, then repeat the trial 2 comparison with valid scores.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-19">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Your interpretation.</strong> Explain whether the ranking changes. Which comparison would you report?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-20">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Comment design.</strong> For the code below, propose a neutral explanation of the constraint a maintainer should understand. Ask an LLM for one comment with a general prompt and one with a prompt that names the needed explanation. Keep the code fixed. Check each factual claim against a boundary input. Record the prompts, outputs, model and any errors. With no model, provide both prompts and a check plan, mark the run as <em>not run</em> and use your own explanation. This classroom exercise adapts ComCat’s idea without running its trained classifier.</p>
+<div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">pages</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">items</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">items</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+<p>Assume nonnegative item counts and a positive page size. Use C integer division. Try an exact multiple and one item beyond it. Which comment would you keep? What task could show whether it helps another reader?</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=w5-21">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">snippet</span> <span class="o">=</span> <span class="s1">'int pages(int items, int size) {</span><span class="se">\n</span><span class="s1">    return items / size + (items </span><span class="si">% s</span><span class="s1">ize != 0);</span><span class="se">\n</span><span class="s1">}'</span>
+<span class="n">prompts</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'general'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span> <span class="s1">'guided'</span><span class="p">:</span> <span class="s1">''</span><span class="p">}</span>  <span class="c1"># TODO: draft both prompts.</span>
+<span class="k">if</span> <span class="n">RUN_LIVE</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">prompts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">llm_json</span><span class="p">(</span><span class="n">p</span><span class="o">+</span><span class="s1">' Return JSON with one comment field.</span><span class="se">\n</span><span class="s1">'</span><span class="o">+</span><span class="n">snippet</span><span class="p">,</span>
+                          <span class="n">run_live</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">run_name</span><span class="o">=</span><span class="s1">'week05_'</span><span class="o">+</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">p</span> <span class="ow">in</span> <span class="n">prompts</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s1">'Comment generation not run. Save your two prompts and boundary checks.'</span><span class="p">)</span>
+<span class="c1"># TODO: check for one comment string, verify its claims and document failures.</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Comment generation not run. Save your two prompts and boundary checks.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="5.-Submission-and-project-connection">5. Submission and project connection<a class="anchor-link" href="#5.-Submission-and-project-connection">¶</a></h2><p>Submit your completed notebook and HTML, the label and review audit, and a CSV with 400 unique jEdit IDs and columns <code>id,method,score,prediction</code>. Include your urgency plot and trial comparison with denominators, your comment audit and one limitation of each study. Keep survey ratings and task scores outside the prediction file. You may use either Python or R.</p>
+<p>In a separate three-slide deck, propose and answer one research question using the whole class and your group’s LLM results. Keep the classroom files out of the individual prediction submission.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=w5-23">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">SUBMISSIONS</span> <span class="o">=</span> <span class="n">ROOT</span><span class="o">/</span><span class="s1">'submissions'</span>
 <span class="n">SUBMISSIONS</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="c1"># TODO: export your completed predictions/evidence with stable IDs; do not export placeholders.</span>
+<span class="c1"># TODO: export your predictions to submissions/week05.csv with index=False.</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0e317271">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-24">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Completion-checks">Completion checks<a class="anchor-link" href="#Completion-checks">¶</a></h2><ul>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Data checks and assumptions are documented.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Traditional method and required evidence are complete.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>LLM/agent protocol is reproducible and run status is honest.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Comparisons use matched data and respect label boundaries.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Discussion responses refer to evidence.</li>
-<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>No TODOs remain in the work being submitted (optional activities may be marked not applicable).</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Fit text features on training data and preserve the test boundary.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Use counts as weights and label the percentage-point gaps.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Compare like trials and explain any out-of-range scores.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Distinguish evidence from the papers, classroom observations and model outputs.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"/>Restart and run all cells or knit the document again.</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=763a3a73">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-25">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Discussion-questions">Discussion questions<a class="anchor-link" href="#Discussion-questions">¶</a></h2><ol>
-<li>Does a revised label always resolve an ambiguous comment?</li>
-<li>Which queue would you choose to find the most debt? Which would you choose to improve the classifier?</li>
-<li>How might selection and duplicate comments inflate validation precision?</li>
-<li>What distinguishes AI causing a defect from AI prompting a future check?</li>
-<li>Why can’t the 81 released comments estimate how often AI creates debt?</li>
+<li>Why can the same detector earn different F1 scores under revised labels?</li>
+<li>What evidence would connect a debt comment to a costly change?</li>
+<li>Which case gives the strongest counterexample to your prediction about urgency?</li>
+<li>Why might an overall comparison of the three comment sources be misleading?</li>
+<li>Could a reader prefer a comment and still get the answer wrong? Design a test.</li>
 </ol>
-<p><strong>Your response:</strong> TODO</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ef2dbbb1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=w5-26">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Reading-connections">Reading connections<a class="anchor-link" href="#Reading-connections">¶</a></h2><ul>
-<li><a href="https://users.encs.concordia.ca/~eshihab/pubs/Wehaibi_SANER2016.pdf">Wehaibi et al. — patterns and software quality</a></li>
-<li><a href="https://arxiv.org/abs/2002.11049">Yu et al. — Jitterbug</a></li>
-<li><a href="https://xiaoyu-cs.github.io/pdf/largelanguage.pdf">Li et al. — hybrid classification</a></li>
-<li><a href="https://arxiv.org/abs/2601.07786">Mujahid and Imran — GenAI-induced SATD</a></li>
+<li><a href="https://users.encs.concordia.ca/~eshihab/pubs/Wehaibi_SANER2016.pdf">Examining the Impact of Self-Admitted Technical Debt on Software Quality</a> (Wehaibi, Shihab, and Guerrouj • SANER 2016)</li>
+<li><a href="https://arxiv.org/abs/2002.11049">Identifying Self-Admitted Technical Debts with Jitterbug: A Two-Step Approach</a> (Yu et al. • IEEE TSE)</li>
+<li><a href="https://arxiv.org/abs/2501.01068">Negativity in Self-Admitted Technical Debt: How Sentiment Influences Prioritization</a> (Cassee, Ernst, Novielli and Serebrenik • EMSE 2025)</li>
+<li><a href="https://doi.org/10.1145/3742475">ComCat: Expertise-Guided Context Generation to Enhance Code Comprehension</a> (Grandel, Andersen, Huang and Leach • ACM TOSEM 2026)</li>
 </ul>
-<p>Data credits and reuse terms are in licenses/week05-attribution.txt. Use only the student extracts during assessment.</p>
+<p><a href="https://doi.org/10.6084/m9.figshare.26863435.v1">Survey and analysis</a> · <a href="https://osf.io/tf2eu/?view_only=4dcf8efa50a346dc96d28b139b0d3b90">ComCat research package</a> · <a href="https://conf.researchr.org/details/ase-2025/ase-2025-journal-first-track/21/ComCat-Expertise-Guided-Context-Generation-to-Enhance-Code-Comprehension">ComCat study summary</a>. See <code>week05-attribution.txt</code> in the licenses folder for the course transformations.</p>
 </div>
 </div>
 </div>
