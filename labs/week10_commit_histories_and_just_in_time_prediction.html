@@ -7802,7 +7802,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Week-8:-Commit-histories-and-just-in-time-prediction-%E2%80%94-Student-edition">Week 8: Commit histories and just in time prediction — Student edition<a class="anchor-link" href="#Week-8:-Commit-histories-and-just-in-time-prediction-%E2%80%94-Student-edition">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Predict and prioritize risky incoming changes with historical metrics and LLM diff inspection. Learn temporal splitting, inspection budgets, and the limits of mined defect labels.</p>
+<h1 id="Week-10:-Commit-histories-and-just-in-time-prediction-%E2%80%94-Student-edition">Week 10: Commit histories and just in time prediction — Student edition<a class="anchor-link" href="#Week-10:-Commit-histories-and-just-in-time-prediction-%E2%80%94-Student-edition">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Predict and prioritize risky incoming changes with historical metrics and LLM diff inspection. Learn temporal splitting, inspection budgets, and the limits of mined defect labels.</p>
 </div>
 </div>
 </div>
@@ -7863,7 +7863,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Match-each-research-question-to-its-data">2. Match each research question to its data<a class="anchor-link" href="#2.-Match-each-research-question-to-its-data">¶</a></h2><p>Read the <a href="https://swy351.github.io/ece750-course/week08-sources.html">paper sources and field notes</a>. Keep the three tables separate.</p>
+<h2 id="2.-Match-each-research-question-to-its-data">2. Match each research question to its data<a class="anchor-link" href="#2.-Match-each-research-question-to-its-data">¶</a></h2><p>Read the <a href="https://swy351.github.io/ece750-course/week10-sources.html">paper sources and field notes</a>. Keep the three tables separate.</p>
 <ul>
 <li><strong>Kamei et al.</strong> The authors’ Bugzilla CSV contains 4,620 changes. Audit transaction IDs, parse dates and check the units of added and deleted lines.</li>
 <li><strong>PerfJIT.</strong> The earlier replication package contains 4,202 test observations across three systems. Check the project and source row together. A row number is neither a commit ID nor a timestamp.</li>
@@ -7880,11 +7880,11 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">commits</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week08/commits.jsonl'</span><span class="p">,</span><span class="n">lines</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">development_labels</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week08/development_labels.csv'</span><span class="p">)</span>
-<span class="n">llm_ids</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week08/llm_ids.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
-<span class="n">bugzilla</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week08/bugzilla.csv'</span><span class="p">)</span>
-<span class="n">perf_tests</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week08/perf_tests.csv'</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">commits</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week10/commits.jsonl'</span><span class="p">,</span><span class="n">lines</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">development_labels</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week10/development_labels.csv'</span><span class="p">)</span>
+<span class="n">llm_ids</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week10/llm_ids.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">bugzilla</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week10/bugzilla.csv'</span><span class="p">)</span>
+<span class="n">perf_tests</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week10/perf_tests.csv'</span><span class="p">)</span>
 <span class="k">assert</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bugzilla</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">perf_tests</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">commits</span><span class="p">))</span> <span class="o">==</span> <span class="p">(</span><span class="mi">4620</span><span class="p">,</span> <span class="mi">4202</span><span class="p">,</span> <span class="mi">240</span><span class="p">)</span>
 <span class="n">test_ids</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">commits</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">commits</span><span class="o">.</span><span class="n">split</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'test'</span><span class="p">),</span> <span class="s1">'id'</span><span class="p">])</span>
 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">test_ids</span><span class="p">)</span> <span class="o">==</span> <span class="mi">48</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">llm_ids</span><span class="p">))</span> <span class="o">==</span> <span class="mi">9</span> <span class="ow">and</span> <span class="nb">set</span><span class="p">(</span><span class="n">llm_ids</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">test_ids</span>
@@ -8013,7 +8013,7 @@ a.anchor-link {
 <span class="c1"># Once your prompt and data boundary are checked, opt in to a real call:</span>
 <span class="c1"># if RUN_LIVE:</span>
 <span class="c1">#     assert isinstance(prompt, str) and prompt.strip()</span>
-<span class="c1">#     model_response = llm_json(prompt, run_live=True, run_name='week08_commit_histories_and_just_in_time_prediction')</span>
+<span class="c1">#     model_response = llm_json(prompt, run_live=True, run_name='week10_commit_histories_and_just_in_time_prediction')</span>
 <span class="c1"># TODO: validate IDs, types, evidence references and tool budgets before using the response.</span>
 </pre></div>
 </div>

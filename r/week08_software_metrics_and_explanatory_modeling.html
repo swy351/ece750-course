@@ -11,7 +11,7 @@
 
 
 
-<title>Week10 Execution Logs And Event Templates — R student edition</title>
+<title>Week08 Software Metrics And Explanatory Modeling — R student edition</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -436,8 +436,8 @@ display: none;
 
 
 
-<h1 class="title toc-ignore">Week10 Execution Logs And Event Templates —
-R student edition</h1>
+<h1 class="title toc-ignore">Week08 Software Metrics And Explanatory
+Modeling — R student edition</h1>
 
 </div>
 
@@ -445,14 +445,15 @@ R student edition</h1>
 <ul>
 <li><a href="#r-implementation-notes" id="toc-r-implementation-notes">R
 implementation notes</a></li>
-<li><a href="#week-10-execution-logs-and-event-templates-student-edition" id="toc-week-10-execution-logs-and-event-templates-student-edition">Week
-10: Execution logs and event templates — Student edition</a>
+<li><a href="#week-7-software-metrics-and-explanatory-modeling-student-edition" id="toc-week-7-software-metrics-and-explanatory-modeling-student-edition">Week
+7: Software metrics and explanatory modeling — Student edition</a>
 <ul>
 <li><a href="#goal" id="toc-goal">Goal</a></li>
 <li><a href="#how-to-work-through-this-notebook" id="toc-how-to-work-through-this-notebook">How to work through this
 notebook</a></li>
 <li><a href="#setup" id="toc-setup">1. Setup</a></li>
-<li><a href="#connect-the-three-studies" id="toc-connect-the-three-studies">2. Connect the three studies</a>
+<li><a href="#trace-each-input-to-its-paper" id="toc-trace-each-input-to-its-paper">2. Trace each input to its
+paper</a>
 <ul>
 <li><a href="#todo-data-audit" id="toc-todo-data-audit">TODO — Data
 audit</a></li>
@@ -478,17 +479,23 @@ run is not a completed analysis. Data, splits, discussion questions and
 grading requirements match the Python edition.</p>
 <div id="r-implementation-notes" class="section level2">
 <h2>R implementation notes</h2>
-<p>Use ordered <code>gsub()</code> rules and a literal replacement token
-<code>&lt;*&gt;</code>. Audit escaping and over-masking. Count predicted
-groups with <code>table()</code> or <code>aggregate()</code>; retain the
-original id and system. No gold templates are available for scoring.</p>
+<p>Base R provides <code>glm(..., family = binomial())</code>,
+<code>coef()</code>, <code>vcov()</code>,
+<code>predict(..., type = &quot;response&quot;)</code>, <code>log1p()</code>,
+<code>hist()</code> and <code>boxplot()</code>. State whether
+coefficient intervals are Wald or profile-likelihood intervals. For odds
+ratios exponentiate the coefficient and interval endpoints, not standard
+errors. Check separation, convergence, exclusions and rank
+deficiency.</p>
 </div>
-<div id="week-10-execution-logs-and-event-templates-student-edition" class="section level1">
-<h1>Week 10: Execution logs and event templates — Student edition</h1>
+<div id="week-7-software-metrics-and-explanatory-modeling-student-edition" class="section level1">
+<h1>Week 8: Software metrics and explanatory modeling — Student
+edition</h1>
 <div id="goal" class="section level2">
 <h2>Goal</h2>
-<p>Turn messages into event templates using a conventional parser and an
-LLM, then examine grouping errors and downstream event counts.</p>
+<p>Explain associations between software characteristics and defect
+labels, then audit an LLM-selected analysis plan. The agent selects a
+constrained plan; trusted R code computes every statistic.</p>
 </div>
 <div id="how-to-work-through-this-notebook" class="section level2">
 <h2>How to work through this notebook</h2>
@@ -526,25 +533,33 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
   knitr::opts_chunk$set(fig.width = 8, fig.height = 4, collapse = TRUE)
 }</code></pre>
 </div>
-<div id="connect-the-three-studies" class="section level2">
-<h2>2. Connect the three studies</h2>
-<p>Read the <a href="https://swy351.github.io/ece750-course/week10-sources.html">dataset
-notes</a>. Use only the course inputs until grading. Upstream archives
-contain reference labels.</p>
+<div id="trace-each-input-to-its-paper" class="section level2">
+<h2>2. Trace each input to its paper</h2>
+<p>Consult the <a href="https://swy351.github.io/ece750-course/week08-sources.html">source
+notes and column map</a>. The four tables have different units. Never
+join them.</p>
 <ul>
-<li><strong>Jiang et al.</strong> Compare Table X with the BGL sample.
-The exact historical subset is unverified.</li>
-<li><strong>Logram.</strong> The complete BGL and HDFS 2k message sets
-match the authors’ files. Parse each system separately and preserve the
-course IDs.</li>
-<li><strong>LogParser-LLM.</strong> Use the 20 fixed IDs for matched
-inference. Keep the 200 Apache messages from LogPub separate for
-transfer. Freeze all choices before opening the Apache messages.</li>
+<li><strong>Shang et al.</strong> Eight pairs of published means from
+Table 4. Each row represents a release.</li>
+<li><strong>Pádua and Shang.</strong> All 10,195 files from the authors’
+merged CSV, with eight selected fields. Use Hadoop 2.6 for the primary
+model. Keep Hibernate and Umbraco separate for optional
+replication.</li>
+<li><strong>McIntosh et al.</strong> Load the 892 Qt training components
+from data/week12/train.csv. Keep the held-out outcomes private.</li>
+<li><strong>Hong et al.</strong> A single column from the
+InfiAgent-DABench development table for question 0. Use this as a check
+before asking an agent to plan the regression.</li>
 </ul>
-<pre class="r"><code>messages &lt;- rbind(read_csv(&quot;data/week10/HDFS_messages.csv&quot;), read_csv(&quot;data/week10/BGL_messages.csv&quot;))
-llm_ids &lt;- jsonlite::fromJSON(file.path(ROOT, &quot;data/week10/llm_ids.json&quot;))
-stopifnot(!anyDuplicated(messages$id), nrow(messages)==4000, all(table(messages$system)==2000),
-          length(llm_ids)==20, !anyDuplicated(llm_ids), all(llm_ids %in% messages$id))</code></pre>
+<p>The older Ant class dataset remains optional practice. It has no
+logging or catch measurements.</p>
+<pre class="r"><code>qt_train &lt;- read_csv(&quot;data/week12/train.csv&quot;)
+stopifnot(nrow(qt_train)==892, all(c(&quot;review_rate&quot;,&quot;post_bugs&quot;,&quot;size&quot;,&quot;prior_bugs&quot;) %in% names(qt_train)))
+logging_means &lt;- read_csv(&quot;data/week08/logging_means.csv&quot;)
+metrics &lt;- read_csv(&quot;data/week08/eh_files.csv&quot;)
+fares &lt;- read_csv(&quot;data/week08/da_fares.csv&quot;)
+stopifnot(nrow(logging_means) == 8, nrow(metrics) == 10195, nrow(fares) == 715,
+          length(unique(metrics$project)) == 3, identical(names(fares), &quot;Fare&quot;))</code></pre>
 <div id="todo-data-audit" class="section level3">
 <h3>TODO — Data audit</h3>
 <p>Check row counts, key uniqueness, missing values, units and any split
@@ -559,23 +574,32 @@ limitations:</strong></p>
 <div id="traditional-analysis-todo" class="section level2">
 <h2>3. Traditional analysis — TODO</h2>
 <ol style="list-style-type: decimal">
-<li><strong>Event abstraction (10 min).</strong> Inspect BGL-0012,
-BGL-0104 and BGL-0209 with adjacent messages. Mark constant phrases and
-candidate parameters. Compare with Jiang’s Table X. Write ordered regex
-rules that replace variable spans with <code>&lt;*&gt;</code>. Explain
-one number you would preserve.</li>
-<li><strong>N-gram parser (20 min).</strong> Split Content on
-whitespace. Build adjacent bigram and trigram counts separately per
-system without crossing message boundaries. Flag a token when all
-windows containing it occur at most twice. Keep tokens without windows.
-Collapse adjacent wildcards. Compare cutoffs 1 and 2. This classroom
-rule simplifies Logram. Document how repeated identifiers or rare
-constants affect it.</li>
-<li><strong>Compare (10 min).</strong> Run both parsers on all 4,000
-messages. Group by system and predicted template. Plot the frequency
-distribution, report singleton groups and inspect one suspected merge
-and split. Keep the original text and ID for each prediction. Freeze the
-rule and cutoff before transfer.</li>
+<li><strong>Logging (5 min).</strong> Subtract the mean without logging
+from the mean with logging for each release. Plot the eight differences
+around zero and check the direction against Table 4. Identify the
+closest comparison and discuss rounding. What additional file-level
+observations would you need for the original one-sided tests?</li>
+<li><strong>Exception handling (20 min).</strong> Check that project and
+file path uniquely identify rows. Cross-tabulate negative generic catch
+counts against zero catches. Restrict the main analysis to Hadoop files
+with catches and valid nonnegative counts. Report exclusions, event
+counts, missing values, skew and correlations. Explain which files your
+result describes.</li>
+<li>Define the outcome as post_issues &gt; 0. Fit a binomial logit with
+log1p(loc) and log1p(prior_issues), then add an indicator for
+generic_catches &gt; 0 on the same rows. Check convergence and sparse
+cells. Plot the adjusted odds ratio and 95% interval. Compare fitted
+probabilities with and without a generic catch at median controls.
+Discuss confounding by total catches.</li>
+<li><strong>Qt and Assignment 3 Q1 (10 min).</strong> Plot training
+review_rate by whether post_bugs exceeds zero. Report group sizes and
+the difference in means (buggy minus clean) with a 95% bootstrap
+interval resampling components within groups. Recheck within size bands
+and discuss prior defects. Explain why this comparison cannot establish
+causality.</li>
+<li><strong>Benchmark (5 min).</strong> Compute the mean Fare over
+nonmissing rows and round once to two decimals. Record the denominator
+and format the answer as <code>@mean_fare[value]</code>.</li>
 </ol>
 <pre class="r"><code># TODO: implement your traditional method. Add focused cells as needed.</code></pre>
 <pre class="r"><code># TODO: create the requested table/plot or workshop evidence record.</code></pre>
@@ -584,59 +608,54 @@ rule and cutoff before transfer.</li>
 </div>
 <div id="llm-agent-analysis-todo" class="section level2">
 <h2>4. LLM / agent analysis — TODO</h2>
-<p><strong>Matched inference.</strong> Use the 20 supplied IDs in order.
-Give the model only Content plus an opaque key. Request JSON containing
-the key and template. Require one result per key. Check that literal
-spans occur in order and the wildcard pattern covers the full input.
-Record invalid outputs, calls, input tokens or characters and latency.
-Compare with both traditional methods on identical IDs.</p>
-<p><strong>Transfer and reuse.</strong> Freeze the prompt and start an
-empty cache for Apache. Read the 200 rows in LineId order. Compare
-exact-message reuse with reuse of a previously validated template that
-matches the whole message. Escape literals and treat only
-<code>&lt;*&gt;</code> as a wildcard. Accept a template hit only if
-unique. Otherwise request a parse, with a maximum of 10 calls per
-policy. Record unresolved rows after the cap, cache hits and potential
-false merges. Never mix systems. This small experiment simplifies
-LogParser-LLM.</p>
-<p>Without a model, count distinct Apache messages, replay the cache
-with your frozen regex parser and mark it as a simulation. Submit
-prompts and label live inference <strong>not run</strong>. Never treat
-agreement as accuracy.</p>
+<p><strong>20 minutes.</strong> Keep the Hadoop reference results hidden
+from the agent.</p>
+<ul>
+<li><strong>McIntosh.</strong> Give the model only your Qt group
+summaries and interval. Ask for one association, one confounder and one
+unsupported claim. Check each number and the direction against your
+table. Explain what static source analysis alone misses.</li>
+</ul>
+<ol style="list-style-type: decimal">
+<li>For DABench question 0, supply the Fare schema and ask for the
+operation, missing-value rule and output format. Apply a validated plan
+locally, compare the formatted result with your independent calculation
+and log any mismatch.</li>
+<li>Give the agent the same Hadoop cohort definition, outcome and
+descriptive summaries. Request JSON with predictors, transforms,
+rationale and checks. Allow only loc, prior_issues, catches and
+generic_catches with identity, log1p or positive indicators. Reject
+identifiers, post-release predictors, invalid transforms and generated
+code.</li>
+<li>Implement the accepted plan in trusted Python or R. Compare sample
+size, uncertainty and one substantive choice with your reference. If
+generic catches are omitted, explain why no corresponding effect can be
+reported. Record prompts, model, failures and revisions. Without a
+model, submit the plan request and validation protocol marked
+<strong>not run</strong>.</li>
+</ol>
 <pre class="r"><code># TODO: define allowed inputs, prompt, response schema and any bounded read-only tools.
 prompt &lt;- NULL
 model_response &lt;- NULL
 # Opt in only after completing and checking the prompt and data boundary.
 if (RUN_LIVE) {
   stopifnot(is.character(prompt), length(prompt) == 1L, nzchar(prompt))
-  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week10_execution_logs_and_event_templates&quot;)
+  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week08_software_metrics_and_explanatory_modeling&quot;)
 }
 # TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
 # Never evaluate model-produced code or formula strings with eval(parse(...)).</code></pre>
-<pre class="r"><code># Freeze rules and prompt first.
-apache &lt;- read_csv(&quot;data/week10/Apache_messages.csv&quot;)
-stopifnot(identical(names(apache), c(&quot;id&quot;,&quot;LineId&quot;,&quot;system&quot;,&quot;Content&quot;)), identical(apache$LineId, 1:200))
-# TODO: compare matched inputs and document failures, uncertainty, cost and latency.</code></pre>
+<pre class="r"><code># TODO: compare matched inputs and document failures, uncertainty, cost and latency.</code></pre>
 <p><strong>Your response — model audit and comparison:</strong></p>
 <p>TODO</p>
 </div>
 <div id="submission-and-assignmentproject-connection" class="section level2">
 <h2>5. Submission and assignment/project connection</h2>
-<p>Submit both traditional prediction tables for BGL and HDFS, a matched
-20-ID comparison with run status, a frequency plot, a merge/split audit
-and a separate Apache cost table. Include id, system, method and
-template in predictions. Instructor scoring uses withheld references for
-exact recovery and grouping. Do not claim those scores yourself. For the
-project, explain how a parsing error could change the event counts used
-by a downstream alert.</p>
-<p>Save predictions under <code>submissions/</code> and include stable
-IDs. Include your completed notebook, run records (or explicit not-run
-status), and a short interpretation. Do not include credentials. Restart
-the R session and rerun before submitting.</p>
-<pre class="r"><code>SUBMISSIONS &lt;- file.path(ROOT, &quot;submissions&quot;)
-dir.create(SUBMISSIONS, showWarnings = FALSE)
-# TODO: export completed predictions with stable IDs using write.csv(..., row.names = FALSE).
-# Never export placeholder predictions.</code></pre>
+<p>Submit the Qt group comparison, bootstrap interval, claim check,
+release plot, cohort audit, nested models, effect plot, benchmark check
+and agent trace. Explain one disagreement or a failure your validator
+would catch. For Assignment 3 Q2–Q3, distinguish explanatory controls
+from features available at prediction time and propose a future-release
+evaluation. No test predictions are required for this lab.</p>
 </div>
 <div id="completion-checks" class="section level2">
 <h2>Completion checks</h2>
@@ -659,25 +678,29 @@ applicable).</label></li>
 <div id="discussion-questions" class="section level2">
 <h2>Discussion questions</h2>
 <ol style="list-style-type: decimal">
-<li>Which evidence from source code or documentation could resolve an
-ambiguous wildcard?</li>
-<li>Why can a rare constant look like a parameter to an n-gram
-parser?</li>
-<li>How could two parsers agree on groups but disagree on exact
-templates?</li>
-<li>When can a cache reduce model calls and hide an unusual event?</li>
-<li>Why would the first 200 Apache rows be a weak basis for a full
-LogPub claim?</li>
+<li>Can the eight release means establish a file-level relationship
+after controlling for size?</li>
+<li>What changes if files without catch blocks are treated as files with
+zero generic catches?</li>
+<li>Why might an odds ratio and a change in probability tell different
+stories?</li>
+<li>What review history and post-release evidence would you need beyond
+a static code snapshot?</li>
+<li>What does passing the fare calculation tell us about the agent’s
+model choice?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
 </div>
 <div id="reading-connections" class="section level2">
 <h2>Reading connections</h2>
 <ul>
-<li><a href="https://sail.cs.queensu.ca/data/pdfs/JSME_AnAutomatedApproachForAbstractingExecutionLogsToExecutionEvents.pdf#page=12">Jiang
-et al., Tables IX and X</a></li>
-<li><a href="https://arxiv.org/abs/2001.03038">Logram</a></li>
-<li><a href="https://arxiv.org/abs/2408.13727">LogParser-LLM</a></li>
+<li><a href="https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Studying-the-Relationship-between-Logging-Characteristics-and-the-Code-Quality-of-Platform-Software.pdf">Logging
+and quality</a></li>
+<li><a href="https://guipadua.github.io/resources/eh-model-defects2018_cr.pdf">Exception
+handling and defects</a></li>
+<li><a href="https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf">Code
+review and quality</a></li>
+<li><a href="https://arxiv.org/abs/2402.18679">Data Interpreter</a></li>
 </ul>
 </div>
 <div id="reproducibility-record" class="section level2">

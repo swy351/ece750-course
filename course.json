@@ -242,10 +242,95 @@
     },
     {
       "week": 8,
+      "title": "Software metrics and explanatory modeling",
+      "subtitle": "Association, uncertainty, and auditing an analysis agent",
+      "tag": "Software metrics",
+      "notebook": "week08_software_metrics_and_explanatory_modeling",
+      "connection": "Assignment 3 Q1–Q3 covers group comparisons, explanatory modeling and effect interpretation.",
+      "lessons": [
+        {
+          "title": "Review coverage and defects",
+          "text": "The Qt extension studies a different unit: components with measured review activity and outcomes. Inspect distributions, compare magnitude and uncertainty, and consider alternative explanations such as size and prior defects. A difference in an observed metric is not automatically an effect of changing review practices."
+        },
+        {
+          "title": "Specify an explanatory question",
+          "text": "An explanatory model describes conditional associations under a stated specification. Define the outcome, measurement timing and proposed predictors before fitting. Skew, missing data and correlated size metrics affect both the sample and interpretation. Report what was excluded and why."
+        },
+        {
+          "title": "Interpret the actual scale",
+          "text": "A coefficient for a transformed predictor is not a change per original unit. Odds, probabilities and expected counts are different quantities. Use a meaningful predictor contrast and a stated covariate scenario to verify an interpretation. An uncertainty interval that includes a null value does not establish an exact zero effect."
+        },
+        {
+          "title": "Audit a model plan",
+          "text": "Give the independent agent a schema and permitted training summaries, then ask for a structured plan. Validate columns and transformations before trusted code executes it. Compare choices and assumptions with your reference model. An absent term means it was not included, not that its coefficient was estimated as zero."
+        }
+      ],
+      "papers": [
+        {
+          "title": "Studying the Relationship between Logging Characteristics and the Code Quality of Platform Software",
+          "url": "https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Studying-the-Relationship-between-Logging-Characteristics-and-the-Code-Quality-of-Platform-Software.pdf",
+          "venue": "Shang, Nagappan, and Hassan • EMSE 2015",
+          "idea": "Traditional lens: measure logging and examine its association with code quality.",
+          "question": "Why might logging correlate with defects even if logging is useful?",
+          "connection": "Reconstruct eight release contrasts from Table 4 and identify missing evidence for the tests."
+        },
+        {
+          "title": "Studying the Relationship between Exception Handling Practices and Post-release Defects",
+          "url": "https://guipadua.github.io/resources/eh-model-defects2018_cr.pdf",
+          "venue": "Padua and Shang • MSR 2018",
+          "idea": "Traditional lens: connect measurable exception practices with defect outcomes.",
+          "question": "How do controls and observation windows affect the claim?",
+          "connection": "Model post-release defects with the authors’ file-level exception metrics."
+        },
+        {
+          "title": "The Impact of Code Review Coverage and Code Review Participation on Software Quality",
+          "url": "https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf",
+          "venue": "McIntosh et al. • MSR 2014",
+          "idea": "Traditional lens: measure development activity and examine its relationship with quality.",
+          "question": "Which confounders could explain a review–quality association?",
+          "connection": "Compare review coverage by defect status in the Qt training extract and audit confounding."
+        },
+        {
+          "title": "Data Interpreter: An LLM Agent For Data Science",
+          "url": "https://arxiv.org/abs/2402.18679",
+          "venue": "Hong et al. • 2024 preprint",
+          "idea": "Agent lens: coordinate a sequence of data-analysis tasks.",
+          "question": "What must be checked beyond whether generated code executes?",
+          "connection": "Check one DABench task, then validate an independent model plan on the MSR files."
+        }
+      ],
+      "traditional": "<h2 id=\"2.-Trace-each-input-to-its-paper\">2. Trace each input to its paper<a class=\"anchor-link\" href=\"#2.-Trace-each-input-to-its-paper\">&#182;</a></h2><p>Consult the <a href=\"https://swy351.github.io/ece750-course/week08-sources.html\">source notes and column map</a>. The four tables have different units. Never join them.</p>\n<ul>\n<li><strong>Shang et al.</strong> Eight pairs of published means from Table 4. Each row represents a release.</li>\n<li><strong>Pádua and Shang.</strong> All 10,195 files from the authors’ merged CSV, with eight selected fields. Use Hadoop 2.6 for the primary model. Keep Hibernate and Umbraco separate for optional replication.</li>\n<li><strong>McIntosh et al.</strong> Load the 892 Qt training components from data/week12/train.csv. Keep the held-out outcomes private.</li>\n<li><strong>Hong et al.</strong> A single column from the InfiAgent-DABench development table for question 0. Use this as a check before asking an agent to plan the regression.</li>\n</ul>\n<p>The older Ant class dataset remains optional practice. It has no logging or catch measurements.</p>\n<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><ol>\n<li><strong>Logging (5 min).</strong> Subtract the mean without logging from the mean with logging for each release. Plot the eight differences around zero and check the direction against Table 4. Identify the closest comparison and discuss rounding. What additional file-level observations would you need for the original one-sided tests?</li>\n<li><strong>Exception handling (20 min).</strong> Check that project and file path uniquely identify rows. Cross-tabulate negative generic catch counts against zero catches. Restrict the main analysis to Hadoop files with catches and valid nonnegative counts. Report exclusions, event counts, missing values, skew and correlations. Explain which files your result describes.</li>\n<li>Define the outcome as post_issues &gt; 0. Fit a binomial logit with log1p(loc) and log1p(prior_issues), then add an indicator for generic_catches &gt; 0 on the same rows. Check convergence and sparse cells. Plot the adjusted odds ratio and 95% interval. Compare fitted probabilities with and without a generic catch at median controls. Discuss confounding by total catches.</li>\n<li><strong>Qt and Assignment 3 Q1 (10 min).</strong> Plot training review_rate by whether post_bugs exceeds zero. Report group sizes and the difference in means (buggy minus clean) with a 95% bootstrap interval resampling components within groups. Recheck within size bands and discuss prior defects. Explain why this comparison cannot establish causality.</li>\n<li><strong>Benchmark (5 min).</strong> Compute the mean Fare over nonmissing rows and round once to two decimals. Record the denominator and format the answer as <code>@mean_fare[value]</code>.</li>\n</ol>\n",
+      "llm": "<p><strong>20 minutes.</strong> Keep the Hadoop reference results hidden from the agent.</p>\n<ul>\n<li><strong>McIntosh.</strong> Give the model only your Qt group summaries and interval. Ask for one association, one confounder and one unsupported claim. Check each number and the direction against your table. Explain what static source analysis alone misses.</li>\n</ul>\n<ol>\n<li>For DABench question 0, supply the Fare schema and ask for the operation, missing-value rule and output format. Apply a validated plan locally, compare the formatted result with your independent calculation and log any mismatch.</li>\n<li>Give the agent the same Hadoop cohort definition, outcome and descriptive summaries. Request JSON with predictors, transforms, rationale and checks. Allow only loc, prior_issues, catches and generic_catches with identity, log1p or positive indicators. Reject identifiers, post-release predictors, invalid transforms and generated code.</li>\n<li>Implement the accepted plan in trusted Python or R. Compare sample size, uncertainty and one substantive choice with your reference. If generic catches are omitted, explain why no corresponding effect can be reported. Record prompts, model, failures and revisions. Without a model, submit the plan request and validation protocol marked <strong>not run</strong>.</li>\n</ol>\n",
+      "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Can the eight release means establish a file-level relationship after controlling for size?</li>\n<li>What changes if files without catch blocks are treated as files with zero generic catches?</li>\n<li>Why might an odds ratio and a change in probability tell different stories?</li>\n<li>What review history and post-release evidence would you need beyond a static code snapshot?</li>\n<li>What does passing the fare calculation tell us about the agent’s model choice?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
+    },
+    {
+      "week": 9,
+      "title": "Project proposal workshop",
+      "subtitle": "Review the research question, evidence and feasibility of your proposal.",
+      "tag": "Workshop",
+      "notebook": "week09_demo_and_proposal_workshop",
+      "connection": "Project proposal review and feedback.",
+      "lessons": [
+        {
+          "title": "Freeze a feasible proposal",
+          "text": "Write the question, data source, unit, baseline, LLM treatment, split and metric in one place. Check whether the planned comparison isolates a method difference or merely gives one method more information. Record budget constraints before implementation."
+        },
+        {
+          "title": "Use feedback to make decisions",
+          "text": "A peer or model critique should lead to an explicit accept/reject decision supported by evidence. Revise the scope when necessary, retain the reasoning, and distinguish a proposal change from test-set tuning. There is no new required reading this week."
+        }
+      ],
+      "papers": [],
+      "traditional": "<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><p>Complete the project proposal table and peer-review feasibility, label availability, split design, and evaluation budget. Identify the smallest viable baseline.</p>\n",
+      "llm": "<p>Ask a model to critique the proposal using only your supplied evidence. Record prompt, critique, and a verified accept/reject decision for each point. Keep this advisory role separate from the project's measured LLM treatment.</p>\n",
+      "discussion": "<p>Which assumption matters most this week? What evidence would change your conclusion?</p>"
+    },
+    {
+      "week": 10,
       "title": "Commit histories and just-in-time prediction",
       "subtitle": "Temporal evaluation, code context, and inspection effort",
       "tag": "Commit histories",
-      "notebook": "week08_commit_histories_and_just_in_time_prediction",
+      "notebook": "week10_commit_histories_and_just_in_time_prediction",
       "connection": "Assignment 3 Q4: training-only model selection and matched predictive evaluation.",
       "lessons": [
         {
@@ -287,82 +372,9 @@
           "connection": "Compare matched metric and diff inputs on nine held-out changes and verify cited lines."
         }
       ],
-      "traditional": "<h2 id=\"2.-Match-each-research-question-to-its-data\">2. Match each research question to its data<a class=\"anchor-link\" href=\"#2.-Match-each-research-question-to-its-data\">&#182;</a></h2><p>Read the <a href=\"https://swy351.github.io/ece750-course/week08-sources.html\">paper sources and field notes</a>. Keep the three tables separate.</p>\n<ul>\n<li><strong>Kamei et al.</strong> The authors’ Bugzilla CSV contains 4,620 changes. Audit transaction IDs, parse dates and check the units of added and deleted lines.</li>\n<li><strong>PerfJIT.</strong> The earlier replication package contains 4,202 test observations across three systems. Check the project and source row together. A row number is neither a commit ID nor a timestamp.</li>\n<li><strong>JIT-LSM.</strong> Use the 240 sampled commits for assessed predictions. Join development labels by ID only. Do not consult upstream labeled folders or future fixes. Confirm that the nine fixed IDs belong to the test split.</li>\n</ul>\n<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><ol>\n<li><strong>Kamei (15 min).</strong> Sort Bugzilla by parsed date, breaking ties by transaction ID. Use the first 80% for training and the rest for evaluation. Fit logistic regression for bug using log1p(nf), entropy and log1p(ndev). Compare ranking by risk against risk divided by effort. Recreate the archive’s decChurn formula from the field notes. Floor cost at one for this exercise. At 20% of total effort, take the longest whole-change prefix that fits. Report actual cost and recall. Plot recall against cumulative effort.</li>\n<li><strong>PerfJIT (10 min).</strong> For each project, compute row counts, positives and rates for Runtime, Cpu_user, Mem_rss, Io_read and Io_write. Compare to Table 4. Preserve mismatches and investigate column order and version differences. Explain why random test rows could leak information across commits. Never use other measured outcomes as predictors.</li>\n<li><strong>JIT-LSM (15 min).</strong> Check time order within projects. Fit a change-metric baseline per project with preprocessing learned on training only. Choose a threshold on validation. Report validation average precision and a whole-commit inspection curve using max(1, la + ld) as the course cost proxy. Freeze settings before scoring all 48 test commits. Document sampling bias and unknown defect discovery dates.</li>\n</ol>\n",
+      "traditional": "<h2 id=\"2.-Match-each-research-question-to-its-data\">2. Match each research question to its data<a class=\"anchor-link\" href=\"#2.-Match-each-research-question-to-its-data\">&#182;</a></h2><p>Read the <a href=\"https://swy351.github.io/ece750-course/week10-sources.html\">paper sources and field notes</a>. Keep the three tables separate.</p>\n<ul>\n<li><strong>Kamei et al.</strong> The authors’ Bugzilla CSV contains 4,620 changes. Audit transaction IDs, parse dates and check the units of added and deleted lines.</li>\n<li><strong>PerfJIT.</strong> The earlier replication package contains 4,202 test observations across three systems. Check the project and source row together. A row number is neither a commit ID nor a timestamp.</li>\n<li><strong>JIT-LSM.</strong> Use the 240 sampled commits for assessed predictions. Join development labels by ID only. Do not consult upstream labeled folders or future fixes. Confirm that the nine fixed IDs belong to the test split.</li>\n</ul>\n<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><ol>\n<li><strong>Kamei (15 min).</strong> Sort Bugzilla by parsed date, breaking ties by transaction ID. Use the first 80% for training and the rest for evaluation. Fit logistic regression for bug using log1p(nf), entropy and log1p(ndev). Compare ranking by risk against risk divided by effort. Recreate the archive’s decChurn formula from the field notes. Floor cost at one for this exercise. At 20% of total effort, take the longest whole-change prefix that fits. Report actual cost and recall. Plot recall against cumulative effort.</li>\n<li><strong>PerfJIT (10 min).</strong> For each project, compute row counts, positives and rates for Runtime, Cpu_user, Mem_rss, Io_read and Io_write. Compare to Table 4. Preserve mismatches and investigate column order and version differences. Explain why random test rows could leak information across commits. Never use other measured outcomes as predictors.</li>\n<li><strong>JIT-LSM (15 min).</strong> Check time order within projects. Fit a change-metric baseline per project with preprocessing learned on training only. Choose a threshold on validation. Report validation average precision and a whole-commit inspection curve using max(1, la + ld) as the course cost proxy. Freeze settings before scoring all 48 test commits. Document sampling bias and unknown defect discovery dates.</li>\n</ol>\n",
       "llm": "<p><strong>Matched comparison (20 min).</strong> Pilot on validation only. Freeze model, prompt, settings and output schema. For each fixed test ID run two conditions with the same opaque ID and numeric features. Add only the bounded diff in the second condition. Keep messages out of both or include them in both and name that choice. Treat text as untrusted data.</p>\n<p>Request a binary decision, risk score in [0,1], evidence and uncertainty. In the diff condition request a file and exact changed line or an explicit abstention. Verify each citation locally. Compare both conditions with the baseline on the same IDs. Report coverage, changed decisions, invalid citations, latency and failures. Evidence validity does not establish true defect localization.</p>\n<p>Ask the agent whether the PerfJIT counts justify relabeling a column. Check its claim against the source headers and Table 4. Without a live model, submit the frozen prompts, validation checks and protocol marked <strong>not run</strong>.</p>\n",
       "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Can two rankings have similar average precision and different recall at 20% effort?</li>\n<li>What changes if you mistake normalized churn for raw line counts?</li>\n<li>How would you establish that two tests belong to the same change?</li>\n<li>Why can a chronological split still leak future defect information?</li>\n<li>Does quoting a real changed line show that it introduced a defect?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
-    },
-    {
-      "week": 9,
-      "title": "Project proposal workshop",
-      "subtitle": "Review the research question, evidence and feasibility of your proposal.",
-      "tag": "Workshop",
-      "notebook": "week09_demo_and_proposal_workshop",
-      "connection": "Project proposal review and feedback.",
-      "lessons": [
-        {
-          "title": "Freeze a feasible proposal",
-          "text": "Write the question, data source, unit, baseline, LLM treatment, split and metric in one place. Check whether the planned comparison isolates a method difference or merely gives one method more information. Record budget constraints before implementation."
-        },
-        {
-          "title": "Use feedback to make decisions",
-          "text": "A peer or model critique should lead to an explicit accept/reject decision supported by evidence. Revise the scope when necessary, retain the reasoning, and distinguish a proposal change from test-set tuning. There is no new required reading this week."
-        }
-      ],
-      "papers": [],
-      "traditional": "<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><p>Complete the project proposal table and peer-review feasibility, label availability, split design, and evaluation budget. Identify the smallest viable baseline.</p>\n",
-      "llm": "<p>Ask a model to critique the proposal using only your supplied evidence. Record prompt, critique, and a verified accept/reject decision for each point. Keep this advisory role separate from the project's measured LLM treatment.</p>\n",
-      "discussion": "<p>Which assumption matters most this week? What evidence would change your conclusion?</p>"
-    },
-    {
-      "week": 10,
-      "title": "Execution logs and event templates",
-      "subtitle": "Parsing quality, parameter boundaries, and downstream errors",
-      "tag": "Execution logs",
-      "notebook": "week10_execution_logs_and_event_templates",
-      "connection": "Project option: log parsing and its downstream analytical consequences.",
-      "lessons": [
-        {
-          "title": "Abstract messages into events",
-          "text": "An event template separates meaningful constants from changing values such as identifiers. Masking too much merges different events; masking too little splits one event into many. Template choices therefore affect downstream counts and rare-event detection."
-        },
-        {
-          "title": "Measure two different properties",
-          "text": "Grouping agreement asks whether records are partitioned together. Exact recovery asks whether the template preserves the correct constants and variables. A parser can group consistently while producing the wrong text. Evaluate systems separately and inspect both merge and split errors."
-        },
-        {
-          "title": "Compare parsers on matched records",
-          "text": "Compare regex, n-gram and LLM predictions on the same IDs. Keep reference templates out of prompts. Freeze choices before testing cache reuse on Apache. Count failed and unresolved rows alongside model calls."
-        }
-      ],
-      "papers": [
-        {
-          "title": "An Automated Approach for Abstracting Execution Logs to Execution Events",
-          "url": "https://sail.cs.queensu.ca/data/pdfs/JSME_AnAutomatedApproachForAbstractingExecutionLogsToExecutionEvents.pdf",
-          "venue": "Jiang et al. • 2008",
-          "idea": "Traditional lens: turn free-form messages into structured execution events.",
-          "question": "What does an event abstraction preserve or discard?",
-          "connection": "Compare Table X with BGL examples and justify which values to mask."
-        },
-        {
-          "title": "Logram: Efficient Log Parsing Using n-Gram Dictionaries",
-          "url": "https://arxiv.org/abs/2001.03038",
-          "venue": "Dai et al. • 2020 preprint",
-          "idea": "Traditional lens: use token-sequence statistics to distinguish constants and variables.",
-          "question": "Which frequency assumptions break for rare events?",
-          "connection": "Build bigram and trigram counts on the verified HDFS and BGL samples."
-        },
-        {
-          "title": "LogParser-LLM: Advancing Efficient Log Parsing with Large Language Models",
-          "url": "https://arxiv.org/abs/2408.13727",
-          "venue": "Zhong et al. • KDD 2024",
-          "idea": "LLM lens: infer log structure using language-model capabilities.",
-          "question": "How should parsing quality be balanced against model calls and context cost?",
-          "connection": "Compare matched predictions and measure template reuse on a separate Apache sequence."
-        }
-      ],
-      "traditional": "<h2 id=\"2.-Connect-the-three-studies\">2. Connect the three studies<a class=\"anchor-link\" href=\"#2.-Connect-the-three-studies\">&#182;</a></h2><p>Read the <a href=\"https://swy351.github.io/ece750-course/week10-sources.html\">dataset notes</a>. Use only the course inputs until grading. Upstream archives contain reference labels.</p>\n<ul>\n<li><strong>Jiang et al.</strong> Compare Table X with the BGL sample. The exact historical subset is unverified.</li>\n<li><strong>Logram.</strong> The complete BGL and HDFS 2k message sets match the authors’ files. Parse each system separately and preserve the course IDs.</li>\n<li><strong>LogParser-LLM.</strong> Use the 20 fixed IDs for matched inference. Keep the 200 Apache messages from LogPub separate for transfer. Freeze all choices before opening the Apache messages.</li>\n</ul>\n<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><ol>\n<li><strong>Event abstraction (10 min).</strong> Inspect BGL-0012, BGL-0104 and BGL-0209 with adjacent messages. Mark constant phrases and candidate parameters. Compare with Jiang’s Table X. Write ordered regex rules that replace variable spans with <code>&lt;*&gt;</code>. Explain one number you would preserve.</li>\n<li><strong>N-gram parser (20 min).</strong> Split Content on whitespace. Build adjacent bigram and trigram counts separately per system without crossing message boundaries. Flag a token when all windows containing it occur at most twice. Keep tokens without windows. Collapse adjacent wildcards. Compare cutoffs 1 and 2. This classroom rule simplifies Logram. Document how repeated identifiers or rare constants affect it.</li>\n<li><strong>Compare (10 min).</strong> Run both parsers on all 4,000 messages. Group by system and predicted template. Plot the frequency distribution, report singleton groups and inspect one suspected merge and split. Keep the original text and ID for each prediction. Freeze the rule and cutoff before transfer.</li>\n</ol>\n",
-      "llm": "<p><strong>Matched inference.</strong> Use the 20 supplied IDs in order. Give the model only Content plus an opaque key. Request JSON containing the key and template. Require one result per key. Check that literal spans occur in order and the wildcard pattern covers the full input. Record invalid outputs, calls, input tokens or characters and latency. Compare with both traditional methods on identical IDs.</p>\n<p><strong>Transfer and reuse.</strong> Freeze the prompt and start an empty cache for Apache. Read the 200 rows in LineId order. Compare exact-message reuse with reuse of a previously validated template that matches the whole message. Escape literals and treat only <code>&lt;*&gt;</code> as a wildcard. Accept a template hit only if unique. Otherwise request a parse, with a maximum of 10 calls per policy. Record unresolved rows after the cap, cache hits and potential false merges. Never mix systems. This small experiment simplifies LogParser-LLM.</p>\n<p>Without a model, count distinct Apache messages, replay the cache with your frozen regex parser and mark it as a simulation. Submit prompts and label live inference <strong>not run</strong>. Never treat agreement as accuracy.</p>\n",
-      "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Which evidence from source code or documentation could resolve an ambiguous wildcard?</li>\n<li>Why can a rare constant look like a parameter to an n-gram parser?</li>\n<li>How could two parsers agree on groups but disagree on exact templates?</li>\n<li>When can a cache reduce model calls and hide an unusual event?</li>\n<li>Why would the first 200 Apache rows be a weak basis for a full LogPub claim?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
     },
     {
       "week": 11,
@@ -442,67 +454,55 @@
       "discussion": "<h2 id=\"Discussion\">Discussion<a class=\"anchor-link\" href=\"#Discussion\">&#182;</a></h2><ol>\n<li>Which predictors are available before the outcome, and what evidence supports that timing?</li>\n<li>How does the intended deployment differ from a random split?</li>\n<li>Which agent decision most affects your conclusion?</li>\n<li>What does a coefficient interval establish, and what does it not establish?</li>\n<li>What changed after your one correction, and was it justified before seeing test feedback?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
     }
   ],
-  "metricsSupplement": {
-    "week": 7,
-    "title": "Software metrics and explanatory modeling",
-    "subtitle": "Association, uncertainty, and auditing an analysis agent",
-    "tag": "Software metrics",
-    "notebook": "week07_software_metrics_and_explanatory_modeling",
-    "connection": "Assignment 3 Q1–Q3 covers group comparisons, explanatory modeling and effect interpretation.",
+  "logsSupplement": {
+    "week": null,
+    "title": "Execution logs and event templates",
+    "subtitle": "Parsing quality, parameter boundaries, and downstream errors",
+    "tag": "Execution logs",
+    "notebook": "supplement_execution_logs_and_event_templates",
+    "connection": "Project option: log parsing and its downstream analytical consequences.",
     "lessons": [
       {
-        "title": "Review coverage and defects",
-        "text": "The Qt extension studies a different unit: components with measured review activity and outcomes. Inspect distributions, compare magnitude and uncertainty, and consider alternative explanations such as size and prior defects. A difference in an observed metric is not automatically an effect of changing review practices."
+        "title": "Abstract messages into events",
+        "text": "An event template separates meaningful constants from changing values such as identifiers. Masking too much merges different events; masking too little splits one event into many. Template choices therefore affect downstream counts and rare-event detection."
       },
       {
-        "title": "Specify an explanatory question",
-        "text": "An explanatory model describes conditional associations under a stated specification. Define the outcome, measurement timing and proposed predictors before fitting. Skew, missing data and correlated size metrics affect both the sample and interpretation. Report what was excluded and why."
+        "title": "Measure two different properties",
+        "text": "Grouping agreement asks whether records are partitioned together. Exact recovery asks whether the template preserves the correct constants and variables. A parser can group consistently while producing the wrong text. Evaluate systems separately and inspect both merge and split errors."
       },
       {
-        "title": "Interpret the actual scale",
-        "text": "A coefficient for a transformed predictor is not a change per original unit. Odds, probabilities and expected counts are different quantities. Use a meaningful predictor contrast and a stated covariate scenario to verify an interpretation. An uncertainty interval that includes a null value does not establish an exact zero effect."
-      },
-      {
-        "title": "Audit a model plan",
-        "text": "Give the independent agent a schema and permitted training summaries, then ask for a structured plan. Validate columns and transformations before trusted code executes it. Compare choices and assumptions with your reference model. An absent term means it was not included, not that its coefficient was estimated as zero."
+        "title": "Compare parsers on matched records",
+        "text": "Compare regex, n-gram and LLM predictions on the same IDs. Keep reference templates out of prompts. Freeze choices before testing cache reuse on Apache. Count failed and unresolved rows alongside model calls."
       }
     ],
     "papers": [
       {
-        "title": "Studying the Relationship between Logging Characteristics and the Code Quality of Platform Software",
-        "url": "https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Studying-the-Relationship-between-Logging-Characteristics-and-the-Code-Quality-of-Platform-Software.pdf",
-        "venue": "Shang, Nagappan, and Hassan • EMSE 2015",
-        "idea": "Traditional lens: measure logging and examine its association with code quality.",
-        "question": "Why might logging correlate with defects even if logging is useful?",
-        "connection": "Reconstruct eight release contrasts from Table 4 and identify missing evidence for the tests."
+        "title": "An Automated Approach for Abstracting Execution Logs to Execution Events",
+        "url": "https://sail.cs.queensu.ca/data/pdfs/JSME_AnAutomatedApproachForAbstractingExecutionLogsToExecutionEvents.pdf",
+        "venue": "Jiang et al. • 2008",
+        "idea": "Traditional lens: turn free-form messages into structured execution events.",
+        "question": "What does an event abstraction preserve or discard?",
+        "connection": "Compare Table X with BGL examples and justify which values to mask."
       },
       {
-        "title": "Studying the Relationship between Exception Handling Practices and Post-release Defects",
-        "url": "https://guipadua.github.io/resources/eh-model-defects2018_cr.pdf",
-        "venue": "Padua and Shang • MSR 2018",
-        "idea": "Traditional lens: connect measurable exception practices with defect outcomes.",
-        "question": "How do controls and observation windows affect the claim?",
-        "connection": "Model post-release defects with the authors’ file-level exception metrics."
+        "title": "Logram: Efficient Log Parsing Using n-Gram Dictionaries",
+        "url": "https://arxiv.org/abs/2001.03038",
+        "venue": "Dai et al. • 2020 preprint",
+        "idea": "Traditional lens: use token-sequence statistics to distinguish constants and variables.",
+        "question": "Which frequency assumptions break for rare events?",
+        "connection": "Build bigram and trigram counts on the verified HDFS and BGL samples."
       },
       {
-        "title": "The Impact of Code Review Coverage and Code Review Participation on Software Quality",
-        "url": "https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf",
-        "venue": "McIntosh et al. • MSR 2014",
-        "idea": "Traditional lens: measure development activity and examine its relationship with quality.",
-        "question": "Which confounders could explain a review–quality association?",
-        "connection": "Compare review coverage by defect status in the Qt training extract and audit confounding."
-      },
-      {
-        "title": "Data Interpreter: An LLM Agent For Data Science",
-        "url": "https://arxiv.org/abs/2402.18679",
-        "venue": "Hong et al. • 2024 preprint",
-        "idea": "Agent lens: coordinate a sequence of data-analysis tasks.",
-        "question": "What must be checked beyond whether generated code executes?",
-        "connection": "Check one DABench task, then validate an independent model plan on the MSR files."
+        "title": "LogParser-LLM: Advancing Efficient Log Parsing with Large Language Models",
+        "url": "https://arxiv.org/abs/2408.13727",
+        "venue": "Zhong et al. • KDD 2024",
+        "idea": "LLM lens: infer log structure using language-model capabilities.",
+        "question": "How should parsing quality be balanced against model calls and context cost?",
+        "connection": "Compare matched predictions and measure template reuse on a separate Apache sequence."
       }
     ],
-    "traditional": "<h2 id=\"2.-Trace-each-input-to-its-paper\">2. Trace each input to its paper<a class=\"anchor-link\" href=\"#2.-Trace-each-input-to-its-paper\">&#182;</a></h2><p>Consult the <a href=\"https://swy351.github.io/ece750-course/week07-sources.html\">source notes and column map</a>. The four tables have different units. Never join them.</p>\n<ul>\n<li><strong>Shang et al.</strong> Eight pairs of published means from Table 4. Each row represents a release.</li>\n<li><strong>Pádua and Shang.</strong> All 10,195 files from the authors’ merged CSV, with eight selected fields. Use Hadoop 2.6 for the primary model. Keep Hibernate and Umbraco separate for optional replication.</li>\n<li><strong>McIntosh et al.</strong> Load the 892 Qt training components from data/week12/train.csv. Keep the held-out outcomes private.</li>\n<li><strong>Hong et al.</strong> A single column from the InfiAgent-DABench development table for question 0. Use this as a check before asking an agent to plan the regression.</li>\n</ul>\n<p>The older Ant class dataset remains optional practice. It has no logging or catch measurements.</p>\n<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><ol>\n<li><strong>Logging (5 min).</strong> Subtract the mean without logging from the mean with logging for each release. Plot the eight differences around zero and check the direction against Table 4. Identify the closest comparison and discuss rounding. What additional file-level observations would you need for the original one-sided tests?</li>\n<li><strong>Exception handling (20 min).</strong> Check that project and file path uniquely identify rows. Cross-tabulate negative generic catch counts against zero catches. Restrict the main analysis to Hadoop files with catches and valid nonnegative counts. Report exclusions, event counts, missing values, skew and correlations. Explain which files your result describes.</li>\n<li>Define the outcome as post_issues &gt; 0. Fit a binomial logit with log1p(loc) and log1p(prior_issues), then add an indicator for generic_catches &gt; 0 on the same rows. Check convergence and sparse cells. Plot the adjusted odds ratio and 95% interval. Compare fitted probabilities with and without a generic catch at median controls. Discuss confounding by total catches.</li>\n<li><strong>Qt and Assignment 3 Q1 (10 min).</strong> Plot training review_rate by whether post_bugs exceeds zero. Report group sizes and the difference in means (buggy minus clean) with a 95% bootstrap interval resampling components within groups. Recheck within size bands and discuss prior defects. Explain why this comparison cannot establish causality.</li>\n<li><strong>Benchmark (5 min).</strong> Compute the mean Fare over nonmissing rows and round once to two decimals. Record the denominator and format the answer as <code>@mean_fare[value]</code>.</li>\n</ol>\n",
-    "llm": "<p><strong>20 minutes.</strong> Keep the Hadoop reference results hidden from the agent.</p>\n<ul>\n<li><strong>McIntosh.</strong> Give the model only your Qt group summaries and interval. Ask for one association, one confounder and one unsupported claim. Check each number and the direction against your table. Explain what static source analysis alone misses.</li>\n</ul>\n<ol>\n<li>For DABench question 0, supply the Fare schema and ask for the operation, missing-value rule and output format. Apply a validated plan locally, compare the formatted result with your independent calculation and log any mismatch.</li>\n<li>Give the agent the same Hadoop cohort definition, outcome and descriptive summaries. Request JSON with predictors, transforms, rationale and checks. Allow only loc, prior_issues, catches and generic_catches with identity, log1p or positive indicators. Reject identifiers, post-release predictors, invalid transforms and generated code.</li>\n<li>Implement the accepted plan in trusted Python or R. Compare sample size, uncertainty and one substantive choice with your reference. If generic catches are omitted, explain why no corresponding effect can be reported. Record prompts, model, failures and revisions. Without a model, submit the plan request and validation protocol marked <strong>not run</strong>.</li>\n</ol>\n",
-    "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Can the eight release means establish a file-level relationship after controlling for size?</li>\n<li>What changes if files without catch blocks are treated as files with zero generic catches?</li>\n<li>Why might an odds ratio and a change in probability tell different stories?</li>\n<li>What review history and post-release evidence would you need beyond a static code snapshot?</li>\n<li>What does passing the fare calculation tell us about the agent’s model choice?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
+    "traditional": "<h2 id=\"2.-Connect-the-three-studies\">2. Connect the three studies<a class=\"anchor-link\" href=\"#2.-Connect-the-three-studies\">&#182;</a></h2><p>Read the <a href=\"https://swy351.github.io/ece750-course/supplement-sources.html\">dataset notes</a>. Use only the course inputs until grading. Upstream archives contain reference labels.</p>\n<ul>\n<li><strong>Jiang et al.</strong> Compare Table X with the BGL sample. The exact historical subset is unverified.</li>\n<li><strong>Logram.</strong> The complete BGL and HDFS 2k message sets match the authors’ files. Parse each system separately and preserve the course IDs.</li>\n<li><strong>LogParser-LLM.</strong> Use the 20 fixed IDs for matched inference. Keep the 200 Apache messages from LogPub separate for transfer. Freeze all choices before opening the Apache messages.</li>\n</ul>\n<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><ol>\n<li><strong>Event abstraction (10 min).</strong> Inspect BGL-0012, BGL-0104 and BGL-0209 with adjacent messages. Mark constant phrases and candidate parameters. Compare with Jiang’s Table X. Write ordered regex rules that replace variable spans with <code>&lt;*&gt;</code>. Explain one number you would preserve.</li>\n<li><strong>N-gram parser (20 min).</strong> Split Content on whitespace. Build adjacent bigram and trigram counts separately per system without crossing message boundaries. Flag a token when all windows containing it occur at most twice. Keep tokens without windows. Collapse adjacent wildcards. Compare cutoffs 1 and 2. This classroom rule simplifies Logram. Document how repeated identifiers or rare constants affect it.</li>\n<li><strong>Compare (10 min).</strong> Run both parsers on all 4,000 messages. Group by system and predicted template. Plot the frequency distribution, report singleton groups and inspect one suspected merge and split. Keep the original text and ID for each prediction. Freeze the rule and cutoff before transfer.</li>\n</ol>\n",
+    "llm": "<p><strong>Matched inference.</strong> Use the 20 supplied IDs in order. Give the model only Content plus an opaque key. Request JSON containing the key and template. Require one result per key. Check that literal spans occur in order and the wildcard pattern covers the full input. Record invalid outputs, calls, input tokens or characters and latency. Compare with both traditional methods on identical IDs.</p>\n<p><strong>Transfer and reuse.</strong> Freeze the prompt and start an empty cache for Apache. Read the 200 rows in LineId order. Compare exact-message reuse with reuse of a previously validated template that matches the whole message. Escape literals and treat only <code>&lt;*&gt;</code> as a wildcard. Accept a template hit only if unique. Otherwise request a parse, with a maximum of 10 calls per policy. Record unresolved rows after the cap, cache hits and potential false merges. Never mix systems. This small experiment simplifies LogParser-LLM.</p>\n<p>Without a model, count distinct Apache messages, replay the cache with your frozen regex parser and mark it as a simulation. Submit prompts and label live inference <strong>not run</strong>. Never treat agreement as accuracy.</p>\n",
+    "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Which evidence from source code or documentation could resolve an ambiguous wildcard?</li>\n<li>Why can a rare constant look like a parameter to an n-gram parser?</li>\n<li>How could two parsers agree on groups but disagree on exact templates?</li>\n<li>When can a cache reduce model calls and hide an unusual event?</li>\n<li>Why would the first 200 Apache rows be a weak basis for a full LogPub claim?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
   }
 }

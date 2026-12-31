@@ -7802,7 +7802,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Week-7:-Software-metrics-and-explanatory-modeling-%E2%80%94-Student-edition">Week 7: Software metrics and explanatory modeling — Student edition<a class="anchor-link" href="#Week-7:-Software-metrics-and-explanatory-modeling-%E2%80%94-Student-edition">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Explain associations between software characteristics and defect labels, then audit an LLM-selected analysis plan. The agent selects a constrained plan; trusted Python computes every statistic.</p>
+<h1 id="Week-8:-Software-metrics-and-explanatory-modeling-%E2%80%94-Student-edition">Week 8: Software metrics and explanatory modeling — Student edition<a class="anchor-link" href="#Week-8:-Software-metrics-and-explanatory-modeling-%E2%80%94-Student-edition">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Explain associations between software characteristics and defect labels, then audit an LLM-selected analysis plan. The agent selects a constrained plan; trusted Python computes every statistic.</p>
 </div>
 </div>
 </div>
@@ -7863,7 +7863,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Trace-each-input-to-its-paper">2. Trace each input to its paper<a class="anchor-link" href="#2.-Trace-each-input-to-its-paper">¶</a></h2><p>Consult the <a href="https://swy351.github.io/ece750-course/week07-sources.html">source notes and column map</a>. The four tables have different units. Never join them.</p>
+<h2 id="2.-Trace-each-input-to-its-paper">2. Trace each input to its paper<a class="anchor-link" href="#2.-Trace-each-input-to-its-paper">¶</a></h2><p>Consult the <a href="https://swy351.github.io/ece750-course/week08-sources.html">source notes and column map</a>. The four tables have different units. Never join them.</p>
 <ul>
 <li><strong>Shang et al.</strong> Eight pairs of published means from Table 4. Each row represents a release.</li>
 <li><strong>Pádua and Shang.</strong> All 10,195 files from the authors’ merged CSV, with eight selected fields. Use Hadoop 2.6 for the primary model. Keep Hibernate and Umbraco separate for optional replication.</li>
@@ -7884,7 +7884,7 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">qt_train</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/train.csv'</span><span class="p">)</span>
 <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">qt_train</span><span class="p">)</span><span class="o">==</span><span class="mi">892</span> <span class="ow">and</span> <span class="p">{</span><span class="s1">'review_rate'</span><span class="p">,</span><span class="s1">'post_bugs'</span><span class="p">,</span><span class="s1">'size'</span><span class="p">,</span><span class="s1">'prior_bugs'</span><span class="p">}</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">qt_train</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-<span class="n">folder</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/week07'</span>
+<span class="n">folder</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s1">'data/week08'</span>
 <span class="n">logging_means</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s1">'logging_means.csv'</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s1">'release'</span><span class="p">:</span> <span class="nb">str</span><span class="p">})</span>
 <span class="n">metrics</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s1">'eh_files.csv'</span><span class="p">)</span>
 <span class="n">fares</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s1">'da_fares.csv'</span><span class="p">)</span>
@@ -8022,7 +8022,7 @@ a.anchor-link {
 <span class="c1"># Once your prompt and data boundary are checked, opt in to a real call:</span>
 <span class="c1"># if RUN_LIVE:</span>
 <span class="c1">#     assert isinstance(prompt, str) and prompt.strip()</span>
-<span class="c1">#     model_response = llm_json(prompt, run_live=True, run_name='week07_software_metrics_and_explanatory_modeling')</span>
+<span class="c1">#     model_response = llm_json(prompt, run_live=True, run_name='week08_software_metrics_and_explanatory_modeling')</span>
 <span class="c1"># TODO: validate IDs, types, evidence references and tool budgets before using the response.</span>
 </pre></div>
 </div>
