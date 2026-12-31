@@ -227,66 +227,18 @@
     },
     {
       "week": 7,
-      "title": "Software metrics and explanatory modeling",
-      "subtitle": "Association, uncertainty, and auditing an analysis agent",
-      "tag": "Software metrics",
-      "notebook": "week07_software_metrics_and_explanatory_modeling",
-      "connection": "Assignment 3 Q1–Q3 covers group comparisons, explanatory modeling and effect interpretation.",
+      "title": "Assignment 2 presentation",
+      "subtitle": "Present your detector, demonstrate it on an unseen case and explain your results.",
+      "tag": "Presentation",
+      "notebook": "",
+      "connection": "Assignment 2 presentation and individual demonstration.",
       "lessons": [
         {
-          "title": "Review coverage and defects",
-          "text": "The Qt extension studies a different unit: components with measured review activity and outcomes. Inspect distributions, compare magnitude and uncertainty, and consider alternative explanations such as size and prior defects. A difference in an observed metric is not automatically an effect of changing review practices."
-        },
-        {
-          "title": "Specify an explanatory question",
-          "text": "An explanatory model describes conditional associations under a stated specification. Define the outcome, measurement timing and proposed predictors before fitting. Skew, missing data and correlated size metrics affect both the sample and interpretation. Report what was excluded and why."
-        },
-        {
-          "title": "Interpret the actual scale",
-          "text": "A coefficient for a transformed predictor is not a change per original unit. Odds, probabilities and expected counts are different quantities. Use a meaningful predictor contrast and a stated covariate scenario to verify an interpretation. An uncertainty interval that includes a null value does not establish an exact zero effect."
-        },
-        {
-          "title": "Audit a model plan",
-          "text": "Give the independent agent a schema and permitted training summaries, then ask for a structured plan. Validate columns and transformations before trusted code executes it. Compare choices and assumptions with your reference model. An absent term means it was not included, not that its coefficient was estimated as zero."
+          "title": "Demonstrate individual understanding",
+          "text": "Predict the output on an unseen case before executing the detector. Explain why the implementation behaves that way, including unresolved states. A discrepancy is an opportunity to trace assumptions and improve tests, not a reason to hide the case."
         }
       ],
-      "papers": [
-        {
-          "title": "Studying the Relationship between Logging Characteristics and the Code Quality of Platform Software",
-          "url": "https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Studying-the-Relationship-between-Logging-Characteristics-and-the-Code-Quality-of-Platform-Software.pdf",
-          "venue": "Shang, Nagappan, and Hassan • EMSE 2015",
-          "idea": "Traditional lens: measure logging and examine its association with code quality.",
-          "question": "Why might logging correlate with defects even if logging is useful?",
-          "connection": "Reconstruct eight release contrasts from Table 4 and identify missing evidence for the tests."
-        },
-        {
-          "title": "Studying the Relationship between Exception Handling Practices and Post-release Defects",
-          "url": "https://guipadua.github.io/resources/eh-model-defects2018_cr.pdf",
-          "venue": "Padua and Shang • MSR 2018",
-          "idea": "Traditional lens: connect measurable exception practices with defect outcomes.",
-          "question": "How do controls and observation windows affect the claim?",
-          "connection": "Model post-release defects with the authors’ file-level exception metrics."
-        },
-        {
-          "title": "The Impact of Code Review Coverage and Code Review Participation on Software Quality",
-          "url": "https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf",
-          "venue": "McIntosh et al. • MSR 2014",
-          "idea": "Traditional lens: measure development activity and examine its relationship with quality.",
-          "question": "Which confounders could explain a review–quality association?",
-          "connection": "Compare review coverage by defect status in the Qt training extract and audit confounding."
-        },
-        {
-          "title": "Data Interpreter: An LLM Agent For Data Science",
-          "url": "https://arxiv.org/abs/2402.18679",
-          "venue": "Hong et al. • 2024 preprint",
-          "idea": "Agent lens: coordinate a sequence of data-analysis tasks.",
-          "question": "What must be checked beyond whether generated code executes?",
-          "connection": "Check one DABench task, then validate an independent model plan on the MSR files."
-        }
-      ],
-      "traditional": "<h2 id=\"2.-Trace-each-input-to-its-paper\">2. Trace each input to its paper<a class=\"anchor-link\" href=\"#2.-Trace-each-input-to-its-paper\">&#182;</a></h2><p>Consult the <a href=\"https://swy351.github.io/ece750-course/week07-sources.html\">source notes and column map</a>. The four tables have different units. Never join them.</p>\n<ul>\n<li><strong>Shang et al.</strong> Eight pairs of published means from Table 4. Each row represents a release.</li>\n<li><strong>Pádua and Shang.</strong> All 10,195 files from the authors’ merged CSV, with eight selected fields. Use Hadoop 2.6 for the primary model. Keep Hibernate and Umbraco separate for optional replication.</li>\n<li><strong>McIntosh et al.</strong> Load the 892 Qt training components from data/week12/train.csv. Keep the held-out outcomes private.</li>\n<li><strong>Hong et al.</strong> A single column from the InfiAgent-DABench development table for question 0. Use this as a check before asking an agent to plan the regression.</li>\n</ul>\n<p>The older Ant class dataset remains optional practice. It has no logging or catch measurements.</p>\n<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><ol>\n<li><strong>Logging (5 min).</strong> Subtract the mean without logging from the mean with logging for each release. Plot the eight differences around zero and check the direction against Table 4. Identify the closest comparison and discuss rounding. What additional file-level observations would you need for the original one-sided tests?</li>\n<li><strong>Exception handling (20 min).</strong> Check that project and file path uniquely identify rows. Cross-tabulate negative generic catch counts against zero catches. Restrict the main analysis to Hadoop files with catches and valid nonnegative counts. Report exclusions, event counts, missing values, skew and correlations. Explain which files your result describes.</li>\n<li>Define the outcome as post_issues &gt; 0. Fit a binomial logit with log1p(loc) and log1p(prior_issues), then add an indicator for generic_catches &gt; 0 on the same rows. Check convergence and sparse cells. Plot the adjusted odds ratio and 95% interval. Compare fitted probabilities with and without a generic catch at median controls. Discuss confounding by total catches.</li>\n<li><strong>Qt and Assignment 3 Q1 (10 min).</strong> Plot training review_rate by whether post_bugs exceeds zero. Report group sizes and the difference in means (buggy minus clean) with a 95% bootstrap interval resampling components within groups. Recheck within size bands and discuss prior defects. Explain why this comparison cannot establish causality.</li>\n<li><strong>Benchmark (5 min).</strong> Compute the mean Fare over nonmissing rows and round once to two decimals. Record the denominator and format the answer as <code>@mean_fare[value]</code>.</li>\n</ol>\n",
-      "llm": "<p><strong>20 minutes.</strong> Keep the Hadoop reference results hidden from the agent.</p>\n<ul>\n<li><strong>McIntosh.</strong> Give the model only your Qt group summaries and interval. Ask for one association, one confounder and one unsupported claim. Check each number and the direction against your table. Explain what static source analysis alone misses.</li>\n</ul>\n<ol>\n<li>For DABench question 0, supply the Fare schema and ask for the operation, missing-value rule and output format. Apply a validated plan locally, compare the formatted result with your independent calculation and log any mismatch.</li>\n<li>Give the agent the same Hadoop cohort definition, outcome and descriptive summaries. Request JSON with predictors, transforms, rationale and checks. Allow only loc, prior_issues, catches and generic_catches with identity, log1p or positive indicators. Reject identifiers, post-release predictors, invalid transforms and generated code.</li>\n<li>Implement the accepted plan in trusted Python or R. Compare sample size, uncertainty and one substantive choice with your reference. If generic catches are omitted, explain why no corresponding effect can be reported. Record prompts, model, failures and revisions. Without a model, submit the plan request and validation protocol marked <strong>not run</strong>.</li>\n</ol>\n",
-      "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Can the eight release means establish a file-level relationship after controlling for size?</li>\n<li>What changes if files without catch blocks are treated as files with zero generic catches?</li>\n<li>Why might an odds ratio and a change in probability tell different stories?</li>\n<li>What review history and post-release evidence would you need beyond a static code snapshot?</li>\n<li>What does passing the fare calculation tell us about the agent’s model choice?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
+      "papers": []
     },
     {
       "week": 8,
@@ -341,16 +293,12 @@
     },
     {
       "week": 9,
-      "title": "Demonstrations and project proposals",
-      "subtitle": "Evidence, individual understanding and feasible scope",
+      "title": "Project proposal workshop",
+      "subtitle": "Review the research question, evidence and feasibility of your proposal.",
       "tag": "Workshop",
       "notebook": "week09_demo_and_proposal_workshop",
-      "connection": "Assignment 2 demonstration and project proposal review.",
+      "connection": "Project proposal review and feedback.",
       "lessons": [
-        {
-          "title": "Demonstrate individual understanding",
-          "text": "Predict the output on an unseen case before executing the detector. Explain why the implementation behaves that way, including unresolved states. A discrepancy is an opportunity to trace assumptions and improve tests, not a reason to hide the case."
-        },
         {
           "title": "Freeze a feasible proposal",
           "text": "Write the question, data source, unit, baseline, LLM treatment, split and metric in one place. Check whether the planned comparison isolates a method difference or merely gives one method more information. Record budget constraints before implementation."
@@ -361,8 +309,8 @@
         }
       ],
       "papers": [],
-      "traditional": "<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><p>Record your prediction for an unseen case before running the Assignment 2 detector. Explain mismatches and individual contributions. Complete the project proposal table and peer-review feasibility, label availability, split design, and evaluation budget. Identify the smallest viable baseline.</p>\n",
-      "llm": "<p>Ask a model to critique the proposal or detector test coverage using only your supplied evidence. Record prompt, critique, and a verified accept/reject decision for each point. Keep this advisory role separate from the project's measured LLM treatment.</p>\n",
+      "traditional": "<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><p>Complete the project proposal table and peer-review feasibility, label availability, split design, and evaluation budget. Identify the smallest viable baseline.</p>\n",
+      "llm": "<p>Ask a model to critique the proposal using only your supplied evidence. Record prompt, critique, and a verified accept/reject decision for each point. Keep this advisory role separate from the project's measured LLM treatment.</p>\n",
       "discussion": "<p>Which assumption matters most this week? What evidence would change your conclusion?</p>"
     },
     {
@@ -493,5 +441,68 @@
       "llm": "<p>Create an independent bounded agent that sees training data summaries, not your reference conclusions or any test labels. Implement allowlisted schema/group-summary/correlation tools and a maximum-five-decision budget. Require a structured model plan; validate features, transformations and model family before trusted code fits it. Save every decision/observation. Audit one consequential disagreement and allow one documented correction before freezing the plan. Compare reference, independent and corrected plans using training-only validation.</p>\n",
       "discussion": "<h2 id=\"Discussion\">Discussion<a class=\"anchor-link\" href=\"#Discussion\">&#182;</a></h2><ol>\n<li>Which predictors are available before the outcome, and what evidence supports that timing?</li>\n<li>How does the intended deployment differ from a random split?</li>\n<li>Which agent decision most affects your conclusion?</li>\n<li>What does a coefficient interval establish, and what does it not establish?</li>\n<li>What changed after your one correction, and was it justified before seeing test feedback?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
     }
-  ]
+  ],
+  "metricsSupplement": {
+    "week": 7,
+    "title": "Software metrics and explanatory modeling",
+    "subtitle": "Association, uncertainty, and auditing an analysis agent",
+    "tag": "Software metrics",
+    "notebook": "week07_software_metrics_and_explanatory_modeling",
+    "connection": "Assignment 3 Q1–Q3 covers group comparisons, explanatory modeling and effect interpretation.",
+    "lessons": [
+      {
+        "title": "Review coverage and defects",
+        "text": "The Qt extension studies a different unit: components with measured review activity and outcomes. Inspect distributions, compare magnitude and uncertainty, and consider alternative explanations such as size and prior defects. A difference in an observed metric is not automatically an effect of changing review practices."
+      },
+      {
+        "title": "Specify an explanatory question",
+        "text": "An explanatory model describes conditional associations under a stated specification. Define the outcome, measurement timing and proposed predictors before fitting. Skew, missing data and correlated size metrics affect both the sample and interpretation. Report what was excluded and why."
+      },
+      {
+        "title": "Interpret the actual scale",
+        "text": "A coefficient for a transformed predictor is not a change per original unit. Odds, probabilities and expected counts are different quantities. Use a meaningful predictor contrast and a stated covariate scenario to verify an interpretation. An uncertainty interval that includes a null value does not establish an exact zero effect."
+      },
+      {
+        "title": "Audit a model plan",
+        "text": "Give the independent agent a schema and permitted training summaries, then ask for a structured plan. Validate columns and transformations before trusted code executes it. Compare choices and assumptions with your reference model. An absent term means it was not included, not that its coefficient was estimated as zero."
+      }
+    ],
+    "papers": [
+      {
+        "title": "Studying the Relationship between Logging Characteristics and the Code Quality of Platform Software",
+        "url": "https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Studying-the-Relationship-between-Logging-Characteristics-and-the-Code-Quality-of-Platform-Software.pdf",
+        "venue": "Shang, Nagappan, and Hassan • EMSE 2015",
+        "idea": "Traditional lens: measure logging and examine its association with code quality.",
+        "question": "Why might logging correlate with defects even if logging is useful?",
+        "connection": "Reconstruct eight release contrasts from Table 4 and identify missing evidence for the tests."
+      },
+      {
+        "title": "Studying the Relationship between Exception Handling Practices and Post-release Defects",
+        "url": "https://guipadua.github.io/resources/eh-model-defects2018_cr.pdf",
+        "venue": "Padua and Shang • MSR 2018",
+        "idea": "Traditional lens: connect measurable exception practices with defect outcomes.",
+        "question": "How do controls and observation windows affect the claim?",
+        "connection": "Model post-release defects with the authors’ file-level exception metrics."
+      },
+      {
+        "title": "The Impact of Code Review Coverage and Code Review Participation on Software Quality",
+        "url": "https://rebels.cs.uwaterloo.ca/papers/msr2014_mcintosh.pdf",
+        "venue": "McIntosh et al. • MSR 2014",
+        "idea": "Traditional lens: measure development activity and examine its relationship with quality.",
+        "question": "Which confounders could explain a review–quality association?",
+        "connection": "Compare review coverage by defect status in the Qt training extract and audit confounding."
+      },
+      {
+        "title": "Data Interpreter: An LLM Agent For Data Science",
+        "url": "https://arxiv.org/abs/2402.18679",
+        "venue": "Hong et al. • 2024 preprint",
+        "idea": "Agent lens: coordinate a sequence of data-analysis tasks.",
+        "question": "What must be checked beyond whether generated code executes?",
+        "connection": "Check one DABench task, then validate an independent model plan on the MSR files."
+      }
+    ],
+    "traditional": "<h2 id=\"2.-Trace-each-input-to-its-paper\">2. Trace each input to its paper<a class=\"anchor-link\" href=\"#2.-Trace-each-input-to-its-paper\">&#182;</a></h2><p>Consult the <a href=\"https://swy351.github.io/ece750-course/week07-sources.html\">source notes and column map</a>. The four tables have different units. Never join them.</p>\n<ul>\n<li><strong>Shang et al.</strong> Eight pairs of published means from Table 4. Each row represents a release.</li>\n<li><strong>Pádua and Shang.</strong> All 10,195 files from the authors’ merged CSV, with eight selected fields. Use Hadoop 2.6 for the primary model. Keep Hibernate and Umbraco separate for optional replication.</li>\n<li><strong>McIntosh et al.</strong> Load the 892 Qt training components from data/week12/train.csv. Keep the held-out outcomes private.</li>\n<li><strong>Hong et al.</strong> A single column from the InfiAgent-DABench development table for question 0. Use this as a check before asking an agent to plan the regression.</li>\n</ul>\n<p>The older Ant class dataset remains optional practice. It has no logging or catch measurements.</p>\n<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><ol>\n<li><strong>Logging (5 min).</strong> Subtract the mean without logging from the mean with logging for each release. Plot the eight differences around zero and check the direction against Table 4. Identify the closest comparison and discuss rounding. What additional file-level observations would you need for the original one-sided tests?</li>\n<li><strong>Exception handling (20 min).</strong> Check that project and file path uniquely identify rows. Cross-tabulate negative generic catch counts against zero catches. Restrict the main analysis to Hadoop files with catches and valid nonnegative counts. Report exclusions, event counts, missing values, skew and correlations. Explain which files your result describes.</li>\n<li>Define the outcome as post_issues &gt; 0. Fit a binomial logit with log1p(loc) and log1p(prior_issues), then add an indicator for generic_catches &gt; 0 on the same rows. Check convergence and sparse cells. Plot the adjusted odds ratio and 95% interval. Compare fitted probabilities with and without a generic catch at median controls. Discuss confounding by total catches.</li>\n<li><strong>Qt and Assignment 3 Q1 (10 min).</strong> Plot training review_rate by whether post_bugs exceeds zero. Report group sizes and the difference in means (buggy minus clean) with a 95% bootstrap interval resampling components within groups. Recheck within size bands and discuss prior defects. Explain why this comparison cannot establish causality.</li>\n<li><strong>Benchmark (5 min).</strong> Compute the mean Fare over nonmissing rows and round once to two decimals. Record the denominator and format the answer as <code>@mean_fare[value]</code>.</li>\n</ol>\n",
+    "llm": "<p><strong>20 minutes.</strong> Keep the Hadoop reference results hidden from the agent.</p>\n<ul>\n<li><strong>McIntosh.</strong> Give the model only your Qt group summaries and interval. Ask for one association, one confounder and one unsupported claim. Check each number and the direction against your table. Explain what static source analysis alone misses.</li>\n</ul>\n<ol>\n<li>For DABench question 0, supply the Fare schema and ask for the operation, missing-value rule and output format. Apply a validated plan locally, compare the formatted result with your independent calculation and log any mismatch.</li>\n<li>Give the agent the same Hadoop cohort definition, outcome and descriptive summaries. Request JSON with predictors, transforms, rationale and checks. Allow only loc, prior_issues, catches and generic_catches with identity, log1p or positive indicators. Reject identifiers, post-release predictors, invalid transforms and generated code.</li>\n<li>Implement the accepted plan in trusted Python or R. Compare sample size, uncertainty and one substantive choice with your reference. If generic catches are omitted, explain why no corresponding effect can be reported. Record prompts, model, failures and revisions. Without a model, submit the plan request and validation protocol marked <strong>not run</strong>.</li>\n</ol>\n",
+    "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Can the eight release means establish a file-level relationship after controlling for size?</li>\n<li>What changes if files without catch blocks are treated as files with zero generic catches?</li>\n<li>Why might an odds ratio and a change in probability tell different stories?</li>\n<li>What review history and post-release evidence would you need beyond a static code snapshot?</li>\n<li>What does passing the fare calculation tell us about the agent’s model choice?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
+  }
 }
