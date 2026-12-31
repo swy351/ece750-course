@@ -267,14 +267,6 @@
       ],
       "papers": [
         {
-          "title": "Studying the Relationship between Logging Characteristics and the Code Quality of Platform Software",
-          "url": "https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Studying-the-Relationship-between-Logging-Characteristics-and-the-Code-Quality-of-Platform-Software.pdf",
-          "venue": "Shang, Nagappan, and Hassan • EMSE 2015",
-          "idea": "Traditional lens: measure logging and examine its association with code quality.",
-          "question": "Why might logging correlate with defects even if logging is useful?",
-          "connection": "Reconstruct eight release contrasts from Table 4 and identify missing evidence for the tests."
-        },
-        {
           "title": "Studying the Relationship between Exception Handling Practices and Post-release Defects",
           "url": "https://guipadua.github.io/resources/eh-model-defects2018_cr.pdf",
           "venue": "Padua and Shang • MSR 2018",
@@ -291,6 +283,55 @@
           "connection": "Compare review coverage by defect status in the Qt training extract and audit confounding."
         },
         {
+          "title": "Empirical Analysis of the Relationship between CC and SLOC in a Large Corpus of Java Methods",
+          "url": "https://doi.org/10.1109/ICSME.2014.44",
+          "venue": "Landman, Serebrenik and Vinju • ICSME 2014",
+          "idea": "Compare source lines of code (SLOC) with cyclomatic complexity (CC) across Java methods. The correlation can grow when we sum methods into larger units.",
+          "question": "Can two methods have the same SLOC and different CC? Why could a file-level correlation hide that difference?",
+          "connection": "Use the exception dataset to examine how file size relates to complexity. Explain what a file-level correlation can tell you about individual methods."
+        },
+        {
+          "title": "How, and Why, Process Metrics Are Better",
+          "url": "https://research.cs.queensu.ca/home/ahmed/home/teaching/CISC880/F16/papers/HowAndWhyProcessMetricsAreBetter.pdf",
+          "venue": "Rahman and Devanbu • ICSE 2013",
+          "idea": "The authors compared code and process metrics across 85 releases of 12 projects. Code metrics changed relatively little across releases, often flagging the same files repeatedly.",
+          "question": "Why might recent changes tell us more than a complex file that has stayed the same? What data would test that explanation?",
+          "connection": "Which class metric describes the product and which describes the process? Could a large class have few revisions?"
+        }
+      ],
+      "traditional": "<h2 id=\"2.-Trace-each-input-to-its-paper\">2. Trace each input to its paper<a class=\"anchor-link\" href=\"#2.-Trace-each-input-to-its-paper\">&#182;</a></h2><p>Consult the <a href=\"https://swy351.github.io/ece750-course/week08-sources.html\">source notes and column map</a>. The four tables have different units. Never join them.</p>\n<ul>\n<li><strong>Shang et al.</strong> Eight pairs of published means from Table 4. Each row represents a release.</li>\n<li><strong>Pádua and Shang.</strong> All 10,195 files from the authors’ merged CSV, with eight selected fields. Use Hadoop 2.6 for the primary model. Keep Hibernate and Umbraco separate for optional replication.</li>\n<li><strong>McIntosh et al.</strong> Load the 892 Qt training components from data/week08/train.csv. Keep the held-out outcomes private.</li>\n<li><strong>Hong et al.</strong> A single column from the InfiAgent-DABench development table for question 0. Use this as a check before asking an agent to plan the regression.</li>\n</ul>\n<p>The older Ant class dataset remains optional practice. It has no logging or catch measurements.</p>\n<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><ol>\n<li><strong>Logging (5 min).</strong> Subtract the mean without logging from the mean with logging for each release. Plot the eight differences around zero and check the direction against Table 4. Identify the closest comparison and discuss rounding. What additional file-level observations would you need for the original one-sided tests?</li>\n<li><strong>Exception handling (20 min).</strong> Check that project and file path uniquely identify rows. Cross-tabulate negative generic catch counts against zero catches. Restrict the main analysis to Hadoop files with catches and valid nonnegative counts. Report exclusions, event counts, missing values, skew and correlations. Explain which files your result describes.</li>\n<li>Define the outcome as post_issues &gt; 0. Fit a binomial logit with log1p(loc) and log1p(prior_issues), then add an indicator for generic_catches &gt; 0 on the same rows. Check convergence and sparse cells. Plot the adjusted odds ratio and 95% interval. Compare fitted probabilities with and without a generic catch at median controls. Discuss confounding by total catches.</li>\n<li><strong>Qt and Assignment 3 Q1 (10 min).</strong> Plot training review_rate by whether post_bugs exceeds zero. Report group sizes and the difference in means (buggy minus clean) with a 95% bootstrap interval resampling components within groups. Recheck within size bands and discuss prior defects. Explain why this comparison cannot establish causality.</li>\n<li><strong>Benchmark (5 min).</strong> Compute the mean Fare over nonmissing rows and round once to two decimals. Record the denominator and format the answer as <code>@mean_fare[value]</code>.</li>\n</ol>\n",
+      "llm": "<p><strong>20 minutes.</strong> Keep the Hadoop reference results hidden from the agent.</p>\n<ul>\n<li><strong>McIntosh.</strong> Give the model only your Qt group summaries and interval. Ask for one association, one confounder and one unsupported claim. Check each number and the direction against your table. Explain what static source analysis alone misses.</li>\n</ul>\n<ol>\n<li>For DABench question 0, supply the Fare schema and ask for the operation, missing-value rule and output format. Apply a validated plan locally, compare the formatted result with your independent calculation and log any mismatch.</li>\n<li>Give the agent the same Hadoop cohort definition, outcome and descriptive summaries. Request JSON with predictors, transforms, rationale and checks. Allow only loc, prior_issues, catches and generic_catches with identity, log1p or positive indicators. Reject identifiers, post-release predictors, invalid transforms and generated code.</li>\n<li>Implement the accepted plan in trusted Python or R. Compare sample size, uncertainty and one substantive choice with your reference. If generic catches are omitted, explain why no corresponding effect can be reported. Record prompts, model, failures and revisions. Without a model, submit the plan request and validation protocol marked <strong>not run</strong>.</li>\n</ol>\n",
+      "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Can the eight release means establish a file-level relationship after controlling for size?</li>\n<li>What changes if files without catch blocks are treated as files with zero generic catches?</li>\n<li>Why might an odds ratio and a change in probability tell different stories?</li>\n<li>What review history and post-release evidence would you need beyond a static code snapshot?</li>\n<li>What does passing the fare calculation tell us about the agent’s model choice?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n",
+      "complementary": [
+        {
+          "title": "An Extensive Comparison of Bug Prediction Approaches",
+          "venue": "D’Ambros, Lanza and Robbes • MSR 2010",
+          "url": "https://marcodambros.gitlab.io/publications/msr10.pdf",
+          "dataUrl": "https://bug.inf.usi.ch/download.php",
+          "dataLabel": "Class and change metrics",
+          "idea": "The study links issue reports to release classes and counts defects reported within six months. Inspect Section III and Figure 1.",
+          "question": "A bug was reported before release and repaired afterward. Which date should determine whether it counts?",
+          "connection": "Use the six-month report window as a baseline. Ask an LLM to implement a different counting rule and audit a linked issue."
+        },
+        {
+          "title": "ApacheJIT: A Large Dataset for Just-In-Time Defect Prediction",
+          "venue": "Keshavarz and Nagappan • MSR 2022",
+          "url": "https://arxiv.org/pdf/2203.00101",
+          "dataUrl": "https://zenodo.org/records/5907847",
+          "dataLabel": "ApacheJIT data and replication package",
+          "idea": "The authors link Jira bugs to fixing commits and trace changed lines to identify potential bug-inducing changes. Read Sections 4.1–4.3.",
+          "question": "Does a Jira resolution of Fixed make the corresponding commit a bug fix? Could the same commit introduce a different defect?",
+          "connection": "Identify which commit features would be available when a developer submits a change. Compare those features with the file metrics used this week."
+        },
+        {
+          "title": "Studying the Relationship between Logging Characteristics and the Code Quality of Platform Software",
+          "url": "https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Studying-the-Relationship-between-Logging-Characteristics-and-the-Code-Quality-of-Platform-Software.pdf",
+          "venue": "Shang, Nagappan, and Hassan • EMSE 2015",
+          "idea": "Traditional lens: measure logging and examine its association with code quality.",
+          "question": "Why might logging correlate with defects even if logging is useful?",
+          "connection": "Reconstruct eight release contrasts from Table 4 and identify missing evidence for the tests."
+        },
+        {
           "title": "Data Interpreter: An LLM Agent For Data Science",
           "url": "https://arxiv.org/abs/2402.18679",
           "venue": "Hong et al. • 2024 preprint",
@@ -298,10 +339,7 @@
           "question": "What must be checked beyond whether generated code executes?",
           "connection": "Check one DABench task, then validate an independent model plan on the MSR files."
         }
-      ],
-      "traditional": "<h2 id=\"2.-Trace-each-input-to-its-paper\">2. Trace each input to its paper<a class=\"anchor-link\" href=\"#2.-Trace-each-input-to-its-paper\">&#182;</a></h2><p>Consult the <a href=\"https://swy351.github.io/ece750-course/week08-sources.html\">source notes and column map</a>. The four tables have different units. Never join them.</p>\n<ul>\n<li><strong>Shang et al.</strong> Eight pairs of published means from Table 4. Each row represents a release.</li>\n<li><strong>Pádua and Shang.</strong> All 10,195 files from the authors’ merged CSV, with eight selected fields. Use Hadoop 2.6 for the primary model. Keep Hibernate and Umbraco separate for optional replication.</li>\n<li><strong>McIntosh et al.</strong> Load the 892 Qt training components from data/week08/train.csv. Keep the held-out outcomes private.</li>\n<li><strong>Hong et al.</strong> A single column from the InfiAgent-DABench development table for question 0. Use this as a check before asking an agent to plan the regression.</li>\n</ul>\n<p>The older Ant class dataset remains optional practice. It has no logging or catch measurements.</p>\n<h2 id=\"3.-Traditional-analysis-%E2%80%94-TODO\">3. Traditional analysis &#8212; TODO<a class=\"anchor-link\" href=\"#3.-Traditional-analysis-%E2%80%94-TODO\">&#182;</a></h2><ol>\n<li><strong>Logging (5 min).</strong> Subtract the mean without logging from the mean with logging for each release. Plot the eight differences around zero and check the direction against Table 4. Identify the closest comparison and discuss rounding. What additional file-level observations would you need for the original one-sided tests?</li>\n<li><strong>Exception handling (20 min).</strong> Check that project and file path uniquely identify rows. Cross-tabulate negative generic catch counts against zero catches. Restrict the main analysis to Hadoop files with catches and valid nonnegative counts. Report exclusions, event counts, missing values, skew and correlations. Explain which files your result describes.</li>\n<li>Define the outcome as post_issues &gt; 0. Fit a binomial logit with log1p(loc) and log1p(prior_issues), then add an indicator for generic_catches &gt; 0 on the same rows. Check convergence and sparse cells. Plot the adjusted odds ratio and 95% interval. Compare fitted probabilities with and without a generic catch at median controls. Discuss confounding by total catches.</li>\n<li><strong>Qt and Assignment 3 Q1 (10 min).</strong> Plot training review_rate by whether post_bugs exceeds zero. Report group sizes and the difference in means (buggy minus clean) with a 95% bootstrap interval resampling components within groups. Recheck within size bands and discuss prior defects. Explain why this comparison cannot establish causality.</li>\n<li><strong>Benchmark (5 min).</strong> Compute the mean Fare over nonmissing rows and round once to two decimals. Record the denominator and format the answer as <code>@mean_fare[value]</code>.</li>\n</ol>\n",
-      "llm": "<p><strong>20 minutes.</strong> Keep the Hadoop reference results hidden from the agent.</p>\n<ul>\n<li><strong>McIntosh.</strong> Give the model only your Qt group summaries and interval. Ask for one association, one confounder and one unsupported claim. Check each number and the direction against your table. Explain what static source analysis alone misses.</li>\n</ul>\n<ol>\n<li>For DABench question 0, supply the Fare schema and ask for the operation, missing-value rule and output format. Apply a validated plan locally, compare the formatted result with your independent calculation and log any mismatch.</li>\n<li>Give the agent the same Hadoop cohort definition, outcome and descriptive summaries. Request JSON with predictors, transforms, rationale and checks. Allow only loc, prior_issues, catches and generic_catches with identity, log1p or positive indicators. Reject identifiers, post-release predictors, invalid transforms and generated code.</li>\n<li>Implement the accepted plan in trusted Python or R. Compare sample size, uncertainty and one substantive choice with your reference. If generic catches are omitted, explain why no corresponding effect can be reported. Record prompts, model, failures and revisions. Without a model, submit the plan request and validation protocol marked <strong>not run</strong>.</li>\n</ol>\n",
-      "discussion": "<h2 id=\"Discussion-questions\">Discussion questions<a class=\"anchor-link\" href=\"#Discussion-questions\">&#182;</a></h2><ol>\n<li>Can the eight release means establish a file-level relationship after controlling for size?</li>\n<li>What changes if files without catch blocks are treated as files with zero generic catches?</li>\n<li>Why might an odds ratio and a change in probability tell different stories?</li>\n<li>What review history and post-release evidence would you need beyond a static code snapshot?</li>\n<li>What does passing the fare calculation tell us about the agent’s model choice?</li>\n</ol>\n<p><strong>Your response:</strong> TODO</p>\n"
+      ]
     },
     {
       "week": 9,
