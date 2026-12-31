@@ -11,7 +11,7 @@
 
 
 
-<title>Supplementary Execution Logs And Event Templates — R student edition</title>
+<title>Week11 Execution Logs And Event Templates — R student edition</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -436,7 +436,7 @@ display: none;
 
 
 
-<h1 class="title toc-ignore">Supplementary Execution Logs And Event Templates —
+<h1 class="title toc-ignore">Week11 Execution Logs And Event Templates —
 R student edition</h1>
 
 </div>
@@ -484,7 +484,7 @@ groups with <code>table()</code> or <code>aggregate()</code>; retain the
 original id and system. No gold templates are available for scoring.</p>
 </div>
 <div id="week-10-execution-logs-and-event-templates-student-edition" class="section level1">
-<h1>Supplementary: Execution logs and event templates — Student edition</h1>
+<h1>Week 11: Execution logs and event templates — Student edition</h1>
 <div id="goal" class="section level2">
 <h2>Goal</h2>
 <p>Turn messages into event templates using a conventional parser and an
@@ -528,7 +528,7 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
 </div>
 <div id="connect-the-three-studies" class="section level2">
 <h2>2. Connect the three studies</h2>
-<p>Read the <a href="https://swy351.github.io/ece750-course/supplement-sources.html">dataset
+<p>Read the <a href="https://swy351.github.io/ece750-course/week11-sources.html">dataset
 notes</a>. Use only the course inputs until grading. Upstream archives
 contain reference labels.</p>
 <ul>
@@ -541,8 +541,8 @@ course IDs.</li>
 inference. Keep the 200 Apache messages from LogPub separate for
 transfer. Freeze all choices before opening the Apache messages.</li>
 </ul>
-<pre class="r"><code>messages &lt;- rbind(read_csv(&quot;data/supplement/HDFS_messages.csv&quot;), read_csv(&quot;data/supplement/BGL_messages.csv&quot;))
-llm_ids &lt;- jsonlite::fromJSON(file.path(ROOT, &quot;data/supplement/llm_ids.json&quot;))
+<pre class="r"><code>messages &lt;- rbind(read_csv(&quot;data/week11/HDFS_messages.csv&quot;), read_csv(&quot;data/week11/BGL_messages.csv&quot;))
+llm_ids &lt;- jsonlite::fromJSON(file.path(ROOT, &quot;data/week11/llm_ids.json&quot;))
 stopifnot(!anyDuplicated(messages$id), nrow(messages)==4000, all(table(messages$system)==2000),
           length(llm_ids)==20, !anyDuplicated(llm_ids), all(llm_ids %in% messages$id))</code></pre>
 <div id="todo-data-audit" class="section level3">
@@ -609,12 +609,12 @@ model_response &lt;- NULL
 # Opt in only after completing and checking the prompt and data boundary.
 if (RUN_LIVE) {
   stopifnot(is.character(prompt), length(prompt) == 1L, nzchar(prompt))
-  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;supplement_execution_logs_and_event_templates&quot;)
+  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week11_execution_logs_and_event_templates&quot;)
 }
 # TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
 # Never evaluate model-produced code or formula strings with eval(parse(...)).</code></pre>
 <pre class="r"><code># Freeze rules and prompt first.
-apache &lt;- read_csv(&quot;data/supplement/Apache_messages.csv&quot;)
+apache &lt;- read_csv(&quot;data/week11/Apache_messages.csv&quot;)
 stopifnot(identical(names(apache), c(&quot;id&quot;,&quot;LineId&quot;,&quot;system&quot;,&quot;Content&quot;)), identical(apache$LineId, 1:200))
 # TODO: compare matched inputs and document failures, uncertainty, cost and latency.</code></pre>
 <p><strong>Your response — model audit and comparison:</strong></p>

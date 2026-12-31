@@ -11,7 +11,7 @@
 
 
 
-<title>Week11 Performance Telemetry And Root Cause Analysis — R student edition</title>
+<title>Week12 Performance Telemetry And Root Cause Analysis — R student edition</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -436,7 +436,7 @@ display: none;
 
 
 
-<h1 class="title toc-ignore">Week11 Performance Telemetry And Root Cause
+<h1 class="title toc-ignore">Week12 Performance Telemetry And Root Cause
 Analysis — R student edition</h1>
 
 </div>
@@ -488,7 +488,7 @@ on BOTH trace_id and parent/span ID. Keep original duration units; do
 not add nested spans.</p>
 </div>
 <div id="week-11-performance-telemetry-and-root-cause-analysis-student-edition" class="section level1">
-<h1>Week 11: Performance telemetry and root cause analysis — Student
+<h1>Week 12: Performance telemetry and root cause analysis — Student
 edition</h1>
 <div id="goal" class="section level2">
 <h2>Goal</h2>
@@ -534,7 +534,7 @@ if (requireNamespace(&quot;knitr&quot;, quietly = TRUE)) {
 </div>
 <div id="identify-the-unit-of-evidence" class="section level2">
 <h2>2. Identify the unit of evidence</h2>
-<p>Read the <a href="https://swy351.github.io/ece750-course/week11-sources.html">dataset
+<p>Read the <a href="https://swy351.github.io/ece750-course/week12-sources.html">dataset
 notes and table references</a>. Use the supplied inputs only. Do not
 retrieve OpenRCA reference diagnoses.</p>
 <ul>
@@ -550,18 +550,18 @@ intervals. Divide trace timestamps by 1,000 before aligning with metric
 and log seconds. Display UTC+8. Keep duration units unchanged. Read the
 extraction receipt and check retained row counts.</li>
 </ul>
-<pre class="r"><code>jiang_pairs &lt;- read_csv(&quot;data/week11/jiang_pairs.csv&quot;)
-jiang_cases &lt;- read_csv(&quot;data/week11/jiang_cases.csv&quot;)
-syer_events &lt;- read_csv(&quot;data/week11/syer_events.csv&quot;)
-syer_memory &lt;- read_csv(&quot;data/week11/syer_memory.csv&quot;)
-syer_sampling &lt;- read_csv(&quot;data/week11/syer_sampling.csv&quot;)
-incidents &lt;- read_csv(&quot;data/week11/incidents.csv&quot;)
-metrics &lt;- read_csv(&quot;data/week11/metric_container.csv.gz&quot;)
-app_metrics &lt;- read_csv(&quot;data/week11/metric_app.csv.gz&quot;)
-logs &lt;- read_csv(&quot;data/week11/log_service.csv.gz&quot;)
-traces &lt;- read_csv(&quot;data/week11/trace_span.csv.gz&quot;)
+<pre class="r"><code>jiang_pairs &lt;- read_csv(&quot;data/week12/jiang_pairs.csv&quot;)
+jiang_cases &lt;- read_csv(&quot;data/week12/jiang_cases.csv&quot;)
+syer_events &lt;- read_csv(&quot;data/week12/syer_events.csv&quot;)
+syer_memory &lt;- read_csv(&quot;data/week12/syer_memory.csv&quot;)
+syer_sampling &lt;- read_csv(&quot;data/week12/syer_sampling.csv&quot;)
+incidents &lt;- read_csv(&quot;data/week12/incidents.csv&quot;)
+metrics &lt;- read_csv(&quot;data/week12/metric_container.csv.gz&quot;)
+app_metrics &lt;- read_csv(&quot;data/week12/metric_app.csv.gz&quot;)
+logs &lt;- read_csv(&quot;data/week12/log_service.csv.gz&quot;)
+traces &lt;- read_csv(&quot;data/week12/trace_span.csv.gz&quot;)
 stopifnot(all(sapply(list(jiang_pairs,jiang_cases,syer_events,syer_memory,syer_sampling),nrow)==c(11,4,12,6,6)))
-receipt &lt;- jsonlite::fromJSON(file.path(ROOT,&quot;data/week11/extraction_receipt.json&quot;))
+receipt &lt;- jsonlite::fromJSON(file.path(ROOT,&quot;data/week12/extraction_receipt.json&quot;))
 actual &lt;- c(metric_container=nrow(metrics),metric_app=nrow(app_metrics),log_service=nrow(logs),trace_span=nrow(traces))
 stopifnot(all(actual[receipt$table]==receipt$retained_rows),nrow(incidents)==3,!anyDuplicated(incidents$id))</code></pre>
 <div id="todo-data-audit" class="section level3">
@@ -628,7 +628,7 @@ model_response &lt;- NULL
 # Opt in only after completing and checking the prompt and data boundary.
 if (RUN_LIVE) {
   stopifnot(is.character(prompt), length(prompt) == 1L, nzchar(prompt))
-  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week11_performance_telemetry_and_root_cause_analysis&quot;)
+  model_response &lt;- llm_json(prompt, run_live = TRUE, run_name = &quot;week12_performance_telemetry_and_root_cause_analysis&quot;)
 }
 # TODO: validate ID coverage, types, evidence, allowed fields and tool/row budgets.
 # Never evaluate model-produced code or formula strings with eval(parse(...)).</code></pre>

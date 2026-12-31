@@ -43,13 +43,13 @@ Consult the [source notes and column map](https://swy351.github.io/ece750-course
 
 - **Shang et al.** Eight pairs of published means from Table 4. Each row represents a release.
 - **Pádua and Shang.** All 10,195 files from the authors’ merged CSV, with eight selected fields. Use Hadoop 2.6 for the primary model. Keep Hibernate and Umbraco separate for optional replication.
-- **McIntosh et al.** Load the 892 Qt training components from data/week12/train.csv. Keep the held-out outcomes private.
+- **McIntosh et al.** Load the 892 Qt training components from data/week08/train.csv. Keep the held-out outcomes private.
 - **Hong et al.** A single column from the InfiAgent-DABench development table for question 0. Use this as a check before asking an agent to plan the regression.
 
 The older Ant class dataset remains optional practice. It has no logging or catch measurements.
 
 ```{r chunk-2}
-qt_train <- read_csv("data/week12/train.csv")
+qt_train <- read_csv("data/week08/train.csv")
 stopifnot(nrow(qt_train)==892, all(c("review_rate","post_bugs","size","prior_bugs") %in% names(qt_train)))
 logging_means <- read_csv("data/week08/logging_means.csv")
 metrics <- read_csv("data/week08/eh_files.csv")

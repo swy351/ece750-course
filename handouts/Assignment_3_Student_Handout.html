@@ -26,7 +26,7 @@
 </tr>
 <tr>
   <td>Preparation</td>
-  <td>Week 5 for Q1; Week 8 for Q2–Q3; Week 10 for Q4; Week 12 for integration</td>
+  <td>Week 5 for Q1; Week 8 for Q2–Q3; Week 10 for Q4</td>
 </tr>
 <tr>
   <td>Analysis language</td>
@@ -39,7 +39,7 @@
 </tbody>
 </table>
 <h2 id="Start-with-the-assigned-data">Start with the assigned data<a class="anchor-link" href="#Start-with-the-assigned-data">&#182;</a></h2><p>Confirm the dataset, assigned Q1 metric, row identifier and unit of analysis. The course dataset options include Eclipse, Lucene, Mylyn and PDE; the assigned Q1 metric may be pre-release bugs, lines of code, number of attributes or CvsLinEntropy. Follow your allocation rather than choosing the combination that gives the strongest result.</p>
-<p>The Week 12 Qt notebook and the Mylyn companion are practice scaffolds. They do not replace your assigned dataset or questionnaire. A row called a “file” in a questionnaire may actually represent a class: state what the data identify.</p>
+<p>The Week 8 Qt exercise and the Mylyn companion are practice scaffolds. They do not replace your assigned dataset or questionnaire. A row called a “file” in a questionnaire may actually represent a class: state what the data identify.</p>
 <p>For Q2–Q4, use <strong>binary post-release bug presence</strong> as the core outcome: positive when the post-release bug count is greater than zero. Count regression may be an optional extension but does not replace the core analysis. Identify and exclude outcome-derived predictors and identifiers. A field name containing “Until” does not establish that the field was available before the prediction date.</p>
 <p>Use the supplied training partition for Q1–Q3 and all exploratory decisions. Use cross-validation or a documented validation partition <strong>inside training</strong> for Q4 tuning. Fit preprocessing inside each training fold. Keep the supplied final test IDs unchanged. Do not regenerate the split, join withheld labels from the original data source, or inspect instructor solutions.</p>
 <h2 id="Q1-Compare-the-assigned-metric-across-outcome-groups">Q1 Compare the assigned metric across outcome groups<a class="anchor-link" href="#Q1-Compare-the-assigned-metric-across-outcome-groups">&#182;</a></h2><p><strong>Question:</strong> how does your assigned metric differ between observations with and without post-release bugs?</p>
@@ -202,7 +202,7 @@
 </table>
 <p>For Q1, emphasize the comparison quantity, magnitude and uncertainty. For Q2, emphasize specification, diagnostics and conditional interpretation. For Q3, emphasize numerical verification and the distinction between odds, probabilities and causality. For Q4, emphasize leakage-free validation, frozen predictions and suitable metrics.</p>
 <p>Alternative justified analyses can earn full credit. You are not graded on matching an instructor’s fitted coefficients or on making the agent win. A well-supported null or negative result is valid. Partial credit depends on the evidence completed; unsupported claims, hidden tuning and missing reproducibility information reduce credit in the relevant category.</p>
-<h2 id="Course-connections">Course connections<a class="anchor-link" href="#Course-connections">&#182;</a></h2><p>Week 5 develops group comparisons and sampling awareness. Week 8 develops explanatory models and effect interpretation. Week 10 develops temporal prediction, information boundaries and evaluation. Week 12 integrates these ideas using Qt, while the Mylyn companion provides another practice dataset. Transfer the methodology to your own assigned dataset and question.</p>
+<h2 id="Course-connections">Course connections<a class="anchor-link" href="#Course-connections">&#182;</a></h2><p>Week 5 develops group comparisons and sampling awareness. Week 8 develops explanatory models and effect interpretation. Week 10 develops temporal prediction, information boundaries and evaluation. Use the Mylyn companion to practice combining these methods. Transfer the methodology to your own assigned dataset and question.</p>
 <h2 id="Rules-for-using-LLMs-and-agents">Rules for using LLMs and agents<a class="anchor-link" href="#Rules-for-using-LLMs-and-agents">&#182;</a></h2><ul>
 <li><strong>Assistance is allowed and must be disclosed.</strong> You may use coding assistants for implementation, debugging and editing. You remain responsible for every submitted claim, calculation, citation and line of code. Be ready to explain and modify your work without delegating the explanation to a model.</li>
 <li><strong>Separate assistance from the experiment.</strong> Record coding help in your assistance statement. Record measured model/agent runs in the experiment trace. A model that writes your detector or notebook is not automatically the LLM treatment being evaluated.</li>

@@ -7796,18 +7796,18 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7c6c0a71">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8da65a2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Supplementary:-Execution-logs-and-event-templates-%E2%80%94-Student-edition">Supplementary: Execution logs and event templates — Student edition<a class="anchor-link" href="#Supplementary:-Execution-logs-and-event-templates-%E2%80%94-Student-edition">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Turn messages into event templates using a conventional parser and an LLM, then examine grouping errors and downstream event counts.</p>
+<h1 id="Week-11:-Performance-telemetry-and-root-cause-analysis-%E2%80%94-Student-edition">Week 12: Performance telemetry and root cause analysis — Student edition<a class="anchor-link" href="#Week-11:-Performance-telemetry-and-root-cause-analysis-%E2%80%94-Student-edition">¶</a></h1><h2 id="Goal">Goal<a class="anchor-link" href="#Goal">¶</a></h2><p>Investigate three incidents with aligned metrics, logs, and traces. Compare a transparent change-ranking baseline with a bounded tool-using LLM workflow.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ef7ef09f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bf4760bc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7820,7 +7820,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f5250ef7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b83540b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7830,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=314ccaef">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cab663f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7857,22 +7857,22 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=416b9771">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=97ce10f4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Connect-the-three-studies">2. Connect the three studies<a class="anchor-link" href="#2.-Connect-the-three-studies">¶</a></h2><p>Read the <a href="https://swy351.github.io/ece750-course/supplement-sources.html">dataset notes</a>. Use only the course inputs until grading. Upstream archives contain reference labels.</p>
+<h2 id="2.-Identify-the-unit-of-evidence">2. Identify the unit of evidence<a class="anchor-link" href="#2.-Identify-the-unit-of-evidence">¶</a></h2><p>Read the <a href="https://swy351.github.io/ece750-course/week12-sources.html">dataset notes and table references</a>. Use the supplied inputs only. Do not retrieve OpenRCA reference diagnoses.</p>
 <ul>
-<li><strong>Jiang et al.</strong> Compare Table X with the BGL sample. The exact historical subset is unverified.</li>
-<li><strong>Logram.</strong> The complete BGL and HDFS 2k message sets match the authors’ files. Parse each system separately and preserve the course IDs.</li>
-<li><strong>LogParser-LLM.</strong> Use the 20 fixed IDs for matched inference. Keep the 200 Apache messages from LogPub separate for transfer. Freeze all choices before opening the Apache messages.</li>
+<li><strong>Jiang.</strong> Separate Table 5 examples from the DS2 transition counts in Figure 4. The four case totals describe whole runs.</li>
+<li><strong>Syer.</strong> The chat events and memory readings share a clock. The sampling study is separate. Never join these examples to Bank telemetry.</li>
+<li><strong>OpenRCA.</strong> Three 30-minute incident windows have 30-minute comparison periods. Use start-inclusive, end-exclusive intervals. Divide trace timestamps by 1,000 before aligning with metric and log seconds. Display UTC+8. Keep duration units unchanged. Read the extraction receipt and check retained row counts.</li>
 </ul>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5733ae2a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=74db303c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7880,21 +7880,28 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">messages</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="sa">f</span><span class="s1">'data/supplement/</span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s1">_messages.csv'</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'HDFS'</span><span class="p">,</span><span class="s1">'BGL'</span><span class="p">]],</span><span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">llm_ids</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/supplement/llm_ids.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
-<span class="k">assert</span> <span class="n">messages</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">is_unique</span> <span class="ow">and</span> <span class="n">messages</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'system'</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span><span class="s1">'BGL'</span><span class="p">:</span><span class="mi">2000</span><span class="p">,</span><span class="s1">'HDFS'</span><span class="p">:</span><span class="mi">2000</span><span class="p">}</span>
-<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">llm_ids</span><span class="p">))</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">llm_ids</span><span class="p">)</span> <span class="o">==</span> <span class="mi">20</span> <span class="ow">and</span> <span class="nb">set</span><span class="p">(</span><span class="n">llm_ids</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">messages</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">load_transfer</span><span class="p">():</span>
-    <span class="n">apache</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/supplement/Apache_messages.csv'</span><span class="p">)</span>
-    <span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">apache</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s1">'id'</span><span class="p">,</span><span class="s1">'LineId'</span><span class="p">,</span><span class="s1">'system'</span><span class="p">,</span><span class="s1">'Content'</span><span class="p">]</span> <span class="ow">and</span> <span class="n">apache</span><span class="o">.</span><span class="n">LineId</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">201</span><span class="p">))</span>
-    <span class="k">return</span> <span class="n">apache</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">incidents</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/incidents.csv'</span><span class="p">)</span>
+<span class="n">metrics</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/metric_container.csv.gz'</span><span class="p">)</span>
+<span class="n">app_metrics</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/metric_app.csv.gz'</span><span class="p">)</span>
+<span class="n">logs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/log_service.csv.gz'</span><span class="p">)</span>
+<span class="n">traces</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/trace_span.csv.gz'</span><span class="p">)</span>
+<span class="n">jiang_pairs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/jiang_pairs.csv'</span><span class="p">)</span>
+<span class="n">jiang_cases</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/jiang_cases.csv'</span><span class="p">)</span>
+<span class="n">syer_events</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/syer_events.csv'</span><span class="p">)</span>
+<span class="n">syer_memory</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/syer_memory.csv'</span><span class="p">)</span>
+<span class="n">syer_sampling</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/syer_sampling.csv'</span><span class="p">)</span>
+<span class="k">assert</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">jiang_pairs</span><span class="p">,</span> <span class="n">jiang_cases</span><span class="p">,</span> <span class="n">syer_events</span><span class="p">,</span> <span class="n">syer_memory</span><span class="p">,</span> <span class="n">syer_sampling</span><span class="p">)]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">6</span><span class="p">]</span>
+<span class="n">receipt</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">ROOT</span><span class="o">/</span><span class="s1">'data/week12/extraction_receipt.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">actual</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">metric_container</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">metrics</span><span class="p">),</span> <span class="n">metric_app</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">app_metrics</span><span class="p">),</span> <span class="n">log_service</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">logs</span><span class="p">),</span> <span class="n">trace_span</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">traces</span><span class="p">))</span>
+<span class="k">assert</span> <span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'table'</span><span class="p">]:</span><span class="n">r</span><span class="p">[</span><span class="s1">'retained_rows'</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">receipt</span><span class="p">}</span> <span class="o">==</span> <span class="n">actual</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">incidents</span><span class="p">)</span><span class="o">==</span><span class="mi">3</span> <span class="ow">and</span> <span class="n">incidents</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">is_unique</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1c7b77f1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=08d4556f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7904,7 +7911,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=12a2054d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1c29dd3c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7919,7 +7926,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30bdad3f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f1c34f39">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7931,21 +7938,21 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a695ea76">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=93bdb5ad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-Traditional-analysis-%E2%80%94-TODO">3. Traditional analysis — TODO<a class="anchor-link" href="#3.-Traditional-analysis-%E2%80%94-TODO">¶</a></h2><ol>
-<li><strong>Event abstraction (10 min).</strong> Inspect BGL-0012, BGL-0104 and BGL-0209 with adjacent messages. Mark constant phrases and candidate parameters. Compare with Jiang’s Table X. Write ordered regex rules that replace variable spans with <code>&lt;*&gt;</code>. Explain one number you would preserve.</li>
-<li><strong>N-gram parser (20 min).</strong> Split Content on whitespace. Build adjacent bigram and trigram counts separately per system without crossing message boundaries. Flag a token when all windows containing it occur at most twice. Keep tokens without windows. Collapse adjacent wildcards. Compare cutoffs 1 and 2. This classroom rule simplifies Logram. Document how repeated identifiers or rare constants affect it.</li>
-<li><strong>Compare (10 min).</strong> Run both parsers on all 4,000 messages. Group by system and predicted template. Plot the frequency distribution, report singleton groups and inspect one suspected merge and split. Keep the original text and ID for each prediction. Freeze the rule and cutoff before transfer.</li>
+<li><strong>Jiang (10 min).</strong> Group by example and source event. Let n be total frequency and m the largest successor frequency. Preserve ties. Compute (m/n − 0.9) / sqrt(0.9 × 0.1 / n). Compare your ranking with Table 5 and the DS2 score with Figure 4. Which rare transition would you inspect? Compare lines per hour across the four runs and explain why this cannot measure request throughput.</li>
+<li><strong>Syer (10 min).</strong> Use half-open intervals [start, end) between counter samples. Count each event type, including zeros, and compute end minus start memory. Reconcile all five rows with Table III. Move the boundary event at tick 8 to the previous slice and describe what changes. Calculate F1 from Table IX percentages, using zero when both inputs are zero. Discuss ties and sampling cost.</li>
+<li><strong>Bank (20 min).</strong> For each window compare cnt and mrt by service before ranking component/KPI median shifts by absolute change divided by baseline MAD with a documented positive floor. Plot one timeline per incident. Align HeapMemoryUsed with gc log counts for the same component. If no evidence supports a memory diagnosis, say so. Join trace parents within trace_id, report unmatched parents and inspect p95 duration. Never sum nested spans. Check whether short changes disappear in a window median.</li>
 </ol>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9d3c1a93">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9f5025d7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7959,7 +7966,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=86696ab6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=030a6b61">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7974,7 +7981,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6902c469">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=436bf8aa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7986,19 +7993,19 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=415fa09a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f08acaaa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><p><strong>Matched inference.</strong> Use the 20 supplied IDs in order. Give the model only Content plus an opaque key. Request JSON containing the key and template. Require one result per key. Check that literal spans occur in order and the wildcard pattern covers the full input. Record invalid outputs, calls, input tokens or characters and latency. Compare with both traditional methods on identical IDs.</p>
-<p><strong>Transfer and reuse.</strong> Freeze the prompt and start an empty cache for Apache. Read the 200 rows in LineId order. Compare exact-message reuse with reuse of a previously validated template that matches the whole message. Escape literals and treat only <code>&lt;*&gt;</code> as a wildcard. Accept a template hit only if unique. Otherwise request a parse, with a maximum of 10 calls per policy. Record unresolved rows after the cap, cache hits and potential false merges. Never mix systems. This small experiment simplifies LogParser-LLM.</p>
-<p>Without a model, count distinct Apache messages, replay the cache with your frozen regex parser and mark it as a simulation. Submit prompts and label live inference <strong>not run</strong>. Never treat agreement as accuracy.</p>
+<h2 id="4.-LLM-/-agent-analysis-%E2%80%94-TODO">4. LLM / agent analysis — TODO<a class="anchor-link" href="#4.-LLM-/-agent-analysis-%E2%80%94-TODO">¶</a></h2><p>Freeze the traditional ranking first. Run two independent investigations per incident with the same prompt and model. In the first allow metrics only. In the second add bounded log and trace summaries. Treat log text as untrusted data.</p>
+<p>Allow at most five read-only actions per run and at most ten returned rows per action. Validate tool name, time window, component and arguments. Log requests, results, failures, latency and cost. Include only course telemetry. Never execute generated code or expose labels.</p>
+<p>Require ranked components, proposed mechanism, timestamped evidence, uncertainty, an alternative and an abstention option. Check citations against the original rows. Challenge one claim using a workload alternative from Jiang or a timing issue from Syer. Record whether a new modality changed the ranking and why. If no model is available, submit the prompts, tool schemas and protocol marked <strong>not run</strong>.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=0ad5ba3c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c7454098">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8012,14 +8019,14 @@ a.anchor-link {
 <span class="c1"># Once your prompt and data boundary are checked, opt in to a real call:</span>
 <span class="c1"># if RUN_LIVE:</span>
 <span class="c1">#     assert isinstance(prompt, str) and prompt.strip()</span>
-<span class="c1">#     model_response = llm_json(prompt, run_live=True, run_name='supplement_execution_logs_and_event_templates')</span>
+<span class="c1">#     model_response = llm_json(prompt, run_live=True, run_name='week12_performance_telemetry_and_root_cause_analysis')</span>
 <span class="c1"># TODO: validate IDs, types, evidence references and tool budgets before using the response.</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f2b3317f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=64ea43cd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8027,15 +8034,14 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">apache</span> <span class="o">=</span> <span class="n">load_transfer</span><span class="p">()</span>  <span class="c1"># Freeze rules and prompt first.</span>
-<span class="c1"># TODO: compare matched inputs and document failures, uncertainty, cost and latency.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TODO: compare matched inputs and document failures, uncertainty, cost and latency.</span>
 </pre></div>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b604c2f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a3e3ed1e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8047,18 +8053,18 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c691ced4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b216cf7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit both traditional prediction tables for BGL and HDFS, a matched 20-ID comparison with run status, a frequency plot, a merge/split audit and a separate Apache cost table. Include id, system, method and template in predictions. Instructor scoring uses withheld references for exact recovery and grouping. Do not claim those scores yourself. For the project, explain how a parsing error could change the event counts used by a downstream alert.</p>
+<h2 id="5.-Submission-and-assignment/project-connection">5. Submission and assignment/project connection<a class="anchor-link" href="#5.-Submission-and-assignment/project-connection">¶</a></h2><p>Submit the transition ranking, time-slice table and sampling sensitivity plot. For each Bank incident include your timeline, baseline ranking, trace audit, agent comparison and tool records. Freeze one final diagnosis or abstention per incident ID before instructor feedback. Separate component localization from mechanism. Explain how your project would evaluate false alarms, missing evidence and cost on more incidents.</p>
 <p>Save predictions under <code>submissions/</code> and include stable IDs. Include your completed notebook, run records (or explicit not-run status), and a short interpretation. Do not include credentials. Restart the kernel and rerun before submitting.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fd4915b2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=1b719fec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8075,7 +8081,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d25c3cfa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d0b0ac6b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8093,34 +8099,35 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=058eec9c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=602b43bf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Discussion-questions">Discussion questions<a class="anchor-link" href="#Discussion-questions">¶</a></h2><ol>
-<li>Which evidence from source code or documentation could resolve an ambiguous wildcard?</li>
-<li>Why can a rare constant look like a parameter to an n-gram parser?</li>
-<li>How could two parsers agree on groups but disagree on exact templates?</li>
-<li>When can a cache reduce model calls and hide an unusual event?</li>
-<li>Why would the first 200 Apache rows be a weak basis for a full LogPub claim?</li>
+<li>When does a rare successor indicate a change in workload rather than a failure?</li>
+<li>How does a boundary choice change which activity appears to precede a memory spike?</li>
+<li>What would distinguish a persistent leak from transient pressure or recovery?</li>
+<li>Which trace links might be missing because of sampling or window boundaries?</li>
+<li>What evidence would justify changing your first-ranked component or abstaining?</li>
+<li>Why are full-benchmark results unsuitable for judging these three sampled windows?</li>
 </ol>
 <p><strong>Your response:</strong> TODO</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d430562c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=72c44948">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Reading-connections">Reading connections<a class="anchor-link" href="#Reading-connections">¶</a></h2><ul>
-<li><a href="https://sail.cs.queensu.ca/data/pdfs/JSME_AnAutomatedApproachForAbstractingExecutionLogsToExecutionEvents.pdf#page=12">Jiang et al., Tables IX and X</a></li>
-<li><a href="https://arxiv.org/abs/2001.03038">Logram</a></li>
-<li><a href="https://arxiv.org/abs/2408.13727">LogParser-LLM</a></li>
+<li><a href="https://cs.uwaterloo.ca/~m2nagapp/courses/CS846/1171/papers/jiang_icsm08.pdf">Load-testing problems</a></li>
+<li><a href="https://cs.uwaterloo.ca/~m2nagapp/publications/pdfs/Leveraging-Performance-Counters-and-Execution-Logs-to-Diagnose-Memory-Related-Performance-Issues.pdf">Counters and memory issues</a></li>
+<li><a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d29b8d53678015079e1d245c023e49d2-Paper-Conference.pdf">OpenRCA paper</a></li>
 </ul>
 </div>
 </div>
